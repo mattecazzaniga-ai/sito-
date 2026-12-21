@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Calendar, Volleyball, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { eventInfo } from "@/lib/content";
+import { eventInfo, impactStats } from "@/lib/content";
 import { DUR, EASE_OUT, staggerContainer } from "@/lib/motion";
 
 const metaItems = [
@@ -53,6 +53,10 @@ export function Hero() {
           <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur-sm">
             <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green" aria-hidden="true" />
             Il torneo di calcio a 5 tra aziende
+          </span>
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur-sm">
+            {impactStats[0].value} edizioni disputate · {impactStats[1].value}
+            {impactStats[1].suffix} atleti in campo
           </span>
         </motion.div>
 
