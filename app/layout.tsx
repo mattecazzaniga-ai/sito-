@@ -32,6 +32,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "Aziende in Campo",
+    "aziendeincampo",
     "torneo calcio a 5 aziende",
     "calcio a 5 Oristano",
     "torneo aziendale Oristano",

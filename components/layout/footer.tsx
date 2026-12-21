@@ -18,7 +18,7 @@ export function Footer() {
               className="h-8 w-auto"
             />
             <span className="font-display text-2xl font-bold uppercase tracking-tight">
-              Aziende<span className="text-green">In</span>Campo
+              aziende<span className="text-green">in</span>campo
             </span>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-white/60">
