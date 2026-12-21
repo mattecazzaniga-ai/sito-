@@ -55,7 +55,7 @@ function HallOfFameCard({
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="group flex flex-col text-left transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_28px_56px_-28px_rgba(0,0,0,0.28)]"
+        className="group flex flex-col text-left transition-all duration-300 ease-out hover:-translate-y-1"
       >
         {entry.verified && entry.photo ? (
           <div className="relative aspect-[4/3] w-full overflow-hidden">

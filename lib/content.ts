@@ -47,7 +47,7 @@ export const eventIntro = {
   title: "Il calcio a 5, vissuto insieme.",
   paragraphs: [
     "Aziende in Campo è il torneo di calcio a 5 che porta le aziende del territorio di Oristano fuori dai loro uffici: in campo, il gioco di squadra diventa il modo più naturale per fare vero team building.",
-    "Ogni partita è anche un'occasione di networking autentico: colleghi che si conoscono meglio, aziende che si incontrano senza il filtro di una riunione, relazioni che nascono mentre si gioca insieme.",
+    "Ogni partita è anche un'occasione di networking: colleghi che si conoscono meglio fuori dall'ufficio, aziende che si incontrano senza il filtro di una riunione.",
   ],
   highlights: [
     { label: "Sport", value: "Calcio a 5" },
@@ -71,7 +71,7 @@ export const valuesContent = {
   eyebrow: "Il vero valore",
   title: "Le relazioni non si costruiscono in ufficio.",
   description:
-    "Aziende in Campo crea le condizioni perché nascano davvero: sul campo, in una giornata che i colleghi ricorderanno.",
+    "Sul campo sì: una partita basta per far parlare tra loro colleghi che in azienda si incrociano appena.",
   pillars: [
     { icon: "handshake", label: "Fiducia" },
     { icon: "users", label: "Collaborazione" },
@@ -82,28 +82,28 @@ export const valuesContent = {
 
 export const whyParticipate = {
   eyebrow: "Perché partecipare",
-  title: "Non lo diciamo noi. Lo dicono i numeri.",
-  description: "Ecco cosa succede davvero quando la tua azienda scende in campo.",
+  title: "Cosa si porta a casa la tua azienda.",
+  description: "Oltre alla partita, resta questo.",
   benefits: [
     {
       icon: "award",
       title: "Orgoglio",
-      description: "Orgoglio di rappresentare la tua azienda.",
+      description: "Scendere in campo con la maglia dell'azienda, davanti a colleghi e famiglie.",
     },
     {
       icon: "camera",
       title: "Copertura ufficiale",
-      description: "Copertura ufficiale di tutta la giornata: ricordi che restano.",
+      description: "Foto e video di tutta la giornata, pronti da condividere sui canali aziendali.",
     },
     {
       icon: "coffee",
       title: "Momento conviviale",
-      description: "Incluso nella giornata: momenti per conoscersi anche fuori dall'ufficio.",
+      description: "La pausa pranzo e i momenti tra una partita e l'altra, fuori dai soliti schemi dell'ufficio.",
     },
     {
       icon: "sparkles",
       title: "Emozioni",
-      description: "Le emozioni vere di una giornata di sport vissuta insieme ai colleghi.",
+      description: "La tensione prima del fischio, l'esultanza dopo un gol: cose che in ufficio non capitano.",
     },
   ] as const,
 };

@@ -14,6 +14,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Third-party skill scripts, not part of the app.
     ".claude/**",
+    ".agents/**",
   ]),
 ]);
 
