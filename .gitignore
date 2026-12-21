@@ -71,3 +71,11 @@ skills-lock.json
 .claude/skills/ui-research
 .claude/skills/write-swift
 .claude/skills/design-taste-frontend
+.claude/skills/gsap-core
+.claude/skills/gsap-frameworks
+.claude/skills/gsap-performance
+.claude/skills/gsap-plugins
+.claude/skills/gsap-react
+.claude/skills/gsap-scrolltrigger
+.claude/skills/gsap-timeline
+.claude/skills/gsap-utils
