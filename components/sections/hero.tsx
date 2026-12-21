@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { Calendar, Volleyball, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { eventInfo, impactStats } from "@/lib/content";
+import { eventInfo } from "@/lib/content";
 import { DUR, EASE_OUT, staggerContainer } from "@/lib/motion";
 
 const headlineLine = {
@@ -54,15 +54,6 @@ export function Hero() {
         animate="show"
         variants={staggerContainer(0.12, 0.1)}
       >
-        <motion.p
-          variants={item}
-          className="font-body text-sm font-semibold text-green-light sm:text-base"
-        >
-          Il torneo di calcio a 5 tra aziende — {impactStats[0].value} edizioni disputate,{" "}
-          {impactStats[1].value}
-          {impactStats[1].suffix} atleti in campo
-        </motion.p>
-
         <div>
           <motion.h1
             variants={staggerContainer(0.15)}
