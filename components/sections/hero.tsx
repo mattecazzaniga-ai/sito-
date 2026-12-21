@@ -65,9 +65,9 @@ export function Hero() {
             variants={item}
             className="font-display text-[16vw] font-bold uppercase leading-[0.85] tracking-tight text-white sm:text-[9rem] lg:text-[10rem]"
           >
-            aziende
+            Aziende
             <br />
-            <span className="text-green">incampo</span>
+            <span className="text-green">In Campo</span>
           </motion.h1>
         </div>
 

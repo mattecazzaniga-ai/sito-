@@ -10,7 +10,7 @@
  */
 
 export const siteConfig = {
-  name: "aziendeincampo",
+  name: "Aziende in Campo",
   shortName: "AiC",
   tagline: "Il calcio a 5 delle aziende.",
   description:

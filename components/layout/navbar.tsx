@@ -47,7 +47,7 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
             priority
           />
           <span className="font-display text-lg font-bold uppercase tracking-tight text-white sm:text-xl">
-            aziende<span className="text-green">in</span>campo
+            Aziende<span className="text-green">In</span>Campo
           </span>
         </Link>
 
