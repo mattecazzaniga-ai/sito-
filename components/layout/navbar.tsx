@@ -72,18 +72,14 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
         <button
           type="button"
           className="flex h-10 w-10 items-center justify-center rounded-full text-white lg:hidden"
-          aria-label={isMobileOpen ? "Chiudi il menu" : "Apri il menu"}
+          aria-label="Apri il menu"
           aria-expanded={isMobileOpen}
           aria-controls="mobile-menu"
-          onClick={() => setIsMobileOpen((v) => !v)}
+          aria-hidden={isMobileOpen}
+          tabIndex={isMobileOpen ? -1 : 0}
+          onClick={() => setIsMobileOpen(true)}
         >
-          <Menu className={cn("h-6 w-6 transition-all", isMobileOpen && "scale-0 opacity-0")} />
-          <X
-            className={cn(
-              "absolute h-6 w-6 scale-0 opacity-0 transition-all",
-              isMobileOpen && "scale-100 opacity-100"
-            )}
-          />
+          <Menu className="h-6 w-6" aria-hidden="true" />
         </button>
       </div>
 
@@ -91,38 +87,48 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
         {isMobileOpen ? (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, y: -16 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -16 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.3, ease: EASE_OUT }}
-            className="mx-4 mt-3 rounded-3xl border border-white/10 bg-ink/95 p-6 shadow-2xl backdrop-blur-md lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col bg-ink pt-28 pb-10 lg:hidden"
           >
-            <nav className="flex flex-col gap-1" aria-label="Navigazione mobile">
+            <button
+              type="button"
+              onClick={() => setIsMobileOpen(false)}
+              aria-label="Chiudi il menu"
+              className="absolute right-5 top-6 flex h-10 w-10 items-center justify-center rounded-full text-white sm:right-8"
+            >
+              <X className="h-6 w-6" aria-hidden="true" />
+            </button>
+            <nav className="container-page flex flex-1 flex-col justify-center gap-2" aria-label="Navigazione mobile">
               {navLinks.map((link, index) => (
                 <motion.div
                   key={link.href}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.04, duration: 0.3, ease: EASE_OUT }}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: index * 0.05, duration: 0.35, ease: EASE_OUT }}
                 >
                   <Link
                     href={link.href}
                     onClick={() => setIsMobileOpen(false)}
-                    className="block rounded-xl px-3 py-3 font-display text-base font-medium uppercase tracking-wide text-white/85 transition-colors hover:bg-white/5 hover:text-white"
+                    className="block py-2 font-display text-4xl font-bold uppercase leading-tight text-white/85 transition-colors hover:text-green"
                   >
                     {link.label}
                   </Link>
                 </motion.div>
               ))}
             </nav>
-            <Button
-              href="/#iscrizione"
-              size="lg"
-              className="mt-4 w-full"
-              onClick={() => setIsMobileOpen(false)}
-            >
-              Iscrivi la tua azienda
-            </Button>
+            <div className="container-page">
+              <Button
+                href="/#iscrizione"
+                size="lg"
+                className="w-full"
+                onClick={() => setIsMobileOpen(false)}
+              >
+                Iscrivi la tua azienda
+              </Button>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
