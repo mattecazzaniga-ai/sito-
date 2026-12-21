@@ -7,6 +7,11 @@ import { Button } from "@/components/ui/button";
 import { eventInfo, impactStats } from "@/lib/content";
 import { DUR, EASE_OUT, staggerContainer } from "@/lib/motion";
 
+const headlineLine = {
+  hidden: { opacity: 0, y: 40 },
+  show: { opacity: 1, y: 0, transition: { duration: DUR.slow, ease: EASE_OUT } },
+};
+
 const metaItems = [
   { icon: Volleyball, label: eventInfo.sport },
   { icon: Calendar, label: eventInfo.dateLabel },
@@ -49,25 +54,26 @@ export function Hero() {
         animate="show"
         variants={staggerContainer(0.12, 0.1)}
       >
-        <motion.div variants={item} className="flex flex-wrap items-center gap-3">
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur-sm">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-green" aria-hidden="true" />
-            Il torneo di calcio a 5 tra aziende
-          </span>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 font-display text-xs font-semibold uppercase tracking-[0.2em] text-white/80 backdrop-blur-sm">
-            {impactStats[0].value} edizioni disputate · {impactStats[1].value}
-            {impactStats[1].suffix} atleti in campo
-          </span>
-        </motion.div>
+        <motion.p
+          variants={item}
+          className="font-display text-sm font-medium text-green-light sm:text-base"
+        >
+          Il torneo di calcio a 5 tra aziende — {impactStats[0].value} edizioni disputate,{" "}
+          {impactStats[1].value}
+          {impactStats[1].suffix} atleti in campo
+        </motion.p>
 
         <div>
           <motion.h1
-            variants={item}
+            variants={staggerContainer(0.15)}
             className="font-display text-[16vw] font-bold uppercase leading-[0.85] tracking-tight text-white sm:text-[9rem] lg:text-[10rem]"
           >
-            Aziende
-            <br />
-            <span className="text-green">In Campo</span>
+            <motion.span variants={headlineLine} className="block">
+              Aziende
+            </motion.span>
+            <motion.span variants={headlineLine} className="block text-green">
+              In Campo
+            </motion.span>
           </motion.h1>
         </div>
 

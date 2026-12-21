@@ -6,16 +6,15 @@ type Variant = "primary" | "secondary" | "ghost" | "outline-light";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-display uppercase tracking-wide transition-all duration-300 ease-out cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-display uppercase tracking-wide transition-all duration-200 ease-out cursor-pointer select-none active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100";
 
 const variants: Record<Variant, string> = {
-  primary:
-    "bg-green text-white shadow-[0_8px_24px_-8px_rgba(20,115,51,0.6)] hover:bg-green-dark hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-8px_rgba(20,115,51,0.75)] active:translate-y-0",
+  primary: "bg-green text-white hover:bg-green-dark",
   secondary:
-    "bg-white text-ink border border-neutral-200 hover:border-ink hover:-translate-y-0.5",
+    "bg-white text-ink border border-neutral-200 hover:border-ink",
   ghost: "bg-transparent text-ink hover:bg-neutral-100",
   "outline-light":
-    "bg-transparent text-white border border-white/40 hover:bg-white hover:text-ink hover:-translate-y-0.5",
+    "bg-transparent text-white border border-white/40 hover:bg-white hover:text-ink",
 };
 
 const sizes: Record<Size, string> = {
