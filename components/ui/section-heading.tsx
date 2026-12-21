@@ -33,8 +33,8 @@ export function SectionHeading({
         <Reveal>
           <span
             className={cn(
-              "font-display text-sm font-medium",
-              isLight ? "text-green-light" : "text-green"
+              "font-body text-sm font-semibold",
+              isLight ? "text-green-light" : "text-green-dark"
             )}
           >
             {eyebrow}

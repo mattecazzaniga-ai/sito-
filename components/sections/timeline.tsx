@@ -19,7 +19,7 @@ export function Timeline() {
         <SectionHeading
           eyebrow="La giornata"
           title="Il programma"
-          description="Come si svolge la giornata, passo dopo passo. Gli orari verranno comunicati più vicino all'evento."
+          description="Gli orari verranno comunicati più vicino all'evento."
         />
 
         <ol ref={containerRef} className="relative mt-16 flex flex-col gap-12 pl-8 sm:pl-10">

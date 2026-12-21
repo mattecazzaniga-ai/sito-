@@ -56,7 +56,7 @@ export function Hero() {
       >
         <motion.p
           variants={item}
-          className="font-display text-sm font-medium text-green-light sm:text-base"
+          className="font-body text-sm font-semibold text-green-light sm:text-base"
         >
           Il torneo di calcio a 5 tra aziende — {impactStats[0].value} edizioni disputate,{" "}
           {impactStats[1].value}
