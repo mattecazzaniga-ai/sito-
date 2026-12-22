@@ -40,8 +40,9 @@ export const metadata: Metadata = {
     "calcetto tra aziende",
     "eventi sportivi aziendali Oristano",
   ],
-  authors: [{ name: siteConfig.organizer }],
-  creator: siteConfig.organizer,
+  ...(siteConfig.organizer
+    ? { authors: [{ name: siteConfig.organizer }], creator: siteConfig.organizer }
+    : {}),
   alternates: {
     canonical: "/",
   },
@@ -77,10 +78,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     description: siteConfig.description,
     url: siteConfig.url,
     sport: eventInfo.sport,
-    parentOrganization: {
-      "@type": "Organization",
-      name: siteConfig.organizer,
-    },
+    ...(siteConfig.organizer
+      ? { parentOrganization: { "@type": "Organization", name: siteConfig.organizer } }
+      : {}),
     address: {
       "@type": "PostalAddress",
       streetAddress: eventInfo.location,
@@ -106,7 +106,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             name: "MC Sport Oristano",
             address: { "@type": "PostalAddress", streetAddress: eventInfo.location, addressLocality: "Oristano", addressCountry: "IT" },
           },
-          organizer: { "@type": "Organization", name: siteConfig.organizer },
+          ...(siteConfig.organizer
+            ? { organizer: { "@type": "Organization", name: siteConfig.organizer } }
+            : {}),
           eventStatus: "https://schema.org/EventScheduled",
           eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
           url: `${siteConfig.url}/#iscrizione`,

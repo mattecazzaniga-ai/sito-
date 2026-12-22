@@ -38,7 +38,9 @@ export default function AlboDoroPage() {
         name: "MC Sport Oristano",
         address: { "@type": "PostalAddress", addressLocality: "Oristano", addressCountry: "IT" },
       },
-      organizer: { "@type": "Organization", name: siteConfig.organizer },
+      ...(siteConfig.organizer
+        ? { organizer: { "@type": "Organization", name: siteConfig.organizer } }
+        : {}),
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       description: entry.note,

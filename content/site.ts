@@ -21,18 +21,23 @@ export const siteConfig = {
   tagline: "Il calcio a 5 delle aziende.",
   description:
     "Il torneo di calcio a 5 tra aziende di Oristano: team building, networking e una giornata di sport per i tuoi colleghi. Iscrivi la tua squadra.",
-  url: "https://www.aziendeincampo.it", // PLACEHOLDER — dominio definitivo
-  organizer: "Orisound",
+  url: "https://www.aziendeincampo.it", // dominio definitivo, confermato
+  // L'evento è organizzato privatamente per ora, non da una società (una
+  // volta che ne verrà aperta una, valorizzare questo campo e legalEntity
+  // sotto). Finché è undefined, nessuna sezione del sito nomina un
+  // organizzatore inventato.
+  organizer: undefined as string | undefined,
   locale: "it_IT",
 };
 
 /**
  * Dati legali del titolare del trattamento, richiesti da Privacy Policy e
- * footer. Tutti [DA COMPLETARE]: finché mancano, Privacy Policy e footer
+ * footer. Tutti [DA COMPLETARE]: l'evento è organizzato privatamente per
+ * ora, non da una società — finché mancano, Privacy Policy e footer
  * mostrano un avviso dedicato invece di un dato inventato.
  */
 export const legalEntity = {
-  ragioneSociale: undefined as string | undefined, // [DA COMPLETARE: ragione sociale completa di Orisound]
+  ragioneSociale: undefined as string | undefined, // [DA COMPLETARE: ragione sociale, quando verrà aperta una società]
   sedeLegale: undefined as string | undefined, // [DA COMPLETARE: indirizzo sede legale]
   piva: undefined as string | undefined, // [DA COMPLETARE: partita IVA / codice fiscale]
 };
@@ -79,14 +84,16 @@ export const eventInfo = {
 
 /**
  * Numeri reali comunicati dall'organizzatore: aggiornare a ogni nuova
- * edizione. [DA COMPLETARE: verificare questi valori prima della
- * pubblicazione] — forniti dall'organizzatore, da confermare.
+ * edizione. Confermati: 2 edizioni, 13 aziende, 500+ persone in totale,
+ * 200+ atleti in totale tra le 2 edizioni. "Squadre coinvolte" (15) non è
+ * stato riconfermato in questo giro — verificare prima della pubblicazione.
  */
 export const impactStats = [
   { value: 2, suffix: "", label: "Edizioni disputate" },
   { value: 15, suffix: "", label: "Squadre coinvolte" },
   { value: 13, suffix: "", label: "Aziende coinvolte" },
-  { value: 300, suffix: "+", label: "Persone a edizione" },
+  { value: 500, suffix: "+", label: "Persone in totale" },
+  { value: 200, suffix: "+", label: "Atleti in totale" },
 ];
 
 export const whyParticipate = {
@@ -136,18 +143,18 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote: "È stata un'iniziativa molto bella. Mi sono divertito tantissimo e spero di ripeterla anche l'anno prossimo.",
-    author: "Dipendente partecipante 1",
+    author: "Dipendente partecipante",
     role: "Recensione anonima",
   },
   {
     quote:
       "L'unica cosa che posso dire, avendo partecipato a diverse iniziative analoghe, è che sono rimasto davvero sorpreso dalla riuscita in toto di questa giornata: pur essendo solo la prima edizione, posso solo fare i complimenti. Sono rimasto molto colpito dall'evento.",
-    author: "Dipendente partecipante 2",
+    author: "Dipendente partecipante",
     role: "Recensione anonima",
   },
   {
     quote: "Impressioni positivissime: tempi celeri, organizzazione puntuale, arbitri professionali e capaci.",
-    author: "Dipendente partecipante 3",
+    author: "Dipendente partecipante",
     role: "Recensione anonima",
   },
 ];
@@ -487,15 +494,14 @@ export const sponsors: Sponsor[] = [];
 
 /**
  * Numeri usati nella sezione Sponsor per vendere la partnership.
- * [DA COMPLETARE: verificare questi valori prima della pubblicazione] —
- * forniti dall'organizzatore, da confermare. postViews/postViewsLabel sono
- * opzionali: finché sono assenti, quella terza statistica non compare
- * (in attesa di decidere quale altro dato mostrare al posto delle
- * "visualizzazioni sul post").
+ * attendees/companies confermati (500+ persone in totale, 13 aziende).
+ * postViews/postViewsLabel sono opzionali: finché sono assenti, quella
+ * terza statistica non compare (in attesa di decidere quale altro dato
+ * mostrare al posto delle "visualizzazioni sul post").
  */
 export const sponsorNumbers = {
-  attendees: "300+",
-  attendeesLabel: "persone all'evento",
+  attendees: "500+",
+  attendeesLabel: "persone in totale",
   postViews: undefined as string | undefined,
   postViewsLabel: undefined as string | undefined,
   companies: "13",

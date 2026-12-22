@@ -12,6 +12,7 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   const hasLegalDetails = Boolean(legalEntity.ragioneSociale || legalEntity.sedeLegale || legalEntity.piva);
+  const titolareName = legalEntity.ragioneSociale ?? siteConfig.organizer;
 
   return (
     <>
@@ -27,21 +28,32 @@ export default function PrivacyPolicyPage() {
           <div className="mt-10 flex flex-col gap-8 text-neutral-700">
             <section>
               <h2 className="font-display text-xl font-semibold uppercase text-ink">Titolare del trattamento</h2>
-              <p className="mt-2 leading-relaxed">
-                Il titolare del trattamento è {legalEntity.ragioneSociale ?? siteConfig.organizer}
-                {legalEntity.sedeLegale ? `, con sede in ${legalEntity.sedeLegale}` : ""}
-                {legalEntity.piva ? ` (P.IVA ${legalEntity.piva})` : ""}, contattabile all&rsquo;indirizzo{" "}
-                <a href={`mailto:${contact.email}`} className="text-green underline underline-offset-2">
-                  {contact.email}
-                </a>
-                .
-              </p>
+              {titolareName ? (
+                <p className="mt-2 leading-relaxed">
+                  Il titolare del trattamento è {titolareName}
+                  {legalEntity.sedeLegale ? `, con sede in ${legalEntity.sedeLegale}` : ""}
+                  {legalEntity.piva ? ` (P.IVA ${legalEntity.piva})` : ""}, contattabile all&rsquo;indirizzo{" "}
+                  <a href={`mailto:${contact.email}`} className="text-green underline underline-offset-2">
+                    {contact.email}
+                  </a>
+                  .
+                </p>
+              ) : (
+                <p className="mt-2 leading-relaxed">
+                  L&rsquo;evento è organizzato privatamente, in attesa dell&rsquo;apertura di una società dedicata.
+                  Per qualsiasi richiesta relativa al trattamento dei dati, scrivi a{" "}
+                  <a href={`mailto:${contact.email}`} className="text-green underline underline-offset-2">
+                    {contact.email}
+                  </a>
+                  .
+                </p>
+              )}
               {!hasLegalDetails ? (
                 <p className="mt-2 text-sm text-neutral-500">
                   [DA COMPLETARE: ragione sociale completa, sede legale e P.IVA del titolare — da inserire in
                   <code className="mx-1 rounded bg-neutral-100 px-1.5 py-0.5 text-xs">/content/site.ts</code>
-                  (campo <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-xs">legalEntity</code>) prima
-                  della pubblicazione definitiva.]
+                  (campo <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-xs">legalEntity</code>) non
+                  appena verrà aperta una società dedicata.]
                 </p>
               ) : null}
             </section>

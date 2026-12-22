@@ -21,9 +21,11 @@ export function Footer() {
               Aziende<span className="text-green">In</span>Campo
             </span>
           </div>
-          <p className="max-w-xs text-sm leading-relaxed text-white/60">
-            Evento organizzato da <span className="text-white/90">{siteConfig.organizer}</span>.
-          </p>
+          {siteConfig.organizer ? (
+            <p className="max-w-xs text-sm leading-relaxed text-white/60">
+              Evento organizzato da <span className="text-white/90">{siteConfig.organizer}</span>.
+            </p>
+          ) : null}
           <div className="flex items-center gap-3 pt-2">
             <SocialLink href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`} label="WhatsApp">
               <WhatsAppIcon size={18} />
@@ -77,10 +79,12 @@ export function Footer() {
         {/* Extra bottom padding keeps the fixed WhatsApp button (56px + offset) from covering this row. */}
         <div className="container-page flex flex-col-reverse items-center justify-between gap-4 py-6 pb-[92px] text-xs text-white/40 sm:flex-row sm:pb-[100px]">
           <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Tutti i diritti riservati.</p>
-          <p>
-            {legalEntity.ragioneSociale ?? `Un progetto ${siteConfig.organizer}`}
-            {legalEntity.piva ? ` — P.IVA ${legalEntity.piva}` : ""}
-          </p>
+          {legalEntity.ragioneSociale || siteConfig.organizer ? (
+            <p>
+              {legalEntity.ragioneSociale ?? `Un progetto ${siteConfig.organizer}`}
+              {legalEntity.piva ? ` — P.IVA ${legalEntity.piva}` : ""}
+            </p>
+          ) : null}
         </div>
       </div>
     </footer>

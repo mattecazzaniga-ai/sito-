@@ -35,7 +35,7 @@ export function Testimonials() {
         ) : (
           <div className="grid gap-5 sm:grid-cols-3">
             {testimonials.map((testimonial, index) => (
-              <Reveal key={testimonial.author} delay={index * 0.06}>
+              <Reveal key={index} delay={index * 0.06}>
                 <div className="flex h-full flex-col gap-4 rounded-3xl border border-neutral-200 bg-white p-7">
                   <Quote className="h-6 w-6 text-green" aria-hidden="true" />
                   <p className="text-sm leading-relaxed text-neutral-700">&ldquo;{testimonial.quote}&rdquo;</p>
