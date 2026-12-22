@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Check } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { mediaKitUrl, sponsorNumbers, sponsorTiers, sponsors } from "@/content/site";
@@ -43,12 +44,12 @@ export function Sponsors() {
         <div className="grid gap-5 sm:grid-cols-3">
           {sponsorTiers.map((tier, index) => (
             <Reveal key={tier.name} delay={index * 0.06}>
-              <div
+              <TiltCard
                 className={cn(
-                  "flex h-full flex-col gap-5 rounded-3xl border p-7",
+                  "flex h-full flex-col gap-5 rounded-3xl border p-7 transition-all duration-300 ease-out hover:-translate-y-1.5",
                   tier.highlighted
-                    ? "border-green bg-green/10"
-                    : "border-white/15 bg-white/5"
+                    ? "border-green bg-green/10 hover:border-green"
+                    : "border-white/15 bg-white/5 hover:border-green/40"
                 )}
               >
                 <h3 className="font-display text-xl font-semibold uppercase tracking-wide text-white">
@@ -71,7 +72,7 @@ export function Sponsors() {
                     Vantaggi su misura per la tua azienda: parliamone insieme.
                   </p>
                 )}
-              </div>
+              </TiltCard>
             </Reveal>
           ))}
         </div>

@@ -524,14 +524,56 @@ export type SponsorTierPlan = {
 };
 
 /**
- * Livelli di partnership. [DA COMPLETARE: prezzo e vantaggi per ciascun
- * livello] — finché price/benefits sono vuoti, la card mostra solo il nome
- * e un invito a parlarne, senza inventare cifre o vantaggi.
+ * Livelli di partnership, forniti dall'organizzatore. Ogni livello include
+ * tutti i vantaggi del livello sotto, più i propri (quando un vantaggio
+ * viene esplicitamente potenziato da un livello all'altro — es. il logo
+ * sull'Interview Wall o sul sito che diventa "in posizione privilegiata",
+ * o il post dedicato sostituito dal video — l'elenco riporta solo la
+ * versione aggiornata, per non ripetere lo stesso vantaggio due volte).
  */
 export const sponsorTiers: SponsorTierPlan[] = [
-  { name: "Partner Bronzo", benefits: [] },
-  { name: "Partner Argento", benefits: [] },
-  { name: "Partner Oro", benefits: [], highlighted: true },
+  {
+    name: "Partner Bronzo",
+    price: "150 €",
+    benefits: [
+      "Ringraziamento ufficiale come sponsor",
+      "Banner pubblicitario personale sul campo",
+      "Logo nella sezione sponsor a rotazione sul sito",
+      "Post social collettivo di ringraziamento",
+    ],
+  },
+  {
+    name: "Partner Argento",
+    price: "300 €",
+    benefits: [
+      "Ringraziamento ufficiale come sponsor",
+      "Banner pubblicitario personale sul campo",
+      "Logo nella sezione sponsor a rotazione sul sito",
+      "Post social collettivo di ringraziamento",
+      "Post social dedicato allo sponsor",
+      "Logo sull'Interview Wall",
+      "Possibilità di distribuire materiale promozionale durante l'evento",
+      "Logo a rotazione nelle stories e/o nelle grafiche dei post social",
+    ],
+  },
+  {
+    name: "Partner Oro",
+    price: "600 €",
+    highlighted: true,
+    benefits: [
+      "Ringraziamento ufficiale come sponsor",
+      "Banner pubblicitario personale sul campo",
+      "Logo in posizione privilegiata sul sito",
+      "Post social collettivo di ringraziamento",
+      "Logo in posizione privilegiata sull'Interview Wall",
+      "Possibilità di distribuire materiale promozionale durante l'evento",
+      "Logo a rotazione nelle stories e/o nelle grafiche dei post social",
+      "Video dedicato allo sponsor sui canali social, al posto del post dedicato",
+      "Possibilità di associare il proprio nome a un premio speciale dell'evento",
+      "Esclusività merceologica",
+      "Presentazione come Gold Partner ufficiale di Aziende in Campo",
+    ],
+  },
 ];
 
 export const mediaKitUrl: string | undefined = undefined; // [DA COMPLETARE: link PDF media kit, se disponibile]
