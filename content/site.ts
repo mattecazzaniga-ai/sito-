@@ -49,7 +49,7 @@ export const contact = {
   tiktok: "https://www.tiktok.com/@aziendeincampo",
   // Casella interna dove arrivano le notifiche di iscrizione/contatto —
   // non è mostrata pubblicamente sul sito (quella è contact.email sopra).
-  notificationRecipient: "orisound@gmail.com",
+  notificationRecipient: "orisoundevents@gmail.com",
 };
 
 /**
