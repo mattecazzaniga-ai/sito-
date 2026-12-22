@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
 import { Marquee } from "@/components/ui/marquee";
 import { participants, type Participant } from "@/content/site";
+import { cn } from "@/lib/utils";
 
 export function Participants() {
   return (
@@ -32,8 +33,14 @@ export function Participants() {
 function ParticipantMark({ participant }: { participant: Participant }) {
   if (participant.logo) {
     return (
-      <span className="relative h-14 w-28">
-        <Image src={participant.logo} alt={participant.name} fill sizes="112px" className="object-contain" />
+      <span className={cn("relative h-14 w-28", participant.large && "h-20 w-40")}>
+        <Image
+          src={participant.logo}
+          alt={participant.name}
+          fill
+          sizes={participant.large ? "160px" : "112px"}
+          className="object-contain"
+        />
       </span>
     );
   }

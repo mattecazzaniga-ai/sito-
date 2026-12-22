@@ -422,6 +422,7 @@ export const history = [
 export type Participant = {
   name: string;
   logo?: string; // logo reale fornito dall'organizzatore — se assente, si mostra l'iniziale
+  large?: boolean; // logo mostrato più grande nella striscia loghi
 };
 
 /**
@@ -437,9 +438,9 @@ export type Participant = {
  * aggiunte — finché manca, viene mostrata l'iniziale del nome]
  */
 export const participants: Participant[] = [
-  { name: "Fette di Sole", logo: "/images/logos/fette-di-sole.png" },
-  { name: "Abbi Group", logo: "/images/logos/abbi-group.png" },
-  { name: "Vestis", logo: "/images/logos/vestis.png" },
+  { name: "Fette di Sole", logo: "/images/logos/fette-di-sole.png", large: true },
+  { name: "Abbi Group", logo: "/images/logos/abbi-group.png", large: true },
+  { name: "Vestis", logo: "/images/logos/vestis.png", large: true },
   { name: "Ondulor", logo: "/images/logos/ondulor.png" },
   { name: "Catte Cup", logo: "/images/logos/catte-cup.png" },
   { name: "F.lli Cellino", logo: "/images/logos/fratelli-cellino.png" },
