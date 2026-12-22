@@ -126,7 +126,7 @@ export const projectIntro = {
 
 export const whyParticipate = {
   eyebrow: "Perché partecipare",
-  title: "Le giornate migliori non si vivono dietro una scrivania.",
+  title: "Una squadra che va oltre il campo.",
   description:
     "Ci sono momenti in cui le gerarchie lasciano spazio al gioco, i colleghi diventano compagni di squadra e anche chi normalmente lavora in un altro reparto si ritrova a festeggiare lo stesso gol. Aziende in Campo nasce proprio per questo: offrire alle persone l'occasione di incontrarsi fuori dalla routine quotidiana, condividere nuove emozioni e creare ricordi che continuano anche dopo il fischio finale.",
   benefits: [
@@ -139,19 +139,19 @@ export const whyParticipate = {
     {
       icon: "coffee",
       pillar: "Networking",
-      title: "Incontri che nascono naturalmente",
+      title: "Nuove relazioni, dentro e fuori dal campo",
       description: "Tra una partita e l'altra ci si incontra, si conversa e si conoscono persone di altre realtà: lo sport diventa un'occasione di networking sul territorio.",
     },
     {
       icon: "camera",
       pillar: "Appartenenza",
-      title: "I colori della propria azienda",
+      title: "Orgoglio di indossare la stessa maglia",
       description: "Si scende in campo con la maglia dell'azienda, rappresentandola con orgoglio davanti a colleghi e ad altre realtà del territorio.",
     },
     {
       icon: "sparkles",
       pillar: "Esperienza",
-      title: "Una giornata diversa dal solito",
+      title: "Una giornata da ricordare",
       description: "C'è chi punta alla vittoria, chi vuole divertirsi e chi non vede l'ora di vivere una giornata diversa dalla quotidianità lavorativa: qualunque sia la motivazione, c'è un posto in squadra.",
     },
   ] as const,
@@ -306,8 +306,8 @@ export const howItWorksSteps = [
  * details, names or dates beyond what's written here.
  */
 export type StoryBeat =
-  | { type: "lead"; text: string }
-  | { type: "heading"; text: string }
+  | { type: "lead"; text: string; highlight?: string }
+  | { type: "heading"; text: string; eyebrow?: string }
   | { type: "paragraph"; text: string; highlight?: string; photo?: string }
   | { type: "pullquote"; lines: string[] };
 
@@ -328,12 +328,8 @@ export const storyNarrative = {
   beats: [
     {
       type: "lead",
-      text: "Le aziende fanno parte della vita di un territorio. Ogni giorno creano lavoro, costruiscono relazioni e contribuiscono alla sua crescita. Eppure, al di fuori dell'attività lavorativa, non sempre hanno occasioni per incontrarsi davvero.",
-    },
-    {
-      type: "paragraph",
-      text: "Aziende in Campo nasce per creare proprio quell'occasione: riunire le realtà imprenditoriali del territorio attraverso lo sport, ma anche regalare alle aziende un vero momento di team building, trasformando una semplice giornata di calcio a 5 in un'esperienza da vivere e ricordare.",
-      highlight: "ricordare",
+      text: "Le aziende fanno crescere un territorio, ma raramente hanno occasione di incontrarsi fuori dal lavoro. Aziende in Campo nasce per cambiare questo: riportare le imprese sullo stesso campo da gioco, trasformando una giornata di calcio a 5 in un'esperienza di sport, relazioni e appartenenza.",
+      highlight: "appartenenza",
     },
     {
       type: "pullquote",
@@ -341,7 +337,8 @@ export const storyNarrative = {
     },
     {
       type: "heading",
-      text: "Una tradizione che torna in campo.",
+      eyebrow: "Le origini · Anni '80",
+      text: "Una tradizione che non abbiamo dimenticato.",
     },
     {
       type: "paragraph",
@@ -400,15 +397,13 @@ export const history = [
   {
     year: "2025",
     title: "Il primo fischio",
-    description:
-      "Otto squadre, una prima giornata al MC Sport di Oristano e un'idea che finalmente diventa realtà. Vince Fette di Sole, 3-0 in finale su Abbi Group.",
+    description: "Otto squadre. Il primo torneo. Fette di Sole inaugura l'Albo d'Oro.",
     photo: "/images/albo-doro-2025-fette-di-sole.jpg",
   },
   {
     year: "2026",
     title: "Una nuova conferma",
-    description:
-      "Sette squadre tornano a incontrarsi per la seconda edizione. Vince Diesa S.r.l. (McDonald's), 3-0 in finale sul Consorzio UNO.",
+    description: "Sette squadre. Una seconda edizione e un nuovo campione: Diesa S.r.l. / McDonald's.",
     photo: "/images/albo-doro-2026-diesa-mcdonalds.jpg",
   },
   {
@@ -576,7 +571,6 @@ export const hallOfFameCta = {
 };
 
 export const individualAwardsHeading = {
-  title: "Anche i singoli lasciano il segno.",
   description: "Vincere è una questione di squadra, ma ogni edizione regala anche prestazioni individuali che meritano un riconoscimento.",
 };
 
@@ -732,7 +726,7 @@ export const registrationIncludes = {
 };
 
 export const closingCta = {
-  title: "La prossima squadra potrebbe essere la tua.",
+  title: "Il prossimo fischio d'inizio potrebbe essere il tuo.",
   description: "Bastano una maglia e la voglia di scendere in campo: al resto pensiamo noi.",
   cta: "Porta la tua azienda in campo",
 };

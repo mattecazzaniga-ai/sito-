@@ -78,7 +78,7 @@ export function History() {
               </h3>
               <p className="max-w-xs text-sm leading-relaxed text-neutral-600">
                 {entry.isNext
-                  ? `${eventInfo.dateLabel}. Il prossimo capitolo non è ancora stato scritto: potrebbe esserci anche la tua azienda.`
+                  ? `${eventInfo.dateLabel}. La terza edizione: nuove aziende, nuove squadre e un altro capitolo tutto da scrivere.`
                   : entry.description}
               </p>
               {entry.isNext ? (

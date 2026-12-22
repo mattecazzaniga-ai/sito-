@@ -135,7 +135,7 @@ export function StoryNarrative() {
             return (
               <Reveal key={`lead-${index}`}>
                 <p className="mx-auto max-w-3xl text-balance font-display text-2xl font-medium leading-snug text-ink sm:text-3xl">
-                  {beat.text}
+                  <HighlightWord text={beat.text} word={beat.highlight} />
                 </p>
               </Reveal>
             );
@@ -144,9 +144,16 @@ export function StoryNarrative() {
           if (beat.type === "heading") {
             return (
               <Reveal key={`heading-${index}`}>
-                <h2 className="mx-auto max-w-2xl text-balance text-center font-display text-2xl font-bold uppercase tracking-wide text-ink sm:text-4xl">
-                  {beat.text}
-                </h2>
+                <div className="mx-auto flex max-w-2xl flex-col items-center gap-2 text-center">
+                  {beat.eyebrow ? (
+                    <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-green">
+                      {beat.eyebrow}
+                    </span>
+                  ) : null}
+                  <h2 className="text-balance font-display text-2xl font-bold uppercase tracking-wide text-ink sm:text-4xl">
+                    {beat.text}
+                  </h2>
+                </div>
               </Reveal>
             );
           }

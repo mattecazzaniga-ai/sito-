@@ -70,7 +70,7 @@ export function Gallery() {
       <div className="container-page flex flex-col gap-12">
         <SectionHeading
           eyebrow="L'esperienza"
-          title="Ci sono giornate che meritano di essere rivissute."
+          title="Le emozioni hanno una storia."
           description="Un gol all'ultimo minuto, una parata decisiva, una premiazione: ogni fotografia racconta un pezzo di Aziende in Campo. Sfoglia la galleria e scopri l'atmosfera delle edizioni passate."
         />
 
