@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Calendar, Volleyball, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { eventInfo } from "@/lib/content";
+import { eventInfo } from "@/content/site";
 import { DUR, EASE_OUT, staggerContainer } from "@/lib/motion";
 
 const headlineLine = {

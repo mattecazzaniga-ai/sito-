@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Medal, Trophy } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { PlaceholderVisual } from "@/components/ui/placeholder-visual";
-import { hallOfFame, individualAwards, type HallOfFameEntry } from "@/lib/content";
+import { hallOfFame, individualAwards, type HallOfFameEntry } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 

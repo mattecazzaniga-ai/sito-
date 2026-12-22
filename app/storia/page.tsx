@@ -3,7 +3,7 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { StoryNarrative } from "@/components/sections/story-narrative";
 import { History } from "@/components/sections/history";
-import { siteConfig } from "@/lib/content";
+import { siteConfig } from "@/content/site";
 
 const title = "Storia";
 const description = `La storia di ${siteConfig.name}, il torneo di calcio a 5 tra aziende del territorio di Oristano.`;

@@ -1,5 +1,5 @@
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
-import { participants } from "@/lib/content";
+import { participants } from "@/content/site";
 
 export default function AdminAziendePage() {
   return (

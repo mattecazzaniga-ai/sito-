@@ -1,20 +1,16 @@
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
-import { EventIntro } from "@/components/sections/event-intro";
 import { Stats } from "@/components/sections/stats";
-import { Values } from "@/components/sections/values";
 import { WhyParticipate } from "@/components/sections/why-participate";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Participants } from "@/components/sections/participants";
 import { HowItWorks } from "@/components/sections/how-it-works";
-import { Format } from "@/components/sections/format";
 import { Gallery } from "@/components/sections/gallery";
 import { Sponsors } from "@/components/sections/sponsors";
 import { Registration } from "@/components/sections/registration";
 import { Faq } from "@/components/sections/faq";
-import { FinalCta } from "@/components/sections/final-cta";
-import { faqItems } from "@/lib/content";
+import { faqItems } from "@/content/site";
 
 export default function Home() {
   const faqJsonLd = {
@@ -42,19 +38,15 @@ export default function Home() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />
-        <EventIntro />
-        <Values />
+        <Participants />
         <Stats />
         <WhyParticipate />
-        <Testimonials />
-        <Participants />
         <HowItWorks />
-        <Format />
+        <Testimonials />
         <Gallery />
+        <Sponsors />
         <Faq />
         <Registration />
-        <Sponsors />
-        <FinalCta />
       </main>
       <Footer />
     </>

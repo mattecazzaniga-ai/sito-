@@ -2,11 +2,9 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { Camera } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
-import { PlaceholderVisual } from "@/components/ui/placeholder-visual";
-import { storyNarrative, type StoryBeat } from "@/lib/content";
+import { founder, storyNarrative, type StoryBeat } from "@/content/site";
 import { EASE_OUT, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -52,7 +50,7 @@ function ParallaxPhoto({ src, alt }: { src: string; alt: string }) {
 }
 
 function ParagraphBeat({ beat, index }: { beat: Extract<StoryBeat, { type: "paragraph" }>; index: number }) {
-  if (!beat.photo && !beat.photoPending) {
+  if (!beat.photo) {
     return (
       <Reveal>
         <p className="mx-auto max-w-2xl text-balance text-lg leading-relaxed text-neutral-700 sm:text-xl">
@@ -67,19 +65,31 @@ function ParagraphBeat({ beat, index }: { beat: Extract<StoryBeat, { type: "para
   return (
     <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <Reveal className={cn(imageFirst ? "lg:order-1" : "lg:order-2")}>
-        {beat.photo ? (
-          <ParallaxPhoto src={beat.photo} alt="Momento di una giornata di Aziende in Campo" />
-        ) : (
-          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl sm:aspect-[3/4]">
-            <PlaceholderVisual icon={Camera} label="Foto in arrivo" tone="anthracite" className="h-full w-full" />
-          </div>
-        )}
+        <ParallaxPhoto src={beat.photo} alt="Momento di una giornata di Aziende in Campo" />
       </Reveal>
       <Reveal delay={0.08} className={cn(imageFirst ? "lg:order-2" : "lg:order-1")}>
         <p className="text-balance text-lg leading-relaxed text-neutral-700 sm:text-xl">
           <HighlightWord text={beat.text} word={beat.highlight} />
         </p>
       </Reveal>
+    </div>
+  );
+}
+
+function FounderNote() {
+  if (!founder.name || !founder.quote) return null;
+
+  return (
+    <div className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
+      {founder.photo ? (
+        <div className="relative h-20 w-20 overflow-hidden rounded-full">
+          <Image src={founder.photo} alt={founder.name} fill sizes="80px" className="object-cover" />
+        </div>
+      ) : null}
+      <p className="text-balance text-lg italic leading-relaxed text-neutral-700 sm:text-xl">
+        &ldquo;{founder.quote}&rdquo;
+      </p>
+      <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink">{founder.name}</p>
     </div>
   );
 }
@@ -104,6 +114,8 @@ export function StoryNarrative() {
             {storyNarrative.title}
           </motion.h1>
         </div>
+
+        <FounderNote />
 
         {storyNarrative.beats.map((beat, index) => {
           if (beat.type === "lead") {

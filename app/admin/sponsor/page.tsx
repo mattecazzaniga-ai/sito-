@@ -1,5 +1,5 @@
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
-import { sponsors } from "@/lib/content";
+import { sponsors } from "@/content/site";
 
 const tierLabel = { main: "Main Partner", gold: "Gold Partner", partner: "Partner" };
 

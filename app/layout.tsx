@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
-import { contact, eventInfo, siteConfig } from "@/lib/content";
+import { contact, eventInfo, siteConfig } from "@/content/site";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 
 const barlowCondensed = Barlow_Condensed({

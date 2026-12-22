@@ -1,7 +1,7 @@
 import { Quote } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { testimonials } from "@/lib/content";
+import { testimonials } from "@/content/site";
 
 export function Testimonials() {
   return (

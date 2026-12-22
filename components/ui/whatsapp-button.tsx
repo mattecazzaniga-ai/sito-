@@ -3,7 +3,7 @@
 import { type MouseEvent, useRef } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
-import { contact } from "@/lib/content";
+import { contact } from "@/content/site";
 
 export function WhatsAppButton() {
   const digits = contact.phone.replace(/\D/g, "");

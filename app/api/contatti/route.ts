@@ -1,15 +1,21 @@
 import { NextResponse } from "next/server";
+import { notifyOrganizer } from "@/lib/email";
 
 export type ContattoPayload = {
   nome: string;
   email: string;
   messaggio: string;
   tipo: "generico" | "partnership";
+  privacyAccettata: boolean;
 };
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Generic + partnership contact intake. Same pattern as /api/iscrizioni:
- * validates and acknowledges, but does not persist anywhere yet.
+ * validates (including the required privacy consent), logs with a consent
+ * timestamp and notifies the organizer by email. Not persisted anywhere
+ * yet — see the TODO below.
  */
 export async function POST(request: Request) {
   let payload: Partial<ContattoPayload>;
@@ -24,13 +30,32 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "missing_fields" }, { status: 422 });
   }
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-  if (!emailPattern.test(String(payload.email))) {
+  if (!EMAIL_PATTERN.test(String(payload.email))) {
     return NextResponse.json({ ok: false, error: "invalid_email" }, { status: 422 });
   }
 
+  if (!payload.privacyAccettata) {
+    return NextResponse.json({ ok: false, error: "privacy_not_accepted" }, { status: 422 });
+  }
+
+  const record = {
+    ...payload,
+    consentedAt: new Date().toISOString(),
+  };
+
   // TODO: forward to the organizer's inbox / CRM once available.
-  console.log("[contatti] nuovo messaggio", payload);
+  console.log("[contatti] nuovo messaggio", record);
+
+  await notifyOrganizer(
+    `Nuovo messaggio (${payload.tipo === "partnership" ? "partnership" : "generico"}): ${payload.nome}`,
+    [
+      `Nome: ${payload.nome}`,
+      `Email: ${payload.email}`,
+      `Tipo: ${payload.tipo === "partnership" ? "Diventare partner / sponsor" : "Informazioni generali"}`,
+      `Messaggio: ${payload.messaggio}`,
+      `Consenso privacy registrato il: ${record.consentedAt}`,
+    ].join("\n")
+  );
 
   return NextResponse.json({ ok: true });
 }

@@ -1,12 +1,18 @@
 /**
  * Single source of truth for every editable string on the site.
  *
- * Everything marked "PLACEHOLDER" is not a real, confirmed detail — swap it
- * for the real value as soon as it is known. Facts about past editions
- * (Albo d'Oro, premi individuali, chi ha partecipato) must stay accurate:
- * do not add a name, a result or a number that isn't verified. Nothing
- * here is wired to a backend yet; the shapes below are what the future
- * admin dashboard (see /app/admin) is expected to write to.
+ * This is the one file the organizer should touch to update the site:
+ * dates, numbers, participating companies, reviews, registration
+ * inclusions/price, sponsor tiers, contacts and legal/billing details.
+ *
+ * Everything marked [DA COMPLETARE: ...] is a real gap, not a fabricated
+ * value — fill it in as soon as the real detail is known. Facts about past
+ * editions (Albo d'Oro, premi individuali, chi ha partecipato) must stay
+ * accurate: do not add a name, a result or a number that isn't verified.
+ *
+ * Rule for every component reading from here: if an optional field below
+ * is empty/undefined, the section or row that depends on it must not be
+ * rendered at all — never show a fallback or an invented value.
  */
 
 export const siteConfig = {
@@ -20,70 +26,73 @@ export const siteConfig = {
   locale: "it_IT",
 };
 
+/**
+ * Dati legali del titolare del trattamento, richiesti da Privacy Policy e
+ * footer. Tutti [DA COMPLETARE]: finché mancano, Privacy Policy e footer
+ * mostrano un avviso dedicato invece di un dato inventato.
+ */
+export const legalEntity = {
+  ragioneSociale: undefined as string | undefined, // [DA COMPLETARE: ragione sociale completa di Orisound]
+  sedeLegale: undefined as string | undefined, // [DA COMPLETARE: indirizzo sede legale]
+  piva: undefined as string | undefined, // [DA COMPLETARE: partita IVA / codice fiscale]
+};
+
 export const contact = {
-  email: "orisoundevent@gmail.com",
+  email: "info@aziendeincampo.it",
   phone: "+39 333 579 3417",
   instagram: "https://instagram.com/aziendeincampo",
   tiktok: "https://www.tiktok.com/@aziendeincampo",
 };
 
+/**
+ * Struttura di navigazione: Home · Il torneo (menu a tendina) · Come
+ * funziona · Sponsor · FAQ. Il pulsante di iscrizione non fa parte di
+ * questo elenco: resta sempre visibile a parte nella navbar.
+ */
+export const navDropdown = {
+  label: "Il torneo",
+  items: [
+    { label: "La nostra storia", href: "/storia" },
+    { label: "Albo d'oro", href: "/albo-doro" },
+    { label: "Galleria", href: "/#galleria" },
+  ],
+};
+
 export const navLinks = [
   { label: "Home", href: "/#home" },
-  { label: "Storia", href: "/storia" },
-  { label: "Perché partecipare", href: "/#perche-partecipare" },
-  { label: "Albo d'oro", href: "/albo-doro" },
-  { label: "Iscrizioni", href: "/#iscrizione" },
+  { label: "Come funziona", href: "/#come-funziona" },
+  { label: "Sponsor", href: "/#sponsor" },
   { label: "FAQ", href: "/#faq" },
 ];
 
 export const eventInfo = {
   sport: "Calcio a 5",
-  dateLabel: "Prossima edizione", // PLACEHOLDER — data della 3ª edizione non ancora annunciata
+  // Stato attuale della prossima edizione: non ancora una data precisa.
+  // Quando sarà nota, sostituire con la data esatta (es. "17 maggio 2027").
+  dateLabel: "Primavera 2027",
+  isPreciseDate: false, // true quando dateLabel diventa una data esatta: abilita il JSON-LD SportsEvent
+  registrationDeadline: undefined as string | undefined, // [DA COMPLETARE: scadenza iscrizioni, es. "28 febbraio 2027"]
+  priorityDeadline: undefined as string | undefined, // [DA COMPLETARE: entro quando le aziende delle edizioni passate hanno la precedenza]
   location: "Via Ghilarza 1, Oristano", // sede: MC Sport Oristano
 };
 
-export const eventIntro = {
-  eyebrow: "Il concept",
-  title: "Il calcio a 5, vissuto insieme.",
-  paragraphs: [
-    "Aziende in Campo è il torneo di calcio a 5 che porta le aziende del territorio di Oristano fuori dai loro uffici: in campo, il gioco di squadra diventa il modo più naturale per fare vero team building.",
-    "Ogni partita è anche un'occasione di networking: colleghi che si conoscono meglio fuori dall'ufficio, aziende che si incontrano senza il filtro di una riunione.",
-  ],
-  highlights: [
-    { label: "Sport", value: "Calcio a 5" },
-    { label: "Team building", value: "Fuori dall'ufficio" },
-    { label: "Networking", value: "Tra aziende" },
-  ],
-};
-
 /**
- * Numeri reali comunicati dall'organizzatore (non stime): aggiornare a ogni
- * nuova edizione. Niente extra qui — solo cifre confermate.
+ * Numeri reali comunicati dall'organizzatore: aggiornare a ogni nuova
+ * edizione. [DA COMPLETARE: verificare questi valori prima della
+ * pubblicazione] — forniti dall'organizzatore, da confermare.
  */
 export const impactStats = [
   { value: 2, suffix: "", label: "Edizioni disputate" },
-  { value: 200, suffix: "+", label: "Atleti in campo" },
-  { value: 500, suffix: "+", label: "Presenze totali" },
-  { value: 9, suffix: "", label: "Aziende coinvolte" },
+  { value: 15, suffix: "", label: "Squadre coinvolte" },
+  { value: 13, suffix: "", label: "Aziende coinvolte" },
+  { value: 300, suffix: "+", label: "Persone a edizione" },
 ];
-
-export const valuesContent = {
-  eyebrow: "Il vero valore",
-  title: "Le relazioni non si costruiscono in ufficio.",
-  description:
-    "Sul campo sì: una partita basta per far parlare tra loro colleghi che in azienda si incrociano appena.",
-  pillars: [
-    { icon: "handshake", label: "Fiducia" },
-    { icon: "users", label: "Collaborazione" },
-    { icon: "heart", label: "Appartenenza" },
-    { icon: "camera", label: "Ricordi" },
-  ] as const,
-};
 
 export const whyParticipate = {
   eyebrow: "Perché partecipare",
   title: "Cosa si porta a casa la tua azienda.",
-  description: "Oltre alla partita, resta questo.",
+  description:
+    "Un team building completo, senza doverlo organizzare tu. Colleghi che si conoscono meglio fuori dall'ufficio, aziende del territorio che si incontrano senza il filtro di una riunione.",
   benefits: [
     {
       icon: "award",
@@ -112,9 +121,17 @@ export type Testimonial = {
   quote: string;
   author: string;
   role: string;
+  company?: string;
+  logo?: string;
 };
 
-// Recensioni reali raccolte dall'organizzatore, in forma anonima.
+/**
+ * Recensioni. Quelle sotto sono anonime (fornite così dall'organizzatore) e
+ * restano finché non arrivano recensioni con nome, ruolo e azienda reali.
+ * [DA COMPLETARE: recensioni con nome, ruolo e azienda] — quando disponibili,
+ * sostituire author/role (e aggiungere company/logo) con i dati reali:
+ * il componente le mostra automaticamente con lo stesso layout.
+ */
 export const testimonials: Testimonial[] = [
   {
     quote: "È stata un'iniziativa molto bella. Mi sono divertito tantissimo e spero di ripeterla anche l'anno prossimo.",
@@ -211,51 +228,38 @@ export const galleryPhotos: GalleryPhoto[] = [
   },
 ];
 
+/**
+ * "Come funziona la giornata": unisce il percorso di iscrizione e la
+ * struttura della giornata (gironi + eliminazione diretta, pausa pranzo,
+ * premiazione) in un unico elenco di 5 passaggi.
+ */
 export const howItWorksSteps = [
   {
     number: "01",
-    title: "Iscrivi la tua azienda",
-    description:
-      "Compila il form di iscrizione: bastano pochi minuti per prenotare il posto della tua azienda al torneo.",
+    title: "Iscrivi l'azienda",
+    description: "Compili il modulo in 2 minuti, ti ricontattiamo entro 24 ore.",
   },
   {
     number: "02",
-    title: "Forma la tua squadra",
-    description:
-      "Coinvolgi i tuoi colleghi e costruisci la squadra di calcio a 5 che rappresenterà l'azienda: fino a 12 giocatori per squadra.",
+    title: "Forma la squadra",
+    description: "Da 5 a 12 giocatori più 2 accompagnatori. Non serve essere atleti.",
   },
   {
     number: "03",
-    title: "Scendi in campo",
-    description:
-      "Il giorno del torneo affronti le altre squadre aziendali del territorio, tra fase a gironi e fase finale.",
+    title: "Fase a gironi",
+    description: "Tutte le squadre si affrontano nella prima fase.",
   },
   {
     number: "04",
-    title: "Vivi l'evento",
-    description:
-      "Partite, premiazione e networking informale: la giornata continua ben oltre il fischio finale.",
+    title: "Pausa pranzo",
+    description: "Pranzo e chiacchiere tra le aziende, a metà giornata.",
+  },
+  {
+    number: "05",
+    title: "Fase finale e premiazione",
+    description: "Semifinali, finali, coppe e premi individuali.",
   },
 ];
-
-/**
- * Identity chips shown at the top of the Format section. These describe the
- * event, not numbers to display elsewhere (no team counts on the site).
- */
-export const formatIdentity = [
-  { icon: "ball", label: "Calcio a 5" },
-  { icon: "trophy", label: "Torneo" },
-  { icon: "users", label: "Squadre aziendali" },
-  { icon: "calendar", label: "Giornata di evento" },
-] as const;
-
-// Solo fatti confermati o segnaposto dichiarati come tali: nessuna regola inventata.
-export const formatDetails = {
-  structure: "Fase a gironi seguita da eliminazione diretta",
-  lunch: "Pausa pranzo per tutte le squadre a metà giornata",
-  awards: "Premiazione a fine giornata per la squadra vincitrice e i riconoscimenti individuali",
-  funFactor: "Tanto divertimento e team building tra le aziende del territorio",
-};
 
 /**
  * Editorial origin story for /storia. Verbatim copy provided by the
@@ -264,8 +268,19 @@ export const formatDetails = {
  */
 export type StoryBeat =
   | { type: "lead"; text: string }
-  | { type: "paragraph"; text: string; highlight?: string; photo?: string; photoPending?: boolean }
+  | { type: "paragraph"; text: string; highlight?: string; photo?: string }
   | { type: "pullquote"; lines: string[] };
+
+/**
+ * Fondatore del torneo: nome, foto e un breve testo in prima persona.
+ * [DA COMPLETARE: nome, foto, testo del fondatore] — finché è vuoto, la
+ * pagina Storia non mostra alcun blocco dedicato (il blocco è opzionale).
+ */
+export const founder = {
+  name: undefined as string | undefined,
+  photo: undefined as string | undefined,
+  quote: undefined as string | undefined,
+};
 
 export const storyNarrative = {
   eyebrow: "La storia",
@@ -277,8 +292,8 @@ export const storyNarrative = {
     },
     {
       type: "paragraph",
-      text: "Da questa osservazione nasce Aziende in Campo: dall'idea di un ragazzo con la passione per lo sport e per il proprio territorio, che ha immaginato un evento capace di portare le aziende fuori dall'ufficio e dentro una giornata diversa, fatta di calcio a 5, relazioni e divertimento.",
-      highlight: "passione",
+      text: "Da questa osservazione nasce Aziende in Campo: un evento pensato per portare le aziende fuori dall'ufficio e dentro una giornata diversa, fatta di calcio a 5, relazioni e divertimento.",
+      highlight: "divertimento",
     },
     {
       type: "pullquote",
@@ -288,7 +303,7 @@ export const storyNarrative = {
       type: "paragraph",
       text: "Non è un'idea nata dal nulla. Un torneo di calcio a 5 tra aziende, in questo territorio, esisteva già: si era fermato, ma non è mai stato dimenticato. Aziende in Campo nasce anche per questo, per riportarlo in campo e trasformarlo in un appuntamento che il territorio possa aspettare ogni anno.",
       highlight: "riportarlo in campo",
-      photoPending: true, // foto del vecchio torneo in arrivo dall'organizzatore
+      photo: "/images/azione-contrasto-ondulor-cellini.jpg",
     },
     {
       type: "paragraph",
@@ -320,12 +335,27 @@ export const storyNarrative = {
 };
 
 /**
- * Project history. No team-count numbers belong here — see REGOLA SUI DATI.
+ * Project history. Ogni voce è un fatto verificato; la terza edizione
+ * (2027) legge la data da eventInfo invece di una stringa fissa, perché non
+ * è ancora precisa.
  */
 export const history = [
-  { year: "2025", title: "Nasce Aziende in Campo", description: "La prima edizione, tenuta in via Ghilarza 1 a Oristano, dà il via al torneo di calcio a 5 tra le aziende del territorio." },
-  { year: "2026", title: "Seconda edizione", description: "Il torneo torna con più miglioramenti e nuovi obiettivi." },
-  { year: "2027", title: "Prossima edizione", description: "Informazioni in arrivo." }, // PLACEHOLDER
+  {
+    year: "2025",
+    title: "Nasce Aziende in Campo",
+    description: "8 squadre al MC Sport di Oristano. Vince Fette di Sole, 3-0 in finale su Abbi Group.",
+  },
+  {
+    year: "2026",
+    title: "Seconda edizione",
+    description: "7 squadre. Vince Diesa S.r.l. (McDonald's), 3-0 in finale sul Consorzio UNO.",
+  },
+  {
+    year: "2027",
+    title: "Terza edizione",
+    description: "", // generata dinamicamente dal componente a partire da eventInfo.dateLabel
+    isNext: true,
+  },
 ];
 
 export type Participant = {
@@ -339,9 +369,11 @@ export type Participant = {
  * nome, come richiesto per la sezione "Chi è già sceso in campo".
  *
  * Fonti: giornaledioristano.it e ornews.it (edizione 2026); ornews.it
- * (edizione 2025). Verificare prima di ogni modifica — non aggiungere un
+ * (edizione 2025); organizzatore (F3DN, F.C. Fustellati, Bump Bar, Banda
+ * Musicale Orfeo). Verificare prima di ogni modifica — non aggiungere un
  * nome che non abbia una fonte giornalistica o una conferma diretta
- * dell'organizzazione.
+ * dell'organizzazione. [DA COMPLETARE: file dei loghi per le 4 aziende
+ * aggiunte — finché manca, viene mostrata l'iniziale del nome]
  */
 export const participants: Participant[] = [
   { name: "Fette di Sole", logo: "/images/logos/fette-di-sole.png" },
@@ -353,6 +385,10 @@ export const participants: Participant[] = [
   { name: "Simec", logo: "/images/logos/simec.png" },
   { name: "Diesa S.r.l. (McDonald's)", logo: "/images/logos/mcdonalds.webp" },
   { name: "Consorzio UNO – Università di Oristano", logo: "/images/logos/consorzio-uno.png" },
+  { name: "F3DN" },
+  { name: "F.C. Fustellati" },
+  { name: "Bump Bar" },
+  { name: "Banda Musicale Orfeo" },
 ];
 
 export type HallOfFameEntry = {
@@ -442,10 +478,64 @@ export type SponsorTier = "main" | "gold" | "partner";
 export type Sponsor = {
   name: string;
   tier: SponsorTier;
+  logo?: string;
 };
 
 // Nessuno sponsor confermato al momento: la sezione pubblica mostra solo l'invito a diventare partner.
 export const sponsors: Sponsor[] = [];
+
+/**
+ * Numeri usati nella sezione Sponsor per vendere la partnership.
+ * [DA COMPLETARE: verificare questi valori prima della pubblicazione] —
+ * forniti dall'organizzatore, da confermare.
+ */
+export const sponsorNumbers = {
+  attendees: "300+",
+  attendeesLabel: "persone all'evento",
+  postViews: "8.500",
+  postViewsLabel: "visualizzazioni sul post dei vincitori",
+  companies: "13",
+  companiesLabel: "aziende del territorio",
+};
+
+export type SponsorTierPlan = {
+  name: string;
+  price?: string; // es. "Da 300 € + IVA" — se assente, il prezzo non viene mostrato
+  benefits: string[]; // se vuoto, la card invita a contattare per i dettagli
+  highlighted?: boolean;
+};
+
+/**
+ * Livelli di partnership. [DA COMPLETARE: prezzo e vantaggi per ciascun
+ * livello] — finché price/benefits sono vuoti, la card mostra solo il nome
+ * e un invito a parlarne, senza inventare cifre o vantaggi.
+ */
+export const sponsorTiers: SponsorTierPlan[] = [
+  { name: "Partner Bronzo", benefits: [] },
+  { name: "Partner Argento", benefits: [] },
+  { name: "Partner Oro", benefits: [], highlighted: true },
+];
+
+export const mediaKitUrl: string | undefined = undefined; // [DA COMPLETARE: link PDF media kit, se disponibile]
+
+/**
+ * Cosa include l'iscrizione. [DA COMPLETARE: confermare o modificare le
+ * voci] — elenco indicativo da verificare con l'organizzatore prima della
+ * pubblicazione. price è opzionale: se assente non viene mostrato alcun
+ * prezzo.
+ */
+export const registrationIncludes = {
+  items: [
+    "Torneo completo: fase a gironi e fase finale",
+    "Squadra fino a 12 giocatori + 2 accompagnatori",
+    "Arbitri per tutte le partite",
+    "Pranzo per tutta la squadra",
+    "Copertura assicurativa",
+    "Foto e video della giornata, pronti per i canali aziendali",
+    "Premiazione: coppe per le squadre e premi individuali",
+  ],
+  price: undefined as string | undefined, // [DA COMPLETARE: es. "180 € + IVA a squadra"]
+};
 
 export const faqItems = [
   {
@@ -462,6 +552,26 @@ export const faqItems = [
     question: "Quante persone servono per formare una squadra?",
     answer:
       "Ogni squadra è formata da un minimo di 5 a un massimo di 12 giocatori, più 2 accompagnatori/allenatori.",
+  },
+  {
+    question: "Quanto costa partecipare?",
+    answer:
+      "La quota dipende dal numero di squadre e dai servizi scelti. Compila il modulo o scrivici su WhatsApp: ti mandiamo il preventivo entro 24 ore." +
+      (registrationIncludes.price ? ` A partire da ${registrationIncludes.price}.` : ""),
+  },
+  {
+    question: "Entro quando bisogna iscriversi?",
+    answer:
+      `Le iscrizioni chiudono${eventInfo.registrationDeadline ? ` il ${eventInfo.registrationDeadline}` : ""} o al raggiungimento dei posti disponibili. Le aziende delle edizioni passate hanno la precedenza` +
+      (eventInfo.priorityDeadline ? ` fino al ${eventInfo.priorityDeadline}.` : "."),
+  },
+  {
+    question: "Emettete fattura?",
+    answer: "Sì, emettiamo regolare fattura all'azienda.",
+  },
+  {
+    question: "C'è un'assicurazione?",
+    answer: "Sì, tutti i partecipanti sono coperti da assicurazione per la durata dell'evento.",
   },
   {
     question: "Un'azienda può iscrivere più di una squadra?",
@@ -511,9 +621,11 @@ export const footerLinks = {
       title: "Naviga",
       links: [
         { label: "Home", href: "/#home" },
-        { label: "Storia", href: "/storia" },
-        { label: "Perché partecipare", href: "/#perche-partecipare" },
+        { label: "La nostra storia", href: "/storia" },
         { label: "Albo d'oro", href: "/albo-doro" },
+        { label: "Come funziona", href: "/#come-funziona" },
+        { label: "Sponsor", href: "/#sponsor" },
+        { label: "FAQ", href: "/#faq" },
         { label: "Iscrizioni", href: "/#iscrizione" },
       ],
     },

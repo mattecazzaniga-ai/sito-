@@ -1,7 +1,7 @@
 import { Building2, ClipboardList, Handshake, Trophy } from "lucide-react";
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { AdminStatCard } from "@/components/admin/admin-stat-card";
-import { hallOfFame, participants, sponsors } from "@/lib/content";
+import { hallOfFame, participants, sponsors } from "@/content/site";
 
 export default function AdminOverviewPage() {
   return (

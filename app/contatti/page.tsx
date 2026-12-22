@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { ContactForm } from "@/components/sections/contact-form";
-import { contact, siteConfig } from "@/lib/content";
+import { contact, siteConfig } from "@/content/site";
 
 const title = "Contatti";
 const description = `Contatta il team di ${siteConfig.name} per informazioni o per diventare partner dell'evento.`;
@@ -47,7 +48,9 @@ export default function ContattiPage() {
             </div>
           </div>
 
-          <ContactForm />
+          <Suspense fallback={null}>
+            <ContactForm />
+          </Suspense>
         </div>
       </main>
       <Footer />

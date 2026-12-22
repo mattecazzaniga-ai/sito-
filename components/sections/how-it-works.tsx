@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
-import { howItWorksSteps } from "@/lib/content";
+import { howItWorksSteps } from "@/content/site";
 
 export function HowItWorks() {
   const containerRef = useRef<HTMLOListElement>(null);
@@ -18,13 +18,13 @@ export function HowItWorks() {
       <div className="container-page flex flex-col gap-14">
         <SectionHeading
           eyebrow="Il percorso"
-          title="Come funziona"
-          description="Quattro passi per portare la tua azienda dal form di iscrizione al campo."
+          title="Come funziona la giornata"
+          description="Dal modulo di iscrizione alla premiazione, in 5 passaggi."
         />
 
         <ol
           ref={containerRef}
-          className="relative grid gap-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-4"
+          className="relative grid gap-10 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-5"
         >
           <div
             className="absolute left-4 top-4 hidden h-[2px] w-[calc(100%-2rem)] bg-neutral-300 lg:block"

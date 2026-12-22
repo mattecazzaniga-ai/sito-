@@ -1,21 +1,40 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { useSearchParams } from "next/navigation";
+import { CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { SelectField, TextField, TextareaField } from "@/components/ui/form-field";
+import { CheckboxField, SelectField, TextField, TextareaField } from "@/components/ui/form-field";
+import { contact } from "@/content/site";
 
 type FormState = {
   nome: string;
   email: string;
   tipo: "generico" | "partnership";
   messaggio: string;
+  privacyAccettata: boolean;
 };
 
-const initialState: FormState = { nome: "", email: "", tipo: "generico", messaggio: "" };
+function buildInitialState(tipo: "generico" | "partnership"): FormState {
+  return { nome: "", email: "", tipo, messaggio: "", privacyAccettata: false };
+}
+
+function buildWhatsappFallbackLink(form: FormState) {
+  const digits = contact.phone.replace(/\D/g, "");
+  const lines = [
+    "Ciao! Ho provato a scrivervi dal sito ma non sono riuscito a inviare il modulo contatti.",
+    `Nome: ${form.nome || "-"}`,
+    `Email: ${form.email || "-"}`,
+    `Messaggio: ${form.messaggio || "-"}`,
+  ];
+  return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
 
 export function ContactForm() {
-  const [form, setForm] = useState<FormState>(initialState);
+  const searchParams = useSearchParams();
+  const initialTipo = searchParams.get("tipo") === "partnership" ? "partnership" : "generico";
+  const [form, setForm] = useState<FormState>(() => buildInitialState(initialTipo));
+  const [privacyError, setPrivacyError] = useState<string | undefined>();
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
@@ -24,6 +43,14 @@ export function ContactForm() {
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (status === "submitting") return;
+
+    if (!form.privacyAccettata) {
+      setPrivacyError("Devi accettare l'informativa privacy per continuare.");
+      return;
+    }
+    setPrivacyError(undefined);
+
     setStatus("submitting");
     try {
       const response = await fetch("/api/contatti", {
@@ -33,7 +60,7 @@ export function ContactForm() {
       });
       if (!response.ok) throw new Error("failed");
       setStatus("success");
-      setForm(initialState);
+      setForm(buildInitialState(form.tipo));
     } catch {
       setStatus("error");
     }
@@ -57,6 +84,7 @@ export function ContactForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <TextField
           label="Nome"
+          name="nome"
           required
           autoComplete="name"
           value={form.nome}
@@ -64,6 +92,7 @@ export function ContactForm() {
         />
         <TextField
           label="Email"
+          name="email"
           type="email"
           required
           autoComplete="email"
@@ -73,6 +102,7 @@ export function ContactForm() {
       </div>
       <SelectField
         label="Tipo di richiesta"
+        name="tipo"
         value={form.tipo}
         onChange={(e) => update("tipo", e.target.value as FormState["tipo"])}
       >
@@ -81,15 +111,45 @@ export function ContactForm() {
       </SelectField>
       <TextareaField
         label="Messaggio"
+        name="messaggio"
         required
         rows={5}
         value={form.messaggio}
         onChange={(e) => update("messaggio", e.target.value)}
       />
+      <CheckboxField
+        label={
+          <>
+            Ho letto l&rsquo;{" "}
+            <a href="/privacy-policy" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-green">
+              informativa privacy
+            </a>
+          </>
+        }
+        name="privacyAccettata"
+        required
+        checked={form.privacyAccettata}
+        onChange={(e) => {
+          update("privacyAccettata", e.target.checked);
+          if (e.target.checked) setPrivacyError(undefined);
+        }}
+        error={privacyError}
+      />
       {status === "error" ? (
-        <p role="alert" className="text-sm font-medium text-red-600">
-          Non siamo riusciti a inviare il messaggio. Riprova o scrivici direttamente via email.
-        </p>
+        <div role="alert" className="flex flex-col gap-2 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+          <span className="flex items-start gap-3">
+            <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            Qualcosa è andato storto.
+          </span>
+          <a
+            href={buildWhatsappFallbackLink(form)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold underline underline-offset-2"
+          >
+            Scrivici su WhatsApp →
+          </a>
+        </div>
       ) : null}
       <Button type="submit" size="lg" disabled={status === "submitting"} className="w-full sm:w-auto">
         {status === "submitting" ? (

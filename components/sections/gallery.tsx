@@ -6,7 +6,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ImageIcon, X } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { galleryPhotos } from "@/lib/content";
+import { Button } from "@/components/ui/button";
+import { galleryPhotos } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
 
 export function Gallery() {
@@ -82,6 +83,12 @@ export function Gallery() {
             </button>
           </Reveal>
         )}
+
+        <Reveal delay={0.05}>
+          <Button href="/albo-doro" variant="secondary" size="md" className="w-fit">
+            Guarda l&rsquo;Albo d&rsquo;oro →
+          </Button>
+        </Reveal>
       </div>
 
       <AnimatePresence>

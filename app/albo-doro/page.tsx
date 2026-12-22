@@ -4,7 +4,7 @@ import { Footer } from "@/components/layout/footer";
 import { HallOfFame } from "@/components/sections/hall-of-fame";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
-import { hallOfFame, hallOfFameCta, siteConfig } from "@/lib/content";
+import { hallOfFame, hallOfFameCta, siteConfig } from "@/content/site";
 
 const title = "Albo d'oro";
 const description = `Le squadre e i giocatori premiati nelle edizioni di ${siteConfig.name}.`;

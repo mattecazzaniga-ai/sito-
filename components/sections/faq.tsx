@@ -1,7 +1,7 @@
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { Accordion } from "@/components/ui/accordion";
-import { faqItems } from "@/lib/content";
+import { faqItems } from "@/content/site";
 
 export function Faq() {
   return (

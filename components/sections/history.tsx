@@ -4,7 +4,8 @@ import { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { history } from "@/lib/content";
+import { Button } from "@/components/ui/button";
+import { eventInfo, history } from "@/content/site";
 
 export function History() {
   const containerRef = useRef<HTMLOListElement>(null);
@@ -50,7 +51,14 @@ export function History() {
               <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-ink">
                 {entry.title}
               </h3>
-              <p className="max-w-xs text-sm leading-relaxed text-neutral-600">{entry.description}</p>
+              <p className="max-w-xs text-sm leading-relaxed text-neutral-600">
+                {entry.isNext ? `${eventInfo.dateLabel}. Iscrizioni aperte.` : entry.description}
+              </p>
+              {entry.isNext ? (
+                <Button href="/#iscrizione" size="md" className="mt-1 w-fit">
+                  Iscriviti
+                </Button>
+              ) : null}
             </Reveal>
           ))}
         </ol>

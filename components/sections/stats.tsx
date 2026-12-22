@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/ui/reveal";
 import { AnimatedCounter } from "@/components/ui/animated-counter";
-import { impactStats } from "@/lib/content";
+import { impactStats } from "@/content/site";
 
 export function Stats() {
   return (

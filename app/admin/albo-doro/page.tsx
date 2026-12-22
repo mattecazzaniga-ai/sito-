@@ -1,5 +1,5 @@
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
-import { hallOfFame, individualAwards } from "@/lib/content";
+import { hallOfFame, individualAwards } from "@/content/site";
 
 export default function AdminAlboDoroPage() {
   return (

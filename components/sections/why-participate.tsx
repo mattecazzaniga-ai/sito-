@@ -1,8 +1,9 @@
-import { Award, Camera, Coffee, Sparkles, type LucideIcon } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Award, Camera, Coffee, Sparkles, type LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { TiltCard } from "@/components/ui/tilt-card";
-import { whyParticipate } from "@/lib/content";
+import { whyParticipate } from "@/content/site";
 
 const icons: Record<string, LucideIcon> = {
   award: Award,
@@ -42,6 +43,17 @@ export function WhyParticipate() {
             );
           })}
         </div>
+
+        <Reveal delay={0.15}>
+          <Link
+            href="/storia"
+            className="inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:text-green"
+          >
+            Come è nato tutto
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            La nostra storia
+          </Link>
+        </Reveal>
       </div>
     </section>
   );

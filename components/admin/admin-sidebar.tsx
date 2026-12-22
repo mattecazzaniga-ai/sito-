@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ExternalLink } from "lucide-react";
-import { adminNavSections, siteConfig } from "@/lib/content";
+import { adminNavSections, siteConfig } from "@/content/site";
 import { cn } from "@/lib/utils";
 
 export function AdminSidebar() {

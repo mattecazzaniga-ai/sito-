@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { InstagramIcon, TikTokIcon } from "@/components/icons/social-icons";
-import { contact, footerLinks, siteConfig } from "@/lib/content";
+import { contact, footerLinks, siteConfig } from "@/content/site";
 
 export function Footer() {
   return (
