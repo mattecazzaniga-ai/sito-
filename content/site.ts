@@ -302,7 +302,7 @@ export const storyNarrative = {
     },
     {
       type: "paragraph",
-      text: "Aziende in Campo nasce per creare proprio quell'occasione: riunire le realtà imprenditoriali del territorio attraverso lo sport, trasformando una semplice giornata di calcio a 5 in un'esperienza da vivere e ricordare.",
+      text: "Aziende in Campo nasce per creare proprio quell'occasione: riunire le realtà imprenditoriali del territorio attraverso lo sport, ma anche regalare alle aziende un vero momento di team building, trasformando una semplice giornata di calcio a 5 in un'esperienza da vivere e ricordare.",
       highlight: "ricordare",
     },
     {
@@ -638,7 +638,7 @@ export const faqItems = [
     category: "Partecipazione e squadra",
     question: "Chi può giocare nella squadra?",
     answer:
-      "La squadra può essere composta dai dipendenti dell'azienda. Sono ammessi fino a due giocatori non dipendenti, purché strettamente legati alla realtà aziendale (ad esempio ex dipendenti, partner o fornitori): di questi due, al massimo uno alla volta può essere in campo.",
+      "La squadra può essere composta dai dipendenti dell'azienda. Sono ammessi fino a due giocatori non dipendenti, purché strettamente legati alla realtà aziendale (ad esempio clienti abituali, parenti, partner): di questi due, al massimo uno alla volta può essere in campo.",
   },
   {
     category: "Partecipazione e squadra",
@@ -663,13 +663,6 @@ export const faqItems = [
     question: "Possono partecipare anche i colleghi che non giocano?",
     answer:
       "Sì: l'evento è pensato anche per colleghi, accompagnatori e famiglie, che possono vivere la giornata insieme alla squadra, tifando e condividendo il team building e il networking.",
-  },
-  {
-    category: "Iscrizione, costi e partnership",
-    question: "Quanto costa partecipare?",
-    answer:
-      "La quota dipende dal numero di squadre e dai servizi scelti. Compila il modulo o scrivici su WhatsApp: ti mandiamo il preventivo entro 24 ore." +
-      (registrationIncludes.price ? ` A partire da ${registrationIncludes.price}.` : ""),
   },
   {
     category: "Iscrizione, costi e partnership",

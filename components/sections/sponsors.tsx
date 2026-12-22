@@ -10,13 +10,7 @@ import { TiltCard } from "@/components/ui/tilt-card";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/motion";
-import { mediaKitUrl, sponsorNumbers, sponsorTiers, sponsors, type SponsorTierPlan } from "@/content/site";
-
-const sponsorStats = [
-  { value: sponsorNumbers.attendees, label: sponsorNumbers.attendeesLabel },
-  { value: sponsorNumbers.postViews, label: sponsorNumbers.postViewsLabel },
-  { value: sponsorNumbers.companies, label: sponsorNumbers.companiesLabel },
-].filter((stat): stat is { value: string; label: string } => Boolean(stat.value && stat.label));
+import { mediaKitUrl, sponsorTiers, sponsors, type SponsorTierPlan } from "@/content/site";
 
 export function Sponsors() {
   return (
@@ -29,22 +23,6 @@ export function Sponsors() {
           tone="light"
           align="center"
         />
-
-        <Reveal>
-          <dl
-            className={cn(
-              "mx-auto grid max-w-3xl grid-cols-1 gap-x-6 gap-y-8 text-center",
-              sponsorStats.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
-            )}
-          >
-            {sponsorStats.map((stat) => (
-              <div key={stat.label}>
-                <dd className="font-display text-4xl font-bold text-white sm:text-5xl">{stat.value}</dd>
-                <dt className="mt-2 text-sm text-white/60">{stat.label}</dt>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
 
         <div className="grid gap-5 sm:grid-cols-3">
           {sponsorTiers.map((tier, index) => (
