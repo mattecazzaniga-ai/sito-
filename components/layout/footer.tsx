@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import { InstagramIcon, TikTokIcon } from "@/components/icons/social-icons";
-import { contact, footerLinks, siteConfig } from "@/content/site";
+import { contact, footerLinks, legalEntity, siteConfig } from "@/content/site";
 
 export function Footer() {
   return (
@@ -73,7 +73,10 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col-reverse items-center justify-between gap-4 py-6 text-xs text-white/40 sm:flex-row">
           <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Tutti i diritti riservati.</p>
-          <p>Un progetto {siteConfig.organizer}.</p>
+          <p>
+            {legalEntity.ragioneSociale ?? `Un progetto ${siteConfig.organizer}`}
+            {legalEntity.piva ? ` — P.IVA ${legalEntity.piva}` : ""}
+          </p>
         </div>
       </div>
     </footer>

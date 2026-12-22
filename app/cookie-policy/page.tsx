@@ -18,8 +18,8 @@ export default function CookiePolicyPage() {
         <div className="container-page max-w-3xl">
           <h1 className="font-display text-4xl font-bold uppercase text-ink sm:text-5xl">Cookie Policy</h1>
           <p className="mt-4 text-sm text-neutral-500">
-            Testo segnaposto — da aggiornare in base ai cookie/servizi terzi realmente in uso (analytics,
-            eventuale pixel di remarketing, ecc.) prima della pubblicazione online.
+            Questa pagina riflette esattamente i cookie e i servizi di terze parti in uso su questo sito a oggi:
+            aggiornarla se in futuro vengono aggiunti strumenti di analisi, remarketing o altri cookie non tecnici.
           </p>
 
           <div className="mt-10 flex flex-col gap-8 text-neutral-700">
@@ -34,15 +34,29 @@ export default function CookiePolicyPage() {
             <section>
               <h2 className="font-display text-xl font-semibold uppercase text-ink">Cookie utilizzati da questo sito</h2>
               <p className="mt-2 leading-relaxed">
-                Al momento il sito non installa cookie di profilazione. [PLACEHOLDER: elencare qui ogni
-                cookie tecnico, analitico o di terze parti effettivamente attivo, con finalità e durata]
+                Questo sito <strong>non installa alcun cookie</strong>: non utilizza cookie tecnici, di analytics,
+                di profilazione né di terze parti, e non salva alcun dato nel browser tramite localStorage o
+                sessionStorage. I moduli di iscrizione e contatto inviano i dati inseriti direttamente al server
+                nel momento dell&rsquo;invio, senza impostare cookie. Per questo motivo il sito non mostra alcun
+                banner di consenso: non c&rsquo;è nulla, al momento, per cui chiedere un consenso ai sensi delle
+                Linee guida cookie del Garante per la protezione dei dati personali.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl font-semibold uppercase text-ink">Se in futuro verranno aggiunti cookie</h2>
+              <p className="mt-2 leading-relaxed">
+                Se in futuro il sito dovesse adottare strumenti di analisi del traffico, pixel di remarketing o
+                altri cookie non strettamente necessari al funzionamento tecnico del sito, questa pagina verrà
+                aggiornata con l&rsquo;elenco dettagliato di ciascun cookie (finalità, durata e fornitore) e verrà
+                introdotto un banner che permetterà di accettarli o rifiutarli prima che vengano installati.
               </p>
             </section>
 
             <section>
               <h2 className="font-display text-xl font-semibold uppercase text-ink">Gestione delle preferenze</h2>
               <p className="mt-2 leading-relaxed">
-                È possibile gestire le preferenze sui cookie direttamente dalle impostazioni del proprio
+                È comunque possibile gestire le preferenze sui cookie direttamente dalle impostazioni del proprio
                 browser. Per domande scrivere a{" "}
                 <a href={`mailto:${contact.email}`} className="text-green underline underline-offset-2">
                   {contact.email}

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Calendar, Volleyball, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { eventInfo } from "@/content/site";
+import { contact, eventInfo } from "@/content/site";
 import { DUR, EASE_OUT, staggerContainer } from "@/lib/motion";
 
 const headlineLine = {
@@ -64,6 +64,13 @@ export function Hero() {
         variants={staggerContainer(0.12, 0.1)}
       >
         <div>
+          <motion.p
+            variants={item}
+            className="mb-4 inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wide text-white/85"
+          >
+            <span aria-hidden="true">📅</span>
+            {eventInfo.dateLabel} · Posti limitati
+          </motion.p>
           <motion.h1
             variants={staggerContainer(0.15)}
             className="font-display text-[16vw] font-bold uppercase leading-[0.85] tracking-tight text-white sm:text-[9rem] lg:text-[10rem]"
@@ -90,8 +97,14 @@ export function Hero() {
             <Button href="/#iscrizione" size="lg">
               Iscrivi la tua azienda
             </Button>
-            <Button href="/#evento" size="lg" variant="outline-light">
-              Scopri il torneo
+            <Button
+              href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              size="lg"
+              variant="outline-light"
+            >
+              Scrivici su WhatsApp
             </Button>
           </motion.div>
         </div>

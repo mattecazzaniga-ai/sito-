@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { contact, siteConfig } from "@/content/site";
+import { contact, legalEntity, siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Informativa sulla privacy di ${siteConfig.name}.`,
+  description: `Informativa sulla privacy di ${siteConfig.name}, ai sensi del Regolamento UE 2016/679 (GDPR).`,
   alternates: { canonical: "/privacy-policy" },
   robots: { index: false, follow: true },
 };
 
 export default function PrivacyPolicyPage() {
+  const hasLegalDetails = Boolean(legalEntity.ragioneSociale || legalEntity.sedeLegale || legalEntity.piva);
+
   return (
     <>
       <Navbar forceSolid />
@@ -18,48 +20,101 @@ export default function PrivacyPolicyPage() {
         <div className="container-page max-w-3xl">
           <h1 className="font-display text-4xl font-bold uppercase text-ink sm:text-5xl">Privacy Policy</h1>
           <p className="mt-4 text-sm text-neutral-500">
-            Testo segnaposto — da sostituire con l&rsquo;informativa privacy definitiva redatta con il
-            supporto di un consulente legale/DPO prima della pubblicazione online.
+            Informativa resa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (&laquo;GDPR&raquo;) a
+            chi compila i moduli di iscrizione o contatto presenti su questo sito.
           </p>
 
           <div className="mt-10 flex flex-col gap-8 text-neutral-700">
             <section>
               <h2 className="font-display text-xl font-semibold uppercase text-ink">Titolare del trattamento</h2>
               <p className="mt-2 leading-relaxed">
-                {siteConfig.organizer} — contattabile all&rsquo;indirizzo{" "}
+                Il titolare del trattamento è {legalEntity.ragioneSociale ?? siteConfig.organizer}
+                {legalEntity.sedeLegale ? `, con sede in ${legalEntity.sedeLegale}` : ""}
+                {legalEntity.piva ? ` (P.IVA ${legalEntity.piva})` : ""}, contattabile all&rsquo;indirizzo{" "}
                 <a href={`mailto:${contact.email}`} className="text-green underline underline-offset-2">
                   {contact.email}
                 </a>
-                . [PLACEHOLDER: ragione sociale completa, sede legale, P.IVA]
+                .
               </p>
+              {!hasLegalDetails ? (
+                <p className="mt-2 text-sm text-neutral-500">
+                  [DA COMPLETARE: ragione sociale completa, sede legale e P.IVA del titolare — da inserire in
+                  <code className="mx-1 rounded bg-neutral-100 px-1.5 py-0.5 text-xs">/content/site.ts</code>
+                  (campo <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-xs">legalEntity</code>) prima
+                  della pubblicazione definitiva.]
+                </p>
+              ) : null}
             </section>
 
             <section>
               <h2 className="font-display text-xl font-semibold uppercase text-ink">Dati raccolti</h2>
               <p className="mt-2 leading-relaxed">
-                Attraverso il form di iscrizione e il form contatti raccogliamo: nome azienda, nome del
-                referente, email, telefono ed eventuali informazioni fornite volontariamente nel campo
-                note. [PLACEHOLDER: dettagliare ogni finalità e base giuridica]
+                Attraverso il modulo di iscrizione e il modulo contatti raccogliamo: nome dell&rsquo;azienda, nome
+                del referente, email, telefono, numero di squadre, eventuali informazioni fornite volontariamente
+                nel campo note o messaggio, il tipo di richiesta (informazioni generali o partnership) e la data e
+                ora in cui hai prestato il consenso a questa informativa. Non raccogliamo altri dati personali e il
+                sito non installa cookie di profilazione (vedi la{" "}
+                <a href="/cookie-policy" className="text-green underline underline-offset-2">
+                  Cookie Policy
+                </a>
+                ).
               </p>
             </section>
 
             <section>
-              <h2 className="font-display text-xl font-semibold uppercase text-ink">Finalità del trattamento</h2>
+              <h2 className="font-display text-xl font-semibold uppercase text-ink">Finalità e base giuridica</h2>
               <p className="mt-2 leading-relaxed">
-                I dati vengono utilizzati esclusivamente per gestire l&rsquo;iscrizione all&rsquo;evento,
-                le comunicazioni relative allo stesso e le richieste di partnership. [PLACEHOLDER]
+                I dati raccolti tramite il modulo di iscrizione vengono trattati per gestire la tua richiesta di
+                iscrizione all&rsquo;evento e le comunicazioni ad essa relative: la base giuridica è l&rsquo;esecuzione
+                di misure precontrattuali adottate su tua richiesta (art. 6.1.b GDPR). I dati raccolti tramite il
+                modulo contatti vengono trattati per rispondere alla tua richiesta di informazioni o di partnership,
+                sulla base del legittimo interesse del titolare a dare seguito alle richieste ricevute (art. 6.1.f
+                GDPR). In nessun caso i dati vengono utilizzati per finalità di marketing senza un consenso
+                specifico e separato.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl font-semibold uppercase text-ink">Tempi di conservazione</h2>
+              <p className="mt-2 leading-relaxed">
+                I dati sono conservati per il tempo necessario a gestire la tua iscrizione o la tua richiesta e,
+                successivamente, per il periodo previsto dagli obblighi di legge applicabili (ad esempio fiscali o
+                contabili, se viene emessa fattura). Puoi chiedere la cancellazione anticipata dei tuoi dati in
+                qualsiasi momento, salvo che debbano essere conservati per adempiere a un obbligo di legge.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl font-semibold uppercase text-ink">Destinatari dei dati</h2>
+              <p className="mt-2 leading-relaxed">
+                I dati sono trattati dal personale del titolare autorizzato al trattamento e possono essere
+                conosciuti dai fornitori tecnici che erogano il sito e i servizi collegati, nominati responsabili
+                del trattamento ove previsto: il fornitore di hosting (Vercel Inc.) e, quando configurato, il
+                fornitore usato per l&rsquo;invio delle email di notifica. I dati non vengono venduti né comunicati
+                a terzi per finalità commerciali.
               </p>
             </section>
 
             <section>
               <h2 className="font-display text-xl font-semibold uppercase text-ink">Diritti dell&rsquo;interessato</h2>
               <p className="mt-2 leading-relaxed">
-                In qualsiasi momento è possibile richiedere accesso, rettifica o cancellazione dei propri
-                dati scrivendo a{" "}
+                In qualsiasi momento puoi esercitare, scrivendo a{" "}
                 <a href={`mailto:${contact.email}`} className="text-green underline underline-offset-2">
                   {contact.email}
                 </a>
-                . [PLACEHOLDER: riferimenti completi al GDPR]
+                , i diritti previsti dagli articoli 15-22 del GDPR: accesso, rettifica, cancellazione, limitazione
+                del trattamento, portabilità dei dati e opposizione. Hai inoltre diritto di proporre reclamo
+                all&rsquo;Autorità Garante per la protezione dei dati personali (www.garanteprivacy.it) qualora
+                ritenga che il trattamento violi la normativa vigente.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="font-display text-xl font-semibold uppercase text-ink">Conferimento dei dati</h2>
+              <p className="mt-2 leading-relaxed">
+                Il conferimento dei dati contrassegnati come obbligatori nei moduli è necessario per gestire la tua
+                iscrizione o la tua richiesta: in loro assenza non potremo darvi seguito. Il conferimento di
+                eventuali dati facoltativi (es. il campo note) è invece libero.
               </p>
             </section>
           </div>
