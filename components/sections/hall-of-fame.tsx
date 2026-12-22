@@ -49,7 +49,7 @@ export function HallOfFame() {
   return (
     <section className="bg-white pb-20 pt-4 sm:pb-32">
       <div className="container-page flex flex-col gap-16 sm:gap-20">
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="flex flex-col gap-16 sm:gap-24">
           {hallOfFame.map((entry, index) => (
             <Reveal key={entry.year} delay={index * 0.06}>
               <HallOfFameCard
@@ -125,56 +125,56 @@ function HallOfFameCard({
   const panelId = useId();
 
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50">
+    <div className="flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50">
       <button
         type="button"
         onClick={onToggle}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="group flex flex-col text-left transition-all duration-300 ease-out hover:-translate-y-1"
+        className="group flex flex-col text-left"
       >
-        {entry.verified && entry.photo ? (
-          <div className="relative aspect-[4/3] w-full overflow-hidden">
-            <Image
-              src={entry.photo}
-              alt={`Squadra vincitrice ${entry.winner} — edizione ${entry.year} di Aziende in Campo`}
-              fill
-              sizes="(min-width: 640px) 50vw, 100vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
-            <span className="absolute left-5 top-4 flex items-center gap-1.5 rounded-full bg-green px-3 py-1 font-display text-xs font-semibold uppercase tracking-wide text-white">
-              <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
-              Campione
-            </span>
-            <span className="absolute bottom-4 left-5 font-display text-4xl font-bold tabular-nums text-white sm:text-5xl">
-              {entry.year}
-            </span>
-          </div>
-        ) : (
-          <span className="p-8 pb-0 font-display text-4xl font-bold tabular-nums text-ink sm:text-5xl">
+        <div className="flex flex-col gap-4 p-8 pb-6 sm:p-10 sm:pb-8">
+          <span className="font-display text-6xl font-bold leading-none tabular-nums text-ink sm:text-8xl">
             {entry.year}
           </span>
-        )}
 
-        <div className="flex flex-1 items-start justify-between gap-4 p-8">
           {entry.verified ? (
             <div className="flex flex-col gap-2">
-              <p className="flex items-center gap-2 font-display text-lg font-semibold uppercase tracking-wide text-ink sm:text-xl">
-                <Trophy className="h-5 w-5 shrink-0 text-green" aria-hidden="true" />
+              <p className="flex items-center gap-2.5 font-display text-xl font-semibold uppercase tracking-wide text-ink sm:text-2xl">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green text-white">
+                  <Trophy className="h-4 w-4" aria-hidden="true" />
+                </span>
                 {entry.winner}
               </p>
-              <p className="text-sm leading-relaxed text-neutral-600">{entry.note}</p>
+              <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+                Campione {entry.year}
+              </p>
             </div>
           ) : (
             <p className="font-display text-base font-medium uppercase tracking-wide text-neutral-400">
               Risultato da inserire
             </p>
           )}
+        </div>
+
+        {entry.verified && entry.photo ? (
+          <div className="relative aspect-[16/10] w-full overflow-hidden">
+            <Image
+              src={entry.photo}
+              alt={`Squadra vincitrice ${entry.winner} — edizione ${entry.year} di Aziende in Campo`}
+              fill
+              sizes="(min-width: 640px) 70vw, 100vw"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+            />
+          </div>
+        ) : null}
+
+        <div className="flex items-start justify-between gap-4 p-8 pt-6 sm:p-10 sm:pt-8">
+          <p className="max-w-2xl text-sm leading-relaxed text-neutral-600 sm:text-base">{entry.note}</p>
           {awards.length > 0 ? (
             <span
               className={cn(
-                "mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-ink transition-transform duration-300",
+                "mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-ink transition-transform duration-300",
                 isOpen && "rotate-180 border-green bg-green text-white"
               )}
               aria-hidden="true"

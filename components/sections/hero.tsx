@@ -3,22 +3,15 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { Calendar, Volleyball, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/social-icons";
-import { contact, eventInfo } from "@/content/site";
+import { contact } from "@/content/site";
 import { DUR, EASE_OUT, staggerContainer } from "@/lib/motion";
 
 const headlineLine = {
   hidden: { opacity: 0, y: 40 },
   show: { opacity: 1, y: 0, transition: { duration: DUR.slow, ease: EASE_OUT } },
 };
-
-const metaItems = [
-  { icon: Volleyball, label: eventInfo.sport },
-  { icon: Calendar, label: eventInfo.dateLabel },
-  { icon: MapPin, label: eventInfo.location },
-];
 
 const item = {
   hidden: { opacity: 0, y: 24 },
@@ -90,9 +83,9 @@ export function Hero() {
             variants={item}
             className="max-w-md text-balance text-lg font-medium leading-relaxed text-white/90 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-xl"
           >
-            Il torneo di calcio a 5 che trasforma colleghi in compagni di
-            squadra e una giornata di sport in un&rsquo;esperienza da
-            condividere.
+            Il torneo di calcio a 5 dove le aziende scendono in campo, i
+            colleghi diventano una squadra e lo sport crea legami che
+            vanno oltre il lavoro.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-col gap-4">
@@ -115,20 +108,6 @@ export function Hero() {
             </a>
           </motion.div>
         </div>
-
-        <motion.dl
-          variants={item}
-          className="grid grid-cols-2 gap-x-6 gap-y-5 border-t border-white/10 pt-6 sm:grid-cols-3"
-        >
-          {metaItems.map(({ icon: Icon, label }) => (
-            <div key={label} className="flex items-center gap-2.5">
-              <Icon className="h-4 w-4 shrink-0 text-green" strokeWidth={2} aria-hidden="true" />
-              <dd className="font-display text-sm font-medium uppercase tracking-wide text-white/85 sm:text-base">
-                {label}
-              </dd>
-            </div>
-          ))}
-        </motion.dl>
       </motion.div>
     </section>
   );

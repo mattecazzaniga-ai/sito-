@@ -634,8 +634,8 @@ export const customEvents = {
   description:
     "Progettiamo esperienze sportive personalizzate per aziende che vogliono coinvolgere dipendenti, collaboratori, clienti e partner attraverso attività, tornei e giornate dedicate. Ogni evento può essere costruito in base agli obiettivi, al numero di partecipanti e alle esigenze dell'azienda.",
   photo: {
-    src: "/images/azione-tiro-al-volo-ondulor.jpg",
-    alt: "Un giocatore calcia al volo durante una partita di Aziende in Campo",
+    src: "/images/azione-portiere-doppia-marcatura.jpg",
+    alt: "Il portiere affronta un attacco con due giocatori durante una partita di Aziende in Campo",
   },
 };
 
