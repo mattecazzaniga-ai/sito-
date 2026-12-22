@@ -9,6 +9,7 @@ import { EASE_OUT, viewportOnce } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 function HighlightWord({ text, word }: { text: string; word?: string }) {
+  const prefersReducedMotion = useReducedMotion();
   if (!word) return <>{text}</>;
 
   const index = text.indexOf(word);
@@ -16,6 +17,16 @@ function HighlightWord({ text, word }: { text: string; word?: string }) {
 
   const before = text.slice(0, index);
   const after = text.slice(index + word.length);
+
+  if (prefersReducedMotion) {
+    return (
+      <>
+        {before}
+        <span className="font-semibold text-green">{word}</span>
+        {after}
+      </>
+    );
+  }
 
   return (
     <>
@@ -95,6 +106,7 @@ function FounderNote() {
 }
 
 export function StoryNarrative() {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <section className="bg-white py-24 sm:py-32">
       <div className="container-page flex flex-col gap-20 sm:gap-28">
@@ -105,8 +117,9 @@ export function StoryNarrative() {
             </span>
           </Reveal>
           <motion.h1
-            initial={{ opacity: 0, y: 48 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 48 }}
+            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+            animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
             viewport={viewportOnce}
             transition={{ duration: 0.9, ease: EASE_OUT }}
             className="mt-3 max-w-4xl text-balance font-display text-4xl font-bold uppercase leading-[0.95] text-ink sm:text-6xl lg:text-7xl"
@@ -132,8 +145,9 @@ export function StoryNarrative() {
             return (
               <motion.div
                 key={`quote-${index}`}
-                initial={{ opacity: 0, scale: 0.94 }}
-                whileInView={{ opacity: 1, scale: 1 }}
+                initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.94 }}
+                whileInView={prefersReducedMotion ? undefined : { opacity: 1, scale: 1 }}
+                animate={prefersReducedMotion ? { opacity: 1, scale: 1 } : undefined}
                 viewport={viewportOnce}
                 transition={{ duration: 0.8, ease: EASE_OUT }}
                 className="flex flex-col items-center gap-1 py-6 text-center"
@@ -165,8 +179,9 @@ export function StoryNarrative() {
             </p>
           </Reveal>
           <motion.p
-            initial={{ opacity: 0, y: 32, scale: 0.96 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 32, scale: 0.96 }}
+            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+            animate={prefersReducedMotion ? { opacity: 1, y: 0, scale: 1 } : undefined}
             viewport={viewportOnce}
             transition={{ duration: 1.1, ease: EASE_OUT, delay: 0.15 }}
             className="max-w-2xl text-balance font-display text-4xl font-bold uppercase leading-tight text-white sm:text-6xl"

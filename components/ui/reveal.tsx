@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { ReactNode } from "react";
 import { fadeUp, viewportOnce } from "@/lib/motion";
 
@@ -14,11 +14,22 @@ type RevealProps = {
 
 /**
  * Scroll-triggered fade/slide-up wrapper used across sections so entrance
- * motion stays consistent. Renders children immediately (no hidden state)
- * when the user prefers reduced motion, handled globally via CSS.
+ * motion stays consistent. When the user prefers reduced motion, mounts
+ * directly in the "show" state so nothing animates and content is visible
+ * immediately.
  */
 export function Reveal({ children, className, variants = fadeUp, delay = 0, as = "div" }: RevealProps) {
   const MotionTag = as === "li" ? motion.li : motion.div;
+  const prefersReducedMotion = useReducedMotion();
+
+  if (prefersReducedMotion) {
+    return (
+      <MotionTag className={className} initial={false} animate="show" variants={variants}>
+        {children}
+      </MotionTag>
+    );
+  }
+
   return (
     <MotionTag
       className={className}

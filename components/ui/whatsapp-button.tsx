@@ -50,9 +50,13 @@ export function WhatsAppButton() {
       aria-label="Scrivici su WhatsApp"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      initial={{ scale: 0, opacity: 0 }}
+      initial={prefersReducedMotion ? false : { scale: 0, opacity: 0 }}
       animate={{ scale: hideNearForm ? 0 : 1, opacity: hideNearForm ? 0 : 1 }}
-      transition={{ type: "spring", stiffness: 260, damping: 18, delay: hideNearForm ? 0 : 0.8 }}
+      transition={
+        prefersReducedMotion
+          ? { duration: 0 }
+          : { type: "spring", stiffness: 260, damping: 18, delay: hideNearForm ? 0 : 0.8 }
+      }
       whileTap={{ scale: 0.88 }}
       aria-hidden={hideNearForm}
       style={{

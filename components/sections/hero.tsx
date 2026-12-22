@@ -59,7 +59,7 @@ export function Hero() {
 
       <motion.div
         className="container-page relative flex flex-col gap-10"
-        initial="hidden"
+        initial={prefersReducedMotion ? false : "hidden"}
         animate="show"
         variants={staggerContainer(0.12, 0.1)}
       >
