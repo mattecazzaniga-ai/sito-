@@ -29,7 +29,7 @@ export async function notifyOrganizer(subject: string, text: string) {
       },
       body: JSON.stringify({
         from,
-        to: contact.email,
+        to: contact.notificationRecipient,
         subject,
         text,
       }),

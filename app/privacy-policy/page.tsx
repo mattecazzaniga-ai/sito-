@@ -101,9 +101,9 @@ export default function PrivacyPolicyPage() {
               <p className="mt-2 leading-relaxed">
                 I dati sono trattati dal personale del titolare autorizzato al trattamento e possono essere
                 conosciuti dai fornitori tecnici che erogano il sito e i servizi collegati, nominati responsabili
-                del trattamento ove previsto: il fornitore di hosting (Vercel Inc.) e, quando configurato, il
-                fornitore usato per l&rsquo;invio delle email di notifica. I dati non vengono venduti né comunicati
-                a terzi per finalità commerciali.
+                del trattamento ove previsto: il fornitore che ospita il sito e, quando configurato, il fornitore
+                usato per l&rsquo;invio delle email di notifica. I dati non vengono venduti né comunicati a terzi
+                per finalità commerciali.
               </p>
             </section>
 
