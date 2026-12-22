@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import { navLinks } from "@/content/site";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { navLinks, type NavLink } from "@/content/site";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { EASE_OUT } from "@/lib/motion";
@@ -53,13 +53,7 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
 
         <nav className="hidden items-center gap-6 xl:flex" aria-label="Navigazione principale">
           {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="font-display text-sm font-medium uppercase tracking-wide text-white/80 transition-colors hover:text-white"
-            >
-              {link.label}
-            </Link>
+            <DesktopNavItem key={link.label} link={link} />
           ))}
         </nav>
 
@@ -90,6 +84,63 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
   );
 }
 
+function DesktopNavItem({ link }: { link: NavLink }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  if (!link.children) {
+    return (
+      <Link
+        href={link.href}
+        className="font-display text-sm font-medium uppercase tracking-wide text-white/80 transition-colors hover:text-white"
+      >
+        {link.label}
+      </Link>
+    );
+  }
+
+  return (
+    <div
+      className="relative"
+      onMouseEnter={() => setIsOpen(true)}
+      onMouseLeave={() => setIsOpen(false)}
+    >
+      <button
+        type="button"
+        onClick={() => setIsOpen((current) => !current)}
+        aria-expanded={isOpen}
+        className="flex items-center gap-1 font-display text-sm font-medium uppercase tracking-wide text-white/80 transition-colors hover:text-white"
+      >
+        {link.label}
+        <ChevronDown
+          className={cn("h-3.5 w-3.5 transition-transform duration-200", isOpen && "rotate-180")}
+          aria-hidden="true"
+        />
+      </button>
+      <AnimatePresence>
+        {isOpen ? (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: EASE_OUT }}
+            className="absolute left-0 top-full mt-3 min-w-[200px] rounded-2xl border border-white/10 bg-ink/95 p-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md"
+          >
+            {link.children.map((child) => (
+              <Link
+                key={child.href}
+                href={child.href}
+                className="block rounded-lg px-4 py-2.5 font-display text-sm font-medium uppercase tracking-wide text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                {child.label}
+              </Link>
+            ))}
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 function MobileMenu({ onClose }: { onClose: () => void }) {
   return (
     <motion.div
@@ -110,20 +161,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       </button>
       <nav className="container-page flex flex-1 flex-col justify-center gap-1" aria-label="Navigazione mobile">
         {navLinks.map((link, index) => (
-          <motion.div
-            key={link.href}
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: index * 0.05, duration: 0.35, ease: EASE_OUT }}
-          >
-            <Link
-              href={link.href}
-              onClick={onClose}
-              className="block py-2 font-display text-3xl font-bold uppercase leading-tight text-white/85 transition-colors hover:text-green sm:text-4xl"
-            >
-              {link.label}
-            </Link>
-          </motion.div>
+          <MobileNavItem key={link.label} link={link} index={index} onClose={onClose} />
         ))}
       </nav>
       <div className="container-page">
@@ -131,6 +169,81 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           Iscrivi la tua azienda
         </Button>
       </div>
+    </motion.div>
+  );
+}
+
+function MobileNavItem({
+  link,
+  index,
+  onClose,
+}: {
+  link: NavLink;
+  index: number;
+  onClose: () => void;
+}) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  if (!link.children) {
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: index * 0.05, duration: 0.35, ease: EASE_OUT }}
+      >
+        <Link
+          href={link.href}
+          onClick={onClose}
+          className="block py-2 font-display text-3xl font-bold uppercase leading-tight text-white/85 transition-colors hover:text-green sm:text-4xl"
+        >
+          {link.label}
+        </Link>
+      </motion.div>
+    );
+  }
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 16 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.05, duration: 0.35, ease: EASE_OUT }}
+    >
+      <button
+        type="button"
+        onClick={() => setIsOpen((current) => !current)}
+        aria-expanded={isOpen}
+        className="flex w-full items-center justify-between gap-3 py-2 font-display text-3xl font-bold uppercase leading-tight text-white/85 transition-colors hover:text-green sm:text-4xl"
+      >
+        {link.label}
+        <ChevronDown
+          className={cn("h-6 w-6 shrink-0 transition-transform duration-200", isOpen && "rotate-180")}
+          aria-hidden="true"
+        />
+      </button>
+      <AnimatePresence initial={false}>
+        {isOpen ? (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.3, ease: EASE_OUT }}
+            className="overflow-hidden"
+          >
+            <div className="flex flex-col gap-1 py-2 pl-4">
+              {link.children.map((child) => (
+                <Link
+                  key={child.href}
+                  href={child.href}
+                  onClick={onClose}
+                  className="block py-1.5 font-display text-xl font-semibold uppercase text-white/65 transition-colors hover:text-green"
+                >
+                  {child.label}
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </motion.div>
   );
 }

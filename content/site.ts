@@ -53,16 +53,26 @@ export const contact = {
 };
 
 /**
- * Struttura di navigazione: 7 voci piatte, senza menu a tendina. Il
- * pulsante di iscrizione non fa parte di questo elenco: resta sempre
- * visibile a parte nella navbar.
+ * Struttura di navigazione: alcune voci sono link diretti, altre sono
+ * gruppi con un menu a tendina (desktop) / accordion (mobile) di
+ * sotto-voci correlate. Il pulsante di iscrizione non fa parte di
+ * questo elenco: resta sempre visibile a parte nella navbar.
  */
-export const navLinks = [
+export type NavLink =
+  | { label: string; href: string; children?: undefined }
+  | { label: string; href?: undefined; children: { label: string; href: string }[] };
+
+export const navLinks: NavLink[] = [
   { label: "Home", href: "/#home" },
-  { label: "Il progetto", href: "/#il-progetto" },
-  { label: "Il torneo", href: "/#come-funziona" },
-  { label: "Edizioni", href: "/albo-doro" },
-  { label: "Per le aziende", href: "/#eventi-aziendali" },
+  {
+    label: "Il torneo",
+    children: [
+      { label: "Il progetto", href: "/#il-progetto" },
+      { label: "Come funziona", href: "/#come-funziona" },
+      { label: "Albo d'oro", href: "/albo-doro" },
+    ],
+  },
+  { label: "Eventi aziendali", href: "/#eventi-aziendali" },
   { label: "Partner", href: "/#sponsor" },
   { label: "Contatti", href: "/contatti" },
 ];
