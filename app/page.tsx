@@ -10,6 +10,7 @@ import { Gallery } from "@/components/sections/gallery";
 import { Sponsors } from "@/components/sections/sponsors";
 import { Registration } from "@/components/sections/registration";
 import { Faq } from "@/components/sections/faq";
+import { ClosingCta } from "@/components/sections/closing-cta";
 import { faqItems } from "@/content/site";
 
 export default function Home() {
@@ -47,6 +48,7 @@ export default function Home() {
         <Sponsors />
         <Faq />
         <Registration />
+        <ClosingCta />
       </main>
       <Footer />
     </>

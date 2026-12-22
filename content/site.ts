@@ -599,86 +599,113 @@ export const registrationIncludes = {
   price: undefined as string | undefined, // [DA COMPLETARE: es. "180 € + IVA a squadra"]
 };
 
+export const closingCta = {
+  title: "In azienda siete colleghi. In campo siete una squadra.",
+  description: "Bastano una maglia e la voglia di scendere in campo: al resto pensiamo noi.",
+};
+
+export const faqCategories = [
+  "Partecipazione e squadra",
+  "Iscrizione, costi e partnership",
+  "Il giorno dell'evento",
+] as const;
+
 export const faqItems = [
   {
+    category: "Partecipazione e squadra",
     question: "Chi può partecipare?",
     answer:
       "Qualsiasi attività, di qualsiasi dimensione e settore: grandi aziende, ma anche bar, ristoranti, parrucchieri, negozi, studi professionali. Non serve un settore specifico, solo la voglia di scendere in campo. Se la tua attività è piccola e da sola non riesce a formare una squadra, puoi unirti a un'altra realtà del territorio e iscrivervi insieme.",
   },
   {
+    category: "Partecipazione e squadra",
     question: "Chi può giocare nella squadra?",
     answer:
       "La squadra può essere composta dai dipendenti dell'azienda. Sono ammessi fino a due giocatori non dipendenti, purché strettamente legati alla realtà aziendale (ad esempio ex dipendenti, partner o fornitori): di questi due, al massimo uno alla volta può essere in campo.",
   },
   {
+    category: "Partecipazione e squadra",
     question: "Quante persone servono per formare una squadra?",
     answer:
       "Ogni squadra è formata da un minimo di 5 a un massimo di 12 giocatori, più 2 accompagnatori/allenatori.",
   },
   {
+    category: "Partecipazione e squadra",
+    question: "È necessario essere sportivi?",
+    answer:
+      "No. Aziende in Campo è pensato per il divertimento e il networking prima ancora che per la competizione agonistica: contano squadra e spirito di gruppo.",
+  },
+  {
+    category: "Partecipazione e squadra",
+    question: "C'è un'età minima o massima per partecipare?",
+    answer:
+      "L'età minima per giocare è 16 anni; non c'è un'età massima — abbiamo avuto in campo giocatori anche di 60 anni. Chiediamo solo di scendere in campo con un certificato medico o comunque in buone condizioni di salute, senza patologie gravi.",
+  },
+  {
+    category: "Partecipazione e squadra",
+    question: "Possono partecipare anche i colleghi che non giocano?",
+    answer:
+      "Sì: l'evento è pensato anche per colleghi, accompagnatori e famiglie, che possono vivere la giornata insieme alla squadra, tifando e condividendo il team building e il networking.",
+  },
+  {
+    category: "Iscrizione, costi e partnership",
     question: "Quanto costa partecipare?",
     answer:
       "La quota dipende dal numero di squadre e dai servizi scelti. Compila il modulo o scrivici su WhatsApp: ti mandiamo il preventivo entro 24 ore." +
       (registrationIncludes.price ? ` A partire da ${registrationIncludes.price}.` : ""),
   },
   {
+    category: "Iscrizione, costi e partnership",
     question: "Entro quando bisogna iscriversi?",
     answer:
       `Le iscrizioni chiudono${eventInfo.registrationDeadline ? ` il ${eventInfo.registrationDeadline}` : ""} o al raggiungimento dei posti disponibili. Le aziende delle edizioni passate hanno la precedenza` +
       (eventInfo.priorityDeadline ? ` fino al ${eventInfo.priorityDeadline}.` : "."),
   },
   {
+    category: "Iscrizione, costi e partnership",
     question: "Emettete fattura?",
     answer: "Sì, emettiamo regolare fattura all'azienda.",
   },
   {
-    question: "C'è un'assicurazione?",
-    answer: "Sì, tutti i partecipanti sono coperti da assicurazione per la durata dell'evento.",
-  },
-  {
+    category: "Iscrizione, costi e partnership",
     question: "Un'azienda può iscrivere più di una squadra?",
     answer:
       "Sì: alcune aziende hanno già partecipato con più squadre. Se vuoi iscriverne più di una, indicalo nel campo note del form di iscrizione.",
   },
   {
-    question: "Possono partecipare anche i colleghi che non giocano?",
-    answer:
-      "Sì: l'evento è pensato anche per colleghi, accompagnatori e famiglie, che possono vivere la giornata insieme alla squadra, tifando e condividendo il team building e il networking.",
-  },
-  {
-    question: "È necessario essere sportivi?",
-    answer:
-      "No. Aziende in Campo è pensato per il divertimento e il networking prima ancora che per la competizione agonistica: contano squadra e spirito di gruppo.",
-  },
-  {
-    question: "C'è un'età minima o massima per partecipare?",
-    answer:
-      "L'età minima per giocare è 16 anni; non c'è un'età massima — abbiamo avuto in campo giocatori anche di 60 anni. Chiediamo solo di scendere in campo con un certificato medico o comunque in buone condizioni di salute, senza patologie gravi.",
-  },
-  {
-    question: "Dove si svolge l'evento?",
-    answer:
-      "Il torneo si svolge in via Ghilarza 1 a Oristano, presso il centro sportivo MC Sport.",
-  },
-  {
-    question: "L'evento si svolge anche in caso di maltempo?",
-    answer:
-      "In caso di maltempo verrà individuata un'altra data, comunicata a tutte le squadre iscritte.",
-  },
-  {
-    question: "Ci sono premi?",
-    answer:
-      "Sì: alla squadra vincitrice e ai migliori giocatori vengono assegnati riconoscimenti a fine giornata, come nell'Albo d'Oro delle edizioni passate.",
-  },
-  {
+    category: "Iscrizione, costi e partnership",
     question: "Possiamo organizzare un'edizione dedicata alla nostra azienda?",
     answer:
       "Sì: puoi parlare direttamente con gli organizzatori per costruire un team building completamente dedicato alla tua azienda.",
   },
   {
+    category: "Iscrizione, costi e partnership",
     question: "Come posso diventare sponsor?",
     answer:
       "Scrivici tramite la sezione Contatti o clicca su \"Diventa partner\": ti risponderemo per illustrarti le opportunità di partnership disponibili.",
+  },
+  {
+    category: "Il giorno dell'evento",
+    question: "C'è un'assicurazione?",
+    answer: "Sì, tutti i partecipanti sono coperti da assicurazione per la durata dell'evento.",
+  },
+  {
+    category: "Il giorno dell'evento",
+    question: "Dove si svolge l'evento?",
+    answer:
+      "Il torneo si svolge in via Ghilarza 1 a Oristano, presso il centro sportivo MC Sport.",
+  },
+  {
+    category: "Il giorno dell'evento",
+    question: "L'evento si svolge anche in caso di maltempo?",
+    answer:
+      "In caso di maltempo verrà individuata un'altra data, comunicata a tutte le squadre iscritte.",
+  },
+  {
+    category: "Il giorno dell'evento",
+    question: "Ci sono premi?",
+    answer:
+      "Sì: alla squadra vincitrice e ai migliori giocatori vengono assegnati riconoscimenti a fine giornata, come nell'Albo d'Oro delle edizioni passate.",
   },
 ];
 
