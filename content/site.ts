@@ -103,12 +103,12 @@ export const whyParticipate = {
   eyebrow: "Perché partecipare",
   title: "Cosa si porta a casa la tua azienda.",
   description:
-    "Un team building completo, senza doverlo organizzare tu. Colleghi che si conoscono meglio fuori dall'ufficio, aziende del territorio che si incontrano senza il filtro di una riunione.",
+    "Una giornata di team building vero: si crea un gruppo forte, quasi una famiglia — non solo in azienda. In campo nasce qualcosa che fuori dal campo non si crea allo stesso modo, e anche chi non gioca tifa per i propri compagni. Si creano occasioni di networking e il valore dello sport entra in azienda. Una giornata così non solo si vive: si ricorda.",
   benefits: [
     {
       icon: "award",
       title: "Orgoglio",
-      description: "Scendere in campo con la maglia dell'azienda, davanti a colleghi e famiglie.",
+      description: "Scendere in campo con la maglia della propria azienda: nasce subito un vero senso di orgoglio.",
     },
     {
       icon: "camera",
@@ -118,12 +118,12 @@ export const whyParticipate = {
     {
       icon: "coffee",
       title: "Momento conviviale",
-      description: "La pausa pranzo e i momenti tra una partita e l'altra, fuori dai soliti schemi dell'ufficio.",
+      description: "La pausa pranzo con una birra, le chiacchiere tra una partita e l'altra: il momento più conviviale della giornata.",
     },
     {
       icon: "sparkles",
       title: "Emozioni",
-      description: "La tensione prima del fischio, l'esultanza dopo un gol: cose che in ufficio non capitano.",
+      description: "Emozioni forti nei momenti difficili e soprattutto in quelli di festa: cose che in ufficio non capitano.",
     },
   ] as const,
 };
@@ -312,7 +312,7 @@ export const storyNarrative = {
     },
     {
       type: "paragraph",
-      text: "Non è un'idea nata dal nulla. Un torneo di calcio a 5 tra aziende, in questo territorio, esisteva già: si era fermato, ma non è mai stato dimenticato. Aziende in Campo nasce anche per questo, per riportarlo in campo e trasformarlo in un appuntamento che il territorio possa aspettare ogni anno.",
+      text: "Non è un'idea nata dal nulla. Già negli anni '80 un torneo di calcio a 5 tra aziende esisteva in questo territorio, con realtà come Ondulor, Cellino, 3A e Gra-Car che si sfidavano in un mini torneo. Si era fermato, ma non è mai stato dimenticato: Aziende in Campo nasce anche per questo, per riportarlo in campo in una versione più inclusiva, non più legata alla sola partita, e trasformarlo in un appuntamento che il territorio possa aspettare ogni anno.",
       highlight: "riportarlo in campo",
       photo: "/images/azione-contrasto-ondulor-cellini.jpg",
     },
@@ -337,6 +337,11 @@ export const storyNarrative = {
       text: "L'obiettivo è costruire, edizione dopo edizione, un appuntamento capace di crescere insieme al territorio. Oristano è dove tutto è cominciato, non dove tutto deve fermarsi: l'ambizione è portare Aziende in Campo anche oltre i suoi confini, ovunque ci sia un'azienda pronta a scendere in campo.",
       highlight: "territorio",
       photo: "/images/azione-dribbling-uno-mcdonalds.jpg",
+    },
+    {
+      type: "paragraph",
+      text: "Crediamo nel valore dello sport come strumento per costruire un gruppo forte e coeso, oltre che per uno stile di vita sano. Non è solo un torneo: è una riunione di aziende e dipendenti in un unico luogo, con un'attività divertente e un forte senso di appartenenza.",
+      highlight: "senso di appartenenza",
     },
   ] as StoryBeat[],
   closing: {
@@ -559,7 +564,7 @@ export const faqItems = [
   {
     question: "Chi può giocare nella squadra?",
     answer:
-      "La squadra può essere composta dai dipendenti dell'azienda. In caso di necessità sono ammessi fino a tre collaboratori strettamente legati alla realtà aziendale, come ex dipendenti, partner o fornitori: di questi tre, al massimo uno può essere un parente.",
+      "La squadra può essere composta dai dipendenti dell'azienda. Sono ammessi fino a due giocatori non dipendenti, purché strettamente legati alla realtà aziendale (ad esempio ex dipendenti, partner o fornitori): di questi due, al massimo uno alla volta può essere in campo.",
   },
   {
     question: "Quante persone servono per formare una squadra?",
@@ -600,6 +605,11 @@ export const faqItems = [
     question: "È necessario essere sportivi?",
     answer:
       "No. Aziende in Campo è pensato per il divertimento e il networking prima ancora che per la competizione agonistica: contano squadra e spirito di gruppo.",
+  },
+  {
+    question: "C'è un'età minima o massima per partecipare?",
+    answer:
+      "L'età minima per giocare è 16 anni; non c'è un'età massima — abbiamo avuto in campo giocatori anche di 60 anni. Chiediamo solo di scendere in campo con un certificato medico o comunque in buone condizioni di salute, senza patologie gravi.",
   },
   {
     question: "Dove si svolge l'evento?",

@@ -19,7 +19,7 @@ export function Sponsors() {
         <SectionHeading
           eyebrow="Partnership"
           title="Diventa partner di Aziende in Campo."
-          description="Il tuo marchio davanti a centinaia di persone e alle aziende del territorio, in una giornata che si ricorda."
+          description="Associa il tuo marchio a un'iniziativa giovane e con valori forti: lo vedranno le aziende del territorio, i dipendenti e i visitatori dell'evento."
           tone="light"
           align="center"
         />
