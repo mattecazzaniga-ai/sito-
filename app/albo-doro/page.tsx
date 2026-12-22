@@ -57,15 +57,15 @@ export default function AlboDoroPage() {
         />
       ))}
       <Navbar forceSolid />
-      <main className="flex-1 bg-white pt-32 sm:pt-40">
-        <div className="container-page pb-10">
+      <main className="flex-1 bg-ink pt-32 sm:pt-40">
+        <div className="container-page pb-14 sm:pb-20">
           <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-green">
             Aziende in Campo · Hall of Fame
           </span>
-          <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl font-bold uppercase leading-[0.95] text-ink sm:text-5xl lg:text-6xl">
+          <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl font-bold uppercase leading-[0.95] text-white sm:text-5xl lg:text-6xl">
             I nomi che hanno fatto la storia.
           </h1>
-          <p className="mt-4 max-w-xl text-neutral-600">
+          <p className="mt-4 max-w-xl text-white/70">
             Ogni edizione ha i suoi protagonisti. Squadre che hanno conquistato il campo,
             giocatori che si sono distinti e momenti che meritano di essere ricordati.
             Questa è la nostra storia sportiva.

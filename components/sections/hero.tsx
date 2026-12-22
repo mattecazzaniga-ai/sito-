@@ -5,8 +5,10 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/social-icons";
-import { contact } from "@/content/site";
+import { contact, eventInfo } from "@/content/site";
 import { DUR, EASE_OUT, staggerContainer } from "@/lib/motion";
+
+const heroCity = eventInfo.location.split(",").pop()?.trim() ?? eventInfo.location;
 
 const headlineLine = {
   hidden: { opacity: 0, y: 40 },
@@ -59,6 +61,15 @@ export function Hero() {
         variants={staggerContainer(0.12, 0.1)}
       >
         <div>
+          <motion.div
+            variants={item}
+            className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 backdrop-blur-sm"
+          >
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-green" aria-hidden="true" />
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-white sm:text-sm">
+              {eventInfo.dateLabel} · {heroCity}
+            </span>
+          </motion.div>
           <motion.p
             variants={item}
             className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.25em] text-white/75 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-sm"

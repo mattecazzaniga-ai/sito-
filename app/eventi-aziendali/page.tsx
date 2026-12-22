@@ -27,16 +27,16 @@ export default function EventiAziendaliPage() {
   return (
     <>
       <Navbar forceSolid />
-      <main className="flex-1 bg-white pt-32 sm:pt-40">
+      <main className="flex-1 bg-ink pt-32 sm:pt-40">
         <div className="container-page grid gap-10 pb-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:pb-24">
           <div>
             <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-green">
               {customEvents.eyebrow}
             </span>
-            <h1 className="mt-3 text-balance font-display text-4xl font-bold uppercase leading-[0.95] text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="mt-3 text-balance font-display text-4xl font-bold uppercase leading-[0.95] text-white sm:text-5xl lg:text-6xl">
               Creiamo esperienze per le aziende.
             </h1>
-            <p className="mt-4 max-w-xl text-neutral-600">{customEvents.description}</p>
+            <p className="mt-4 max-w-xl text-white/70">{customEvents.description}</p>
             <div className="mt-8">
               <Button href="/contatti?tipo=evento" size="lg">
                 Organizza il tuo evento
@@ -56,24 +56,24 @@ export default function EventiAziendaliPage() {
           </Reveal>
         </div>
 
-        <section className="bg-neutral-50 py-16 sm:py-24">
+        <section className="border-t border-white/10 py-16 sm:py-24">
           <div className="container-page">
             <Reveal>
-              <h2 className="max-w-2xl text-balance font-display text-2xl font-bold uppercase leading-tight text-ink sm:text-3xl">
+              <h2 className="max-w-2xl text-balance font-display text-2xl font-bold uppercase leading-tight text-white sm:text-3xl">
                 Tre modi per portare la tua azienda in campo.
               </h2>
             </Reveal>
             <div className="mt-10 grid gap-6 sm:grid-cols-3">
               {customEventFormats.map((format, index) => (
                 <Reveal key={format.title} delay={index * 0.06}>
-                  <div className="flex h-full flex-col gap-3 rounded-3xl border border-neutral-200 bg-white p-7">
+                  <div className="flex h-full flex-col gap-3 rounded-3xl border border-white/10 bg-anthracite-2 p-7">
                     <span className="font-display text-sm font-bold text-green">
                       {String(index + 1).padStart(2, "0")}
                     </span>
-                    <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-ink">
+                    <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-white">
                       {format.title}
                     </h3>
-                    <p className="text-sm leading-relaxed text-neutral-600">{format.description}</p>
+                    <p className="text-sm leading-relaxed text-white/70">{format.description}</p>
                   </div>
                 </Reveal>
               ))}
@@ -81,7 +81,7 @@ export default function EventiAziendaliPage() {
           </div>
         </section>
 
-        <section className="bg-ink py-20 sm:py-28">
+        <section className="border-t border-white/10 py-20 sm:py-28">
           <div className="container-page flex flex-col items-center gap-6 text-center">
             <Reveal>
               <h2 className="max-w-2xl text-balance font-display text-3xl font-bold uppercase leading-tight text-white sm:text-4xl">
