@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Mail } from "lucide-react";
-import { InstagramIcon, TikTokIcon } from "@/components/icons/social-icons";
+import { InstagramIcon, TikTokIcon, WhatsAppIcon } from "@/components/icons/social-icons";
 import { contact, footerLinks, legalEntity, siteConfig } from "@/content/site";
 
 export function Footer() {
@@ -25,6 +25,9 @@ export function Footer() {
             Evento organizzato da <span className="text-white/90">{siteConfig.organizer}</span>.
           </p>
           <div className="flex items-center gap-3 pt-2">
+            <SocialLink href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`} label="WhatsApp">
+              <WhatsAppIcon size={18} />
+            </SocialLink>
             <SocialLink href={contact.instagram} label="Instagram">
               <InstagramIcon size={18} />
             </SocialLink>
@@ -71,7 +74,8 @@ export function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col-reverse items-center justify-between gap-4 py-6 text-xs text-white/40 sm:flex-row">
+        {/* Extra bottom padding keeps the fixed WhatsApp button (56px + offset) from covering this row. */}
+        <div className="container-page flex flex-col-reverse items-center justify-between gap-4 py-6 pb-[92px] text-xs text-white/40 sm:flex-row sm:pb-[100px]">
           <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Tutti i diritti riservati.</p>
           <p>
             {legalEntity.ragioneSociale ?? `Un progetto ${siteConfig.organizer}`}

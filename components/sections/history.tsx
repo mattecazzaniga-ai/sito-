@@ -38,7 +38,7 @@ export function History() {
           />
 
           {history.map((entry, index) => (
-            <Reveal as="li" key={entry.year} delay={index * 0.08} className="relative flex flex-col gap-3">
+            <Reveal as="li" key={entry.year} delay={index * 0.06} className="relative flex flex-col gap-3">
               <span
                 className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-green bg-neutral-100"
                 aria-hidden="true"

@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — Il torneo di calcio a 5 tra aziende`,
+    default: `Torneo aziendale di calcio a 5 a Oristano | ${siteConfig.name}`,
     template: `%s — ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -50,13 +50,13 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} — Il torneo di calcio a 5 tra aziende`,
+    title: `Torneo aziendale di calcio a 5 a Oristano | ${siteConfig.name}`,
     description: siteConfig.description,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — Il torneo di calcio a 5 tra aziende`,
+    title: `Torneo aziendale di calcio a 5 a Oristano | ${siteConfig.name}`,
     description: siteConfig.description,
     images: ["/opengraph-image"],
   },
@@ -70,11 +70,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // SportsOrganization, non SportsEvent: schema.org richiede uno startDate per
-  // Event e la data della prossima edizione non è ancora confermata. Un Event
-  // senza startDate è markup non valido (errore in Search Console) — quando la
-  // data sarà nota, aggiungere un SportsEvent dedicato con startDate reale.
-  const jsonLd = {
+  const organizationJsonLd = {
     "@context": "https://schema.org",
     "@type": "SportsOrganization",
     name: siteConfig.name,
@@ -94,13 +90,42 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     sameAs: [contact.instagram, contact.tiktok],
   };
 
+  // SportsEvent richiede uno startDate valido: lo si genera solo quando la
+  // data della prossima edizione è precisa (eventInfo.isPreciseDate), per non
+  // pubblicare un Event con una data provvisoria o assente (markup non valido).
+  const nextEventJsonLd =
+    eventInfo.isPreciseDate && eventInfo.preciseIsoDate
+      ? {
+          "@context": "https://schema.org",
+          "@type": "SportsEvent",
+          name: `${siteConfig.name} — ${eventInfo.dateLabel}`,
+          startDate: eventInfo.preciseIsoDate,
+          sport: eventInfo.sport,
+          location: {
+            "@type": "Place",
+            name: "MC Sport Oristano",
+            address: { "@type": "PostalAddress", streetAddress: eventInfo.location, addressLocality: "Oristano", addressCountry: "IT" },
+          },
+          organizer: { "@type": "Organization", name: siteConfig.organizer },
+          eventStatus: "https://schema.org/EventScheduled",
+          eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+          url: `${siteConfig.url}/#iscrizione`,
+        }
+      : null;
+
   return (
     <html lang="it" className={`${barlowCondensed.variable} ${barlow.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-white text-ink">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
+        {nextEventJsonLd ? (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(nextEventJsonLd) }}
+          />
+        ) : null}
         {children}
         <WhatsAppButton />
       </body>

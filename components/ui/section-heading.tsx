@@ -1,5 +1,6 @@
 import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/ui/reveal";
+import { titleFadeUp } from "@/lib/motion";
 
 type SectionHeadingProps = {
   eyebrow?: string;
@@ -30,7 +31,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow ? (
-        <Reveal>
+        <Reveal variants={titleFadeUp}>
           <span
             className={cn(
               "font-body text-sm font-semibold",
@@ -41,7 +42,7 @@ export function SectionHeading({
           </span>
         </Reveal>
       ) : null}
-      <Reveal delay={0.05}>
+      <Reveal delay={0.05} variants={titleFadeUp}>
         <h2
           className={cn(
             "text-balance font-display text-4xl font-semibold uppercase leading-[0.95] sm:text-5xl lg:text-6xl",
@@ -52,7 +53,7 @@ export function SectionHeading({
         </h2>
       </Reveal>
       {description ? (
-        <Reveal delay={0.1}>
+        <Reveal delay={0.1} variants={titleFadeUp}>
           <p
             className={cn(
               "max-w-xl text-balance text-base leading-relaxed sm:text-lg",

@@ -20,7 +20,7 @@ export const siteConfig = {
   shortName: "AiC",
   tagline: "Il calcio a 5 delle aziende.",
   description:
-    "Aziende in Campo è il torneo di calcio a 5 tra aziende e realtà del territorio di Oristano: una giornata di sport, squadra e competizione fuori dal normale ambiente di lavoro.",
+    "Il torneo di calcio a 5 tra aziende di Oristano: team building, networking e una giornata di sport per i tuoi colleghi. Iscrivi la tua squadra.",
   url: "https://www.aziendeincampo.it", // PLACEHOLDER — dominio definitivo
   organizer: "Orisound",
   locale: "it_IT",
@@ -71,6 +71,7 @@ export const eventInfo = {
   // Quando sarà nota, sostituire con la data esatta (es. "17 maggio 2027").
   dateLabel: "Primavera 2027",
   isPreciseDate: false, // true quando dateLabel diventa una data esatta: abilita il JSON-LD SportsEvent
+  preciseIsoDate: undefined as string | undefined, // es. "2027-05-15" — da impostare insieme a isPreciseDate
   registrationDeadline: undefined as string | undefined, // [DA COMPLETARE: scadenza iscrizioni, es. "28 febbraio 2027"]
   priorityDeadline: undefined as string | undefined, // [DA COMPLETARE: entro quando le aziende delle edizioni passate hanno la precedenza]
   location: "Via Ghilarza 1, Oristano", // sede: MC Sport Oristano

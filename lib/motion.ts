@@ -22,6 +22,16 @@ export const fadeUp: Variants = {
   },
 };
 
+/** Section-title entrance only: fade + slight rise, 300-400ms. */
+export const titleFadeUp: Variants = {
+  hidden: { opacity: 0, y: 16 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.35, ease: EASE_OUT },
+  },
+};
+
 export const fadeIn: Variants = {
   hidden: { opacity: 0 },
   show: { opacity: 1, transition: { duration: DUR.slow, ease: EASE_OUT } },
@@ -49,4 +59,7 @@ export function staggerContainer(stagger = 0.08, delayChildren = 0): Variants {
   };
 }
 
-export const viewportOnce = { once: true, margin: "-80px 0px -80px 0px" as const };
+// Margin biased toward the bottom edge only: entrance plays as soon as an
+// element starts entering the viewport, so fast scrolling never shows a
+// not-yet-revealed (blank) card.
+export const viewportOnce = { once: true, margin: "0px 0px -10% 0px" as const };

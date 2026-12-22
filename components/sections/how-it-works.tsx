@@ -37,7 +37,7 @@ export function HowItWorks() {
           />
 
           {howItWorksSteps.map((step, index) => (
-            <Reveal as="li" key={step.number} delay={index * 0.05} className="relative flex flex-col gap-4">
+            <Reveal as="li" key={step.number} delay={index * 0.06} className="relative flex flex-col gap-4">
               <span
                 className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-green bg-neutral-100"
                 aria-hidden="true"

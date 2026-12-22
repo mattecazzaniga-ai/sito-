@@ -10,7 +10,7 @@ type AnimatedCounterProps = {
   className?: string;
 };
 
-export function AnimatedCounter({ value, suffix = "", duration = 1.4, className }: AnimatedCounterProps) {
+export function AnimatedCounter({ value, suffix = "", duration = 1.2, className }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px 0px -80px 0px" });
   const prefersReducedMotion = useReducedMotion();

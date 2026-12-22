@@ -1,6 +1,6 @@
 "use client";
 
-import { type MouseEvent, useRef } from "react";
+import { type MouseEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { contact } from "@/content/site";
@@ -11,6 +11,17 @@ export function WhatsAppButton() {
 
   const ref = useRef<HTMLAnchorElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [hideNearForm, setHideNearForm] = useState(false);
+
+  useEffect(() => {
+    const formSection = document.getElementById("iscrizione");
+    if (!formSection) return;
+    const observer = new IntersectionObserver(([entry]) => setHideNearForm(entry.isIntersecting), {
+      rootMargin: "0px 0px -20% 0px",
+    });
+    observer.observe(formSection);
+    return () => observer.disconnect();
+  }, []);
   const px = useMotionValue(0.5);
   const py = useMotionValue(0.5);
   const springX = useSpring(px, { stiffness: 300, damping: 20 });
@@ -40,14 +51,16 @@ export function WhatsAppButton() {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.8 }}
+      animate={{ scale: hideNearForm ? 0 : 1, opacity: hideNearForm ? 0 : 1 }}
+      transition={{ type: "spring", stiffness: 260, damping: 18, delay: hideNearForm ? 0 : 0.8 }}
       whileTap={{ scale: 0.88 }}
-      style={
-        prefersReducedMotion
-          ? undefined
-          : { rotateX, rotateY, transformPerspective: 400, transformStyle: "preserve-3d" }
-      }
+      aria-hidden={hideNearForm}
+      style={{
+        pointerEvents: hideNearForm ? "none" : "auto",
+        ...(prefersReducedMotion
+          ? {}
+          : { rotateX, rotateY, transformPerspective: 400, transformStyle: "preserve-3d" }),
+      }}
       className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full shadow-[0_10px_28px_-6px_rgba(0,0,0,0.5)] transition-shadow duration-200 ease-out hover:shadow-[0_18px_40px_-8px_rgba(0,0,0,0.55)] sm:bottom-7 sm:right-7"
     >
       <span

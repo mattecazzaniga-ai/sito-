@@ -26,7 +26,7 @@ export function WhyParticipate() {
           {whyParticipate.benefits.map((benefit, index) => {
             const Icon = icons[benefit.icon];
             return (
-              <Reveal key={benefit.title} delay={index * 0.05}>
+              <Reveal key={benefit.title} delay={index * 0.06}>
                 <TiltCard className="group flex h-full flex-col gap-4 rounded-3xl border border-neutral-200 p-7 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-green/30">
                   <span
                     style={{ transform: "translateZ(24px)" }}

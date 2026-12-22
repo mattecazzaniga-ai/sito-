@@ -35,6 +35,29 @@ export function HallOfFame() {
   );
 }
 
+function ScoreBoard({ score }: { score: string }) {
+  const chars = score.split("");
+
+  return (
+    <div className="flex items-center justify-center gap-1 border-b border-neutral-200 bg-neutral-100 py-6">
+      {chars.map((char, index) => (
+        <motion.span
+          key={`${char}-${index}`}
+          initial={{ opacity: 0, y: -16, rotateX: -90 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0 }}
+          transition={{ duration: 0.3, delay: index * 0.1, ease: EASE_OUT }}
+          className={cn(
+            "font-display text-4xl font-bold tabular-nums text-ink sm:text-5xl",
+            char === "-" && "text-neutral-300"
+          )}
+        >
+          {char}
+        </motion.span>
+      ))}
+    </div>
+  );
+}
+
 function HallOfFameCard({
   entry,
   isOpen,
@@ -116,9 +139,19 @@ function HallOfFameCard({
             transition={{ duration: 0.35, ease: EASE_OUT }}
             className="overflow-hidden border-t border-neutral-200"
           >
-            <div className="grid gap-4 p-8 sm:grid-cols-2">
+            {entry.score ? <ScoreBoard score={entry.score} /> : null}
+            <motion.div
+              className="grid gap-4 p-8 sm:grid-cols-2"
+              initial="hidden"
+              animate="show"
+              variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
+            >
               {awards.map((award) => (
-                <div key={award.award} className="flex flex-col gap-3">
+                <motion.div
+                  key={award.award}
+                  className="flex flex-col gap-3"
+                  variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE_OUT } } }}
+                >
                   <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
                     {award.photo ? (
                       <Image
@@ -143,9 +176,9 @@ function HallOfFameCard({
                     </p>
                     <p className="font-display text-base font-semibold text-ink">{award.name}</p>
                   </div>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </motion.div>
         ) : null}
       </AnimatePresence>

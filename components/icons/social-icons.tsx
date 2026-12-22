@@ -46,3 +46,23 @@ export function TikTokIcon({ size = 18, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function WhatsAppIcon({ size = 18, ...props }: IconProps) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      {...props}
+    >
+      <path d="M3 21l1.3-4.2A8 8 0 1 1 8.2 19.7z" />
+      <path d="M9 10.5c0 2.76 2.24 5 5 5" />
+    </svg>
+  );
+}
