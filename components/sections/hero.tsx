@@ -1,7 +1,8 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Calendar, Volleyball, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { eventInfo } from "@/lib/content";
@@ -25,12 +26,20 @@ const item = {
 
 export function Hero() {
   const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ["start start", "end start"] });
+  const parallaxY = useTransform(scrollYProgress, [0, 1], ["0%", prefersReducedMotion ? "0%" : "18%"]);
 
   return (
-    <section id="home" className="relative isolate flex min-h-dvh items-end overflow-hidden bg-ink pt-32 pb-16 sm:pt-40">
+    <section
+      ref={sectionRef}
+      id="home"
+      className="relative isolate flex min-h-dvh items-end overflow-hidden bg-ink pt-32 pb-16 sm:pt-40"
+    >
       <div className="absolute inset-0 -z-10">
         <motion.div
-          className="relative h-full w-full"
+          className="relative h-[120%] w-full"
+          style={{ y: parallaxY }}
           initial={{ scale: prefersReducedMotion ? 1 : 1.12 }}
           animate={{ scale: 1 }}
           transition={{ duration: 5, ease: EASE_OUT }}

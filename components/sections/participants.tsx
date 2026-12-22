@@ -2,6 +2,7 @@ import Image from "next/image";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { Marquee } from "@/components/ui/marquee";
+import { TiltCard } from "@/components/ui/tilt-card";
 import { participants, type Participant } from "@/lib/content";
 
 export function Participants() {
@@ -17,12 +18,17 @@ export function Participants() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {participants.map((participant, index) => (
             <Reveal key={participant.name} delay={index * 0.03}>
-              <div className="group flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-neutral-200 bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-green/30">
-                <ParticipantMark participant={participant} />
-                <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink">
-                  {participant.name}
-                </p>
-              </div>
+              <TiltCard
+                max={10}
+                className="group flex h-full flex-col items-center justify-center gap-3 rounded-2xl border border-neutral-200 bg-white p-6 text-center transition-all duration-300 hover:-translate-y-1 hover:border-green/30"
+              >
+                <div style={{ transform: "translateZ(20px)" }} className="flex flex-col items-center gap-3">
+                  <ParticipantMark participant={participant} />
+                  <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink">
+                    {participant.name}
+                  </p>
+                </div>
+              </TiltCard>
             </Reveal>
           ))}
         </div>
