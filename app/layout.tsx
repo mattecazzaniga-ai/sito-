@@ -65,6 +65,9 @@ export const metadata: Metadata = {
     index: true,
     follow: true,
   },
+  verification: {
+    google: "ZLkFpd47GbWoJVbUCzGdj35fCZ4ifsMWMQib8eAwM-g",
+  },
   icons: {
     icon: "/icon.png",
   },
