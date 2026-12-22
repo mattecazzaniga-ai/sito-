@@ -64,13 +64,6 @@ export function Hero() {
         variants={staggerContainer(0.12, 0.1)}
       >
         <div>
-          <motion.p
-            variants={item}
-            className="mb-4 inline-flex items-center gap-2 font-display text-sm font-semibold uppercase tracking-wide text-white/85"
-          >
-            <span aria-hidden="true">📅</span>
-            {eventInfo.dateLabel} · Posti limitati
-          </motion.p>
           <motion.h1
             variants={staggerContainer(0.15)}
             className="font-display text-[16vw] font-bold uppercase leading-[0.85] tracking-tight text-white sm:text-[9rem] lg:text-[10rem]"
@@ -89,10 +82,11 @@ export function Hero() {
             variants={item}
             className="max-w-xl text-balance text-lg font-medium text-white/80 sm:text-xl"
           >
-            C&rsquo;è un modo diverso per conoscersi, condividere emozioni e
-            rafforzare i rapporti tra colleghi: una giornata di sport,
-            divertimento e competizione in cui le aziende del territorio si
-            incontrano, si sfidano e vivono qualcosa di nuovo.
+            Aziende in Campo è il torneo di calcio a 5 che porta le aziende
+            del territorio in campo, trasformando i colleghi in una squadra e
+            una squadra in una famiglia. Una giornata di sport, passione e
+            condivisione, dove nascono legami, si rafforza il senso di
+            appartenenza e si vivono emozioni destinate a rimanere.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap gap-3">

@@ -1,21 +1,54 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronDown, Medal, Trophy } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { PlaceholderVisual } from "@/components/ui/placeholder-visual";
-import { hallOfFame, individualAwards, type HallOfFameEntry } from "@/content/site";
+import { AnimatedCounter } from "@/components/ui/animated-counter";
+import { hallOfFame, individualAwards, individualAwardsHeading, type HallOfFameEntry } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
+function useHallOfFameStats() {
+  return useMemo(() => {
+    const verified = hallOfFame.filter((entry) => entry.verified);
+    const champions = new Set(verified.map((entry) => entry.winner)).size;
+    const finals = verified.filter((entry) => entry.score).length;
+    const goals = verified.reduce(
+      (acc, entry) => {
+        if (!entry.score) return acc;
+        const [winnerGoals, loserGoals] = entry.score.split("-").map(Number);
+        if (Number.isNaN(winnerGoals) || Number.isNaN(loserGoals)) return acc;
+        return { winner: acc.winner + winnerGoals, loser: acc.loser + loserGoals };
+      },
+      { winner: 0, loser: 0 }
+    );
+
+    return {
+      editions: verified.length,
+      champions,
+      finals,
+      goals: finals > 0 ? `${goals.winner}-${goals.loser}` : null,
+    };
+  }, []);
+}
+
 export function HallOfFame() {
   const [openYear, setOpenYear] = useState<string | null>(hallOfFame[hallOfFame.length - 1]?.year ?? null);
+  const stats = useHallOfFameStats();
+
+  const statItems: { value: number | string; label: string }[] = [
+    { value: stats.editions, label: "Edizioni disputate" },
+    { value: stats.champions, label: "Aziende campioni" },
+    { value: stats.finals, label: "Finali disputate" },
+    ...(stats.goals ? [{ value: stats.goals, label: "Gol segnati dalle vincitrici in finale" }] : []),
+  ].filter((item) => Boolean(item.value));
 
   return (
     <section className="bg-white pb-20 pt-4 sm:pb-32">
-      <div className="container-page">
+      <div className="container-page flex flex-col gap-16 sm:gap-20">
         <div className="grid gap-6 sm:grid-cols-2">
           {hallOfFame.map((entry, index) => (
             <Reveal key={entry.year} delay={index * 0.06}>
@@ -30,6 +63,26 @@ export function HallOfFame() {
             </Reveal>
           ))}
         </div>
+
+        {statItems.length > 0 ? (
+          <Reveal>
+            <div className="rounded-3xl bg-neutral-100 p-8 sm:p-12">
+              <h2 className="text-center font-display text-xl font-bold uppercase tracking-wide text-ink sm:text-2xl">
+                I numeri della nostra storia.
+              </h2>
+              <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 text-center sm:grid-cols-4">
+                {statItems.map((item) => (
+                  <div key={item.label}>
+                    <dd className="font-display text-4xl font-bold text-ink sm:text-5xl">
+                      {typeof item.value === "number" ? <AnimatedCounter value={item.value} /> : item.value}
+                    </dd>
+                    <dt className="mt-2 text-sm leading-snug text-neutral-600">{item.label}</dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
+        ) : null}
       </div>
     </section>
   );
@@ -90,6 +143,10 @@ function HallOfFameCard({
               className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
+            <span className="absolute left-5 top-4 flex items-center gap-1.5 rounded-full bg-green px-3 py-1 font-display text-xs font-semibold uppercase tracking-wide text-white">
+              <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+              Campione
+            </span>
             <span className="absolute bottom-4 left-5 font-display text-4xl font-bold tabular-nums text-white sm:text-5xl">
               {entry.year}
             </span>
@@ -140,6 +197,14 @@ function HallOfFameCard({
             className="overflow-hidden border-t border-neutral-200"
           >
             {entry.score ? <ScoreBoard score={entry.score} /> : null}
+            <div className="px-8 pt-6">
+              <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink">
+                {individualAwardsHeading.title}
+              </p>
+              <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+                {individualAwardsHeading.description}
+              </p>
+            </div>
             <motion.div
               className="grid gap-4 p-8 sm:grid-cols-2"
               initial="hidden"

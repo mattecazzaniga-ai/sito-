@@ -4,10 +4,11 @@ import { Footer } from "@/components/layout/footer";
 import { HallOfFame } from "@/components/sections/hall-of-fame";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
-import { hallOfFame, hallOfFameCta, siteConfig } from "@/content/site";
+import { eventInfo, hallOfFame, hallOfFameCta, siteConfig } from "@/content/site";
 
 const title = "Albo d'oro";
-const description = `Le squadre e i giocatori premiati nelle edizioni di ${siteConfig.name}.`;
+const description =
+  "Scopri tutte le squadre vincitrici, i risultati delle finali e i premi individuali delle edizioni di Aziende in Campo a Oristano.";
 
 export const metadata: Metadata = {
   title,
@@ -59,13 +60,15 @@ export default function AlboDoroPage() {
       <main className="flex-1 bg-white pt-32 sm:pt-40">
         <div className="container-page pb-10">
           <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-green">
-            La storia sul campo
+            Aziende in Campo · Hall of Fame
           </span>
           <h1 className="mt-3 max-w-3xl text-balance font-display text-4xl font-bold uppercase leading-[0.95] text-ink sm:text-5xl lg:text-6xl">
-            Albo d&rsquo;oro.
+            I nomi che hanno fatto la storia.
           </h1>
           <p className="mt-4 max-w-xl text-neutral-600">
-            Clicca su un&rsquo;edizione per scoprire il vincitore e i premi individuali.
+            Ogni edizione ha i suoi protagonisti. Squadre che hanno conquistato il campo,
+            giocatori che si sono distinti e momenti che meritano di essere ricordati.
+            Questa è la nostra storia sportiva.
           </p>
         </div>
 
@@ -79,11 +82,21 @@ export default function AlboDoroPage() {
               </h2>
             </Reveal>
             <Reveal delay={0.08}>
-              <p className="text-white/70">{hallOfFameCta.description}</p>
+              <p className="max-w-xl text-white/70">{hallOfFameCta.description}</p>
             </Reveal>
-            <Reveal delay={0.14}>
+            <Reveal delay={0.12}>
+              <p className="font-display text-lg font-semibold uppercase tracking-wide text-green">
+                Chi sarà il prossimo campione?
+              </p>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <p className="font-display text-sm font-medium uppercase tracking-wide text-white/60">
+                {eventInfo.dateLabel}
+              </p>
+            </Reveal>
+            <Reveal delay={0.2}>
               <Button href="/#iscrizione" size="lg">
-                Iscrivi la tua azienda
+                Porta la tua azienda in campo
               </Button>
             </Reveal>
           </div>

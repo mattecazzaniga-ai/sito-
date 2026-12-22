@@ -447,7 +447,7 @@ export const hallOfFame: HallOfFameEntry[] = [
     winner: "Fette di Sole",
     opponent: "Abbi Group",
     score: "3-0",
-    note: "Il 30 novembre 2025 Fette di Sole ha vinto la finale della prima edizione 3-0 contro Abbi Group.",
+    note: "La prima squadra a scrivere il proprio nome nell'Albo d'Oro. Fette di Sole conquista la prima edizione di Aziende in Campo, superando Abbi Group nella finalissima con il risultato di 3-0.",
     verified: true, // fonte: organizzatore — confermato dall'organizzatore
     photo: "/images/albo-doro-2025-fette-di-sole.jpg",
   },
@@ -458,7 +458,7 @@ export const hallOfFame: HallOfFameEntry[] = [
     winner: "Diesa S.r.l. / McDonald's",
     opponent: "Consorzio UNO Oristano",
     score: "3-0",
-    note: "Il 3 maggio 2026 Diesa S.r.l. / McDonald's ha vinto la finale della seconda edizione 3-0 contro Consorzio UNO Oristano.",
+    note: "Il secondo capitolo ha un nuovo protagonista. Diesa S.r.l. / McDonald's conquista il titolo, imponendosi per 3-0 in finale contro Consorzio UNO Oristano e portando a casa il trofeo della seconda edizione.",
     verified: true, // fonte: organizzatore + oristanonoi.it
     photo: "/images/albo-doro-2026-diesa-mcdonalds.jpg",
   },
@@ -500,8 +500,13 @@ export const individualAwards: IndividualAward[] = [
 ];
 
 export const hallOfFameCta = {
-  title: "Il tuo nome può essere il prossimo su questa bacheca.",
-  description: "Comincia da qui.",
+  title: "Il prossimo capitolo aspetta la tua squadra.",
+  description: "Ogni edizione porta nuovi protagonisti. La prossima potrebbe essere quella della tua azienda. Il trofeo è pronto, la storia continua.",
+};
+
+export const individualAwardsHeading = {
+  title: "Anche i singoli lasciano il segno.",
+  description: "Vincere è una questione di squadra, ma ogni edizione regala anche prestazioni individuali che meritano un riconoscimento.",
 };
 
 export type SponsorTier = "main" | "gold" | "partner";
