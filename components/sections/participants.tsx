@@ -15,11 +15,13 @@ export function Participants() {
 
         <Reveal delay={0.05}>
           <Marquee className="py-2" durationSeconds={32}>
-            {participants.map((participant) => (
-              <div key={`marquee-${participant.name}`} className="flex shrink-0 items-center px-4">
-                <ParticipantMark participant={participant} />
-              </div>
-            ))}
+            {participants
+              .filter((participant) => participant.logo)
+              .map((participant) => (
+                <div key={`marquee-${participant.name}`} className="flex shrink-0 items-center px-4">
+                  <ParticipantMark participant={participant} />
+                </div>
+              ))}
           </Marquee>
         </Reveal>
       </div>
