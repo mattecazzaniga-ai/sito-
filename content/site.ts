@@ -419,6 +419,46 @@ export const history = [
   },
 ];
 
+/**
+ * Articoli pubblicati da testate locali su Aziende in Campo. Titolo, testata,
+ * data e link sono presi parola per parola dagli articoli reali forniti
+ * dall'organizzatore — non aggiungere voci senza un link verificato.
+ */
+export const pressArticles = [
+  {
+    outlet: "Giornale di Oristano",
+    title: "Oristano lancia \u201cAziende in Campo\u201d, torneo aziendale di calcio a 5",
+    date: "24 novembre 2025",
+    url: "https://www.giornaledioristano.it/lancia-aziende-campo-torneo-aziendale-calcio-oristano-24-novembre-2025/",
+    excerpt:
+      "A Oristano prende il via la prima edizione di Aziende in Campo: otto squadre iscritte e circa 80 giocatori in campo ai Mc Sport di via Ghilarza.",
+  },
+  {
+    outlet: "OrNews",
+    title: "\u201cAziende in Campo\u201d. Fette di Sole trionfa alla prima edizione del torneo oristanese",
+    date: "1 dicembre 2025",
+    url: "https://www.ornews.it/aziende-in-campo-fette-di-sole-trionfa-alla-prima-edizione-del-torneo-oristanese/",
+    excerpt:
+      "\u201cFette di Sole\u201d (Gruppo Cellino) si aggiudica la prima edizione di Aziende in Campo: otto squadre in gara e oltre 300 persone tra giocatori, colleghi e famiglie.",
+  },
+  {
+    outlet: "Giornale di Oristano",
+    title: "Aziende in Campo, Diesa-McDonald\u2019s vince il torneo a Oristano",
+    date: "5 maggio 2026",
+    url: "https://www.giornaledioristano.it/aziende-campo-diesa-mc-donald-s-vince-torneo-oristano-5-maggio-2026/",
+    excerpt:
+      "La seconda edizione premia Diesa S.r.l. (McDonald\u2019s), davanti al Consorzio UNO, con Ondulor e Vestis a completare il podio.",
+  },
+  {
+    outlet: "Giornale di Oristano",
+    title: "Matteo Cazzaniga lancia \u201cAziende in Campo\u201d a Oristano",
+    date: "6 maggio 2026",
+    url: "https://www.giornaledioristano.it/matteo-cazzaniga-lancia-aziende-campo-oristano-6-maggio-2026/",
+    excerpt:
+      "Il racconto di come \u00e8 nato il torneo, dall\u2019idea alla seconda edizione, nelle parole del suo ideatore.",
+  },
+];
+
 export type Participant = {
   name: string;
   logo?: string; // logo reale fornito dall'organizzatore — se assente, si mostra l'iniziale
