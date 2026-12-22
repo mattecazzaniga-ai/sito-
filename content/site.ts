@@ -72,7 +72,7 @@ export const navLinks: NavLink[] = [
       { label: "Albo d'oro", href: "/albo-doro" },
     ],
   },
-  { label: "Eventi aziendali", href: "/#eventi-aziendali" },
+  { label: "Eventi aziendali", href: "/eventi-aziendali" },
   { label: "Partner", href: "/#sponsor" },
   { label: "Contatti", href: "/contatti" },
 ];
@@ -649,6 +649,30 @@ export const customEvents = {
 };
 
 /**
+ * Le tre aree in cui si può declinare un evento aziendale su misura,
+ * mostrate nella pagina dedicata /eventi-aziendali. Restano descrizioni
+ * generiche dell'offerta (non promettono format specifici già realizzati
+ * che non abbiamo documentato).
+ */
+export const customEventFormats = [
+  {
+    title: "Tornei aziendali",
+    description:
+      "Lo stesso format di Aziende in Campo — squadre, gironi e fase finale — organizzato in esclusiva per la tua azienda, in una giornata dedicata.",
+  },
+  {
+    title: "Giornate sportive e team building",
+    description:
+      "Un'attività sportiva pensata per far lavorare la squadra fuori dall'ufficio, costruita sugli obiettivi di team building della tua azienda.",
+  },
+  {
+    title: "Eventi personalizzati",
+    description:
+      "Un'esperienza su misura per dipendenti, clienti o partner: ci confrontiamo con te per costruirla insieme, dal numero di partecipanti al tipo di attività.",
+  },
+];
+
+/**
  * Cosa include l'iscrizione. [DA COMPLETARE: confermare o modificare le
  * voci] — elenco indicativo da verificare con l'organizzatore prima della
  * pubblicazione. Il pranzo NON è incluso di default: varia in base al
@@ -720,7 +744,7 @@ export const faqItems = [
     category: "Iscrizione, costi e partnership",
     question: "Entro quando bisogna iscriversi?",
     answer:
-      `Le iscrizioni chiudono${eventInfo.registrationDeadline ? ` il ${eventInfo.registrationDeadline}` : ""} o al raggiungimento dei posti disponibili. Le aziende delle edizioni passate hanno la precedenza` +
+      `Le iscrizioni si chiudono${eventInfo.registrationDeadline ? ` il ${eventInfo.registrationDeadline}` : ""}, oppure al raggiungimento del numero massimo di squadre disponibili. Le aziende delle edizioni passate hanno la precedenza` +
       (eventInfo.priorityDeadline ? ` fino al ${eventInfo.priorityDeadline}.` : "."),
   },
   {
@@ -780,6 +804,7 @@ export const footerLinks = {
         { label: "La nostra storia", href: "/storia" },
         { label: "Albo d'oro", href: "/albo-doro" },
         { label: "Come funziona", href: "/#come-funziona" },
+        { label: "Eventi aziendali", href: "/eventi-aziendali" },
         { label: "Sponsor", href: "/#sponsor" },
         { label: "FAQ", href: "/#faq" },
         { label: "Iscrizioni", href: "/#iscrizione" },

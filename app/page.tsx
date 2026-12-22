@@ -41,11 +41,11 @@ export default function Home() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />
+        <Stats />
         <ProjectIntro />
         <Gallery />
         <WhyParticipate />
         <Participants />
-        <Stats />
         <HowItWorks />
         <Testimonials />
         <CustomEvents />

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
 import { customEvents } from "@/content/site";
@@ -33,9 +34,17 @@ export function CustomEvents() {
             </p>
           </Reveal>
           <Reveal delay={0.15}>
-            <Button href="/contatti?tipo=evento" size="lg" className="w-fit">
-              Organizza il tuo evento
-            </Button>
+            <div className="flex flex-wrap items-center gap-6">
+              <Button href="/contatti?tipo=evento" size="lg" className="w-fit">
+                Organizza il tuo evento
+              </Button>
+              <Link
+                href="/eventi-aziendali"
+                className="font-display text-sm font-semibold uppercase tracking-wide text-white/80 transition-colors hover:text-white"
+              >
+                Scopri tutte le formule →
+              </Link>
+            </div>
           </Reveal>
         </div>
       </div>
