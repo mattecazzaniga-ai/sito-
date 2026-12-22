@@ -10,7 +10,7 @@ export function Testimonials() {
       <div className="container-page flex flex-col gap-12">
         <SectionHeading
           eyebrow="Parola alle aziende"
-          title="Chi c'era, lo racconta così."
+          title="Non raccontiamolo noi. Ascoltiamo chi l'ha vissuto."
         />
 
         {testimonials.length === 0 ? (
@@ -47,10 +47,12 @@ export function Testimonials() {
                     ) : null}
                     <div>
                       <p className="font-display text-sm font-semibold text-ink">{testimonial.author}</p>
-                      <p className="text-xs text-neutral-500">
-                        {testimonial.role}
-                        {testimonial.company ? ` — ${testimonial.company}` : ""}
-                      </p>
+                      {testimonial.role || testimonial.company ? (
+                        <p className="text-xs text-neutral-500">
+                          {testimonial.role}
+                          {testimonial.role && testimonial.company ? ` — ${testimonial.company}` : testimonial.company}
+                        </p>
+                      ) : null}
                     </div>
                   </div>
                 </div>

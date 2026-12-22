@@ -43,8 +43,8 @@ export function Gallery() {
       <div className="container-page flex flex-col gap-12">
         <SectionHeading
           eyebrow="La libreria"
-          title="I momenti che raccontano Aziende in Campo."
-          description="Una raccolta in crescita, edizione dopo edizione: sfoglia le foto della giornata."
+          title="Ci sono giornate che meritano di essere rivissute."
+          description="Un gol all'ultimo minuto, un'esultanza inaspettata, una stretta di mano dopo la partita: ogni fotografia racconta un pezzo di Aziende in Campo. Sfoglia la galleria e scopri l'atmosfera delle edizioni passate."
         />
 
         {galleryPhotos.length === 0 ? (

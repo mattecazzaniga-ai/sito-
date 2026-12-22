@@ -115,7 +115,8 @@ export function Registration() {
         <div className="flex flex-col gap-8">
           <SectionHeading
             eyebrow="Iscrizione"
-            title="Cosa include l'iscrizione"
+            title="La prossima squadra potrebbe essere la tua."
+            description="Non serve organizzare tutto da zero e non serve una squadra di professionisti. Basta coinvolgere i colleghi, scegliere chi scende in campo e prepararsi a vivere una giornata diversa dal solito. Tu pensa a formare la squadra: al resto pensiamo noi, compreso quello che trovi qui sotto."
           />
           <Reveal delay={0.08}>
             <ul className="flex flex-col gap-3">
@@ -294,7 +295,7 @@ export function Registration() {
                     Invio in corso
                   </>
                 ) : (
-                  "Richiedi l'iscrizione"
+                  "Voglio partecipare"
                 )}
               </Button>
 

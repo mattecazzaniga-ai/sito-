@@ -100,29 +100,29 @@ export const impactStats = [
 
 export const whyParticipate = {
   eyebrow: "Perché partecipare",
-  title: "Cosa si porta a casa la tua azienda.",
+  title: "Le giornate migliori non si vivono dietro una scrivania.",
   description:
-    "Una giornata di team building vero: si crea un gruppo forte, quasi una famiglia — non solo in azienda. In campo nasce qualcosa che fuori dal campo non si crea allo stesso modo, e anche chi non gioca tifa per i propri compagni. Si creano occasioni di networking e il valore dello sport entra in azienda. Una giornata così non solo si vive: si ricorda.",
+    "Ci sono momenti in cui le gerarchie lasciano spazio al gioco, i colleghi diventano compagni di squadra e anche chi normalmente lavora in un altro reparto si ritrova a festeggiare lo stesso gol. Aziende in Campo nasce proprio per questo: offrire alle persone l'occasione di incontrarsi fuori dalla routine quotidiana, condividere nuove emozioni e creare ricordi che continuano anche dopo il fischio finale.",
   benefits: [
     {
       icon: "award",
-      title: "Orgoglio",
-      description: "Scendere in campo con la maglia della propria azienda: nasce subito un vero senso di orgoglio.",
+      title: "Una squadra, oltre il lavoro",
+      description: "La maglia è la stessa per tutti. In campo non conta il ruolo in azienda, ma la voglia di giocare insieme.",
     },
     {
       icon: "camera",
-      title: "Copertura ufficiale",
-      description: "Foto e video di tutta la giornata, pronti da condividere sui canali aziendali.",
+      title: "Ricordi da portare in azienda",
+      description: "Fotografie, video e momenti spontanei: la giornata continua anche dopo l'evento, pronta da condividere con colleghi e collaboratori.",
     },
     {
       icon: "coffee",
-      title: "Momento conviviale",
-      description: "La pausa pranzo con una birra, le chiacchiere tra una partita e l'altra: il momento più conviviale della giornata.",
+      title: "Incontri che nascono naturalmente",
+      description: "Tra una partita e l'altra ci si incontra, si conversa e si conoscono persone di altre realtà: lo sport diventa un'occasione di networking sul territorio.",
     },
     {
       icon: "sparkles",
-      title: "Emozioni",
-      description: "Emozioni forti nei momenti difficili e soprattutto in quelli di festa: cose che in ufficio non capitano.",
+      title: "La voglia di mettersi in gioco",
+      description: "C'è chi punta alla vittoria, chi vuole divertirsi e chi non vede l'ora di vivere una giornata diversa: qualunque sia la motivazione, c'è un posto in squadra.",
     },
   ] as const,
 };
@@ -130,7 +130,7 @@ export const whyParticipate = {
 export type Testimonial = {
   quote: string;
   author: string;
-  role: string;
+  role?: string;
   company?: string;
   logo?: string;
 };
@@ -138,26 +138,25 @@ export type Testimonial = {
 /**
  * Recensioni. Quelle sotto sono anonime (fornite così dall'organizzatore) e
  * restano finché non arrivano recensioni con nome, ruolo e azienda reali.
+ * "Dipendente partecipante" come author basta a segnalare l'anonimato,
+ * quindi role resta vuoto per non ripetere lo stesso avviso tre volte.
  * [DA COMPLETARE: recensioni con nome, ruolo e azienda] — quando disponibili,
- * sostituire author/role (e aggiungere company/logo) con i dati reali:
+ * sostituire author (e aggiungere role/company/logo) con i dati reali:
  * il componente le mostra automaticamente con lo stesso layout.
  */
 export const testimonials: Testimonial[] = [
   {
     quote: "È stata un'iniziativa molto bella. Mi sono divertito tantissimo e spero di ripeterla anche l'anno prossimo.",
     author: "Dipendente partecipante",
-    role: "Recensione anonima",
   },
   {
     quote:
       "L'unica cosa che posso dire, avendo partecipato a diverse iniziative analoghe, è che sono rimasto davvero sorpreso dalla riuscita in toto di questa giornata: pur essendo solo la prima edizione, posso solo fare i complimenti. Sono rimasto molto colpito dall'evento.",
     author: "Dipendente partecipante",
-    role: "Recensione anonima",
   },
   {
     quote: "Impressioni positivissime: tempi celeri, organizzazione puntuale, arbitri professionali e capaci.",
     author: "Dipendente partecipante",
-    role: "Recensione anonima",
   },
 ];
 
@@ -252,22 +251,22 @@ export const howItWorksSteps = [
   {
     number: "02",
     title: "Forma la squadra",
-    description: "Da 5 a 12 giocatori più 2 accompagnatori. Non serve essere atleti.",
+    description: "Raccogli i colleghi e scegli chi indosserà la maglia: non servono atleti, bastano persone pronte a mettersi in gioco. Da 5 a 12 giocatori più 2 accompagnatori.",
   },
   {
     number: "03",
     title: "Fase a gironi",
-    description: "Tutte le squadre si affrontano nella prima fase.",
+    description: "Il torneo entra nel vivo: le aziende si affrontano, accumulano punti e inseguono la qualificazione alla fase finale.",
   },
   {
     number: "04",
     title: "Pausa pranzo",
-    description: "Pranzo e chiacchiere tra le aziende, a metà giornata.",
+    description: "La competizione lascia spazio alla convivialità: il pranzo diventa l'occasione per rilassarsi e conoscere le altre aziende.",
   },
   {
     number: "05",
     title: "Fase finale e premiazione",
-    description: "Semifinali, finali, coppe e premi individuali.",
+    description: "Semifinali, finali e ultimi confronti: la giornata si chiude con le premiazioni, le coppe e i riconoscimenti individuali.",
   },
 ];
 
@@ -518,6 +517,7 @@ export const sponsorNumbers = {
 export type SponsorTierPlan = {
   name: string;
   price?: string; // es. "Da 300 € + IVA" — se assente, il prezzo non viene mostrato
+  tagline?: string; // breve racconto del livello, mostrato sopra l'elenco vantaggi
   benefits: string[]; // se vuoto, la card invita a contattare per i dettagli
   highlighted?: boolean;
 };
@@ -534,6 +534,7 @@ export const sponsorTiers: SponsorTierPlan[] = [
   {
     name: "Partner Bronzo",
     price: "150 €",
+    tagline: "Una prima opportunità per far conoscere il proprio marchio e sostenere concretamente l'iniziativa.",
     benefits: [
       "Ringraziamento ufficiale come sponsor",
       "Banner pubblicitario personale sul campo",
@@ -544,6 +545,7 @@ export const sponsorTiers: SponsorTierPlan[] = [
   {
     name: "Partner Argento",
     price: "300 €",
+    tagline: "Per le aziende che vogliono dare maggiore visibilità al proprio marchio e una presenza più riconoscibile durante l'evento.",
     benefits: [
       "Ringraziamento ufficiale come sponsor",
       "Banner pubblicitario personale sul campo",
@@ -559,6 +561,7 @@ export const sponsorTiers: SponsorTierPlan[] = [
     name: "Partner Oro",
     price: "600 €",
     highlighted: true,
+    tagline: "La partnership pensata per chi vuole essere protagonista dell'iniziativa e associare il proprio marchio ad Aziende in Campo in maniera distintiva.",
     benefits: [
       "Ringraziamento ufficiale come sponsor",
       "Banner pubblicitario personale sul campo",

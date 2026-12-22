@@ -19,8 +19,8 @@ export function Sponsors() {
       <div className="container-page flex flex-col gap-14">
         <SectionHeading
           eyebrow="Partnership"
-          title="Diventa partner di Aziende in Campo."
-          description="Associa il tuo marchio a un'iniziativa giovane e con valori forti: lo vedranno le aziende del territorio, i dipendenti e i visitatori dell'evento."
+          title="Le grandi iniziative crescono insieme a chi sceglie di sostenerle."
+          description="Aziende in Campo è un'occasione per incontrare il tessuto imprenditoriale del territorio e associare il proprio marchio a una giornata di sport, partecipazione e condivisione. Diventare partner non significa solo un logo su un banner: significa essere parte di un progetto che mette in relazione aziende, lavoratori e comunità."
           tone="light"
           align="center"
         />
@@ -57,6 +57,9 @@ export function Sponsors() {
                 </h3>
                 {tier.price ? (
                   <p className="font-display text-lg font-bold text-green">{tier.price}</p>
+                ) : null}
+                {tier.tagline ? (
+                  <p className="text-sm leading-relaxed text-white/75">{tier.tagline}</p>
                 ) : null}
                 {tier.benefits.length > 0 ? (
                   <ul className="flex flex-col gap-2.5">

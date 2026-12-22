@@ -9,7 +9,7 @@ export function Participants() {
       <div className="container-page flex flex-col gap-6">
         <Reveal>
           <p className="text-center font-display text-sm font-semibold uppercase tracking-wide text-neutral-500">
-            Hanno già giocato con noi
+Le aziende che hanno scelto di scendere in campo
           </p>
         </Reveal>
 

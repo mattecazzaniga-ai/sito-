@@ -89,8 +89,10 @@ export function Hero() {
             variants={item}
             className="max-w-xl text-balance text-lg font-medium text-white/80 sm:text-xl"
           >
-            Molto più di un torneo: la giornata in cui la tua azienda
-            diventa una squadra.
+            C&rsquo;è un modo diverso per conoscersi, condividere emozioni e
+            rafforzare i rapporti tra colleghi: una giornata di sport,
+            divertimento e competizione in cui le aziende del territorio si
+            incontrano, si sfidano e vivono qualcosa di nuovo.
           </motion.p>
 
           <motion.div variants={item} className="flex flex-wrap gap-3">
