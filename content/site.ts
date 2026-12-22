@@ -488,13 +488,16 @@ export const sponsors: Sponsor[] = [];
 /**
  * Numeri usati nella sezione Sponsor per vendere la partnership.
  * [DA COMPLETARE: verificare questi valori prima della pubblicazione] —
- * forniti dall'organizzatore, da confermare.
+ * forniti dall'organizzatore, da confermare. postViews/postViewsLabel sono
+ * opzionali: finché sono assenti, quella terza statistica non compare
+ * (in attesa di decidere quale altro dato mostrare al posto delle
+ * "visualizzazioni sul post").
  */
 export const sponsorNumbers = {
   attendees: "300+",
   attendeesLabel: "persone all'evento",
-  postViews: "8.500",
-  postViewsLabel: "visualizzazioni sul post dei vincitori",
+  postViews: undefined as string | undefined,
+  postViewsLabel: undefined as string | undefined,
   companies: "13",
   companiesLabel: "aziende del territorio",
 };

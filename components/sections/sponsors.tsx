@@ -6,6 +6,12 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { mediaKitUrl, sponsorNumbers, sponsorTiers, sponsors } from "@/content/site";
 
+const sponsorStats = [
+  { value: sponsorNumbers.attendees, label: sponsorNumbers.attendeesLabel },
+  { value: sponsorNumbers.postViews, label: sponsorNumbers.postViewsLabel },
+  { value: sponsorNumbers.companies, label: sponsorNumbers.companiesLabel },
+].filter((stat): stat is { value: string; label: string } => Boolean(stat.value && stat.label));
+
 export function Sponsors() {
   return (
     <section id="sponsor" className="section-y bg-ink">
@@ -19,12 +25,13 @@ export function Sponsors() {
         />
 
         <Reveal>
-          <dl className="mx-auto grid max-w-3xl grid-cols-1 gap-x-6 gap-y-8 text-center sm:grid-cols-3">
-            {[
-              { value: sponsorNumbers.attendees, label: sponsorNumbers.attendeesLabel },
-              { value: sponsorNumbers.postViews, label: sponsorNumbers.postViewsLabel },
-              { value: sponsorNumbers.companies, label: sponsorNumbers.companiesLabel },
-            ].map((stat) => (
+          <dl
+            className={cn(
+              "mx-auto grid max-w-3xl grid-cols-1 gap-x-6 gap-y-8 text-center",
+              sponsorStats.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"
+            )}
+          >
+            {sponsorStats.map((stat) => (
               <div key={stat.label}>
                 <dd className="font-display text-4xl font-bold text-white sm:text-5xl">{stat.value}</dd>
                 <dt className="mt-2 text-sm text-white/60">{stat.label}</dt>
