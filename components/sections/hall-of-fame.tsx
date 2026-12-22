@@ -88,25 +88,35 @@ export function HallOfFame() {
   );
 }
 
-function ScoreBoard({ score }: { score: string }) {
+function ScoreBoard({ winner, opponent, score }: { winner: string; opponent?: string; score: string }) {
   const chars = score.split("");
 
   return (
-    <div className="flex items-center justify-center gap-1 border-b border-neutral-200 bg-neutral-100 py-6">
-      {chars.map((char, index) => (
-        <motion.span
-          key={`${char}-${index}`}
-          initial={{ opacity: 0, y: -16, rotateX: -90 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ duration: 0.3, delay: index * 0.1, ease: EASE_OUT }}
-          className={cn(
-            "font-display text-4xl font-bold tabular-nums text-ink sm:text-5xl",
-            char === "-" && "text-neutral-300"
-          )}
-        >
-          {char}
-        </motion.span>
-      ))}
+    <div className="flex items-center justify-between gap-4 rounded-2xl bg-neutral-100 px-5 py-6 sm:px-8">
+      <p className="min-w-0 flex-1 truncate text-left font-display text-sm font-semibold uppercase tracking-wide text-ink sm:text-base">
+        {winner}
+      </p>
+      <div className="flex shrink-0 items-center gap-1">
+        {chars.map((char, index) => (
+          <motion.span
+            key={`${char}-${index}`}
+            initial={{ opacity: 0, y: -16, rotateX: -90 }}
+            animate={{ opacity: 1, y: 0, rotateX: 0 }}
+            transition={{ duration: 0.3, delay: index * 0.1, ease: EASE_OUT }}
+            className={cn(
+              "font-display text-3xl font-bold tabular-nums text-ink sm:text-4xl",
+              char === "-" && "text-neutral-300"
+            )}
+          >
+            {char}
+          </motion.span>
+        ))}
+      </div>
+      {opponent ? (
+        <p className="min-w-0 flex-1 truncate text-right font-display text-sm font-medium uppercase tracking-wide text-neutral-500 sm:text-base">
+          {opponent}
+        </p>
+      ) : null}
     </div>
   );
 }
@@ -126,64 +136,59 @@ function HallOfFameCard({
 
   return (
     <div className="flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50">
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={isOpen}
-        aria-controls={panelId}
-        className="group flex flex-col text-left"
-      >
-        <div className="flex flex-col gap-4 p-8 pb-6 sm:p-10 sm:pb-8">
-          <span className="font-display text-6xl font-bold leading-none tabular-nums text-ink sm:text-8xl">
-            {entry.year}
-          </span>
-
-          {entry.verified ? (
-            <div className="flex flex-col gap-2">
-              <p className="flex items-center gap-2.5 font-display text-xl font-semibold uppercase tracking-wide text-ink sm:text-2xl">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green text-white">
-                  <Trophy className="h-4 w-4" aria-hidden="true" />
-                </span>
-                {entry.winner}
-              </p>
-              <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
-                Campione {entry.year}
-              </p>
-            </div>
-          ) : (
-            <p className="font-display text-base font-medium uppercase tracking-wide text-neutral-400">
-              Risultato da inserire
-            </p>
-          )}
+      {entry.verified && entry.photo ? (
+        <div className="relative aspect-[16/10] w-full overflow-hidden">
+          <Image
+            src={entry.photo}
+            alt={`Squadra vincitrice ${entry.winner} — edizione ${entry.year} di Aziende in Campo`}
+            fill
+            sizes="(min-width: 640px) 70vw, 100vw"
+            className="object-cover"
+          />
         </div>
+      ) : null}
 
-        {entry.verified && entry.photo ? (
-          <div className="relative aspect-[16/10] w-full overflow-hidden">
-            <Image
-              src={entry.photo}
-              alt={`Squadra vincitrice ${entry.winner} — edizione ${entry.year} di Aziende in Campo`}
-              fill
-              sizes="(min-width: 640px) 70vw, 100vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
+      <div className="flex flex-col gap-6 p-8 sm:p-10">
+        {entry.verified ? (
+          <div className="flex flex-col gap-2">
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+              Campione {entry.year}
+            </p>
+            <p className="flex items-center gap-2.5 font-display text-xl font-semibold uppercase tracking-wide text-ink sm:text-2xl">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green text-white">
+                <Trophy className="h-4 w-4" aria-hidden="true" />
+              </span>
+              {entry.winner}
+            </p>
           </div>
+        ) : (
+          <p className="font-display text-base font-medium uppercase tracking-wide text-neutral-400">
+            Risultato da inserire
+          </p>
+        )}
+
+        {entry.verified && entry.score ? (
+          <ScoreBoard winner={entry.winner} opponent={entry.opponent} score={entry.score} />
         ) : null}
 
-        <div className="flex items-start justify-between gap-4 p-8 pt-6 sm:p-10 sm:pt-8">
-          <p className="max-w-2xl text-sm leading-relaxed text-neutral-600 sm:text-base">{entry.note}</p>
-          {awards.length > 0 ? (
-            <span
-              className={cn(
-                "mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-neutral-300 text-ink transition-transform duration-300",
-                isOpen && "rotate-180 border-green bg-green text-white"
-              )}
+        <p className="text-sm leading-relaxed text-neutral-600 sm:text-base">{entry.note}</p>
+
+        {awards.length > 0 ? (
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-expanded={isOpen}
+            aria-controls={panelId}
+            className="flex w-fit items-center gap-2 font-display text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:text-green"
+          >
+            {isOpen ? "Nascondi i premi individuali" : "Scopri i premi individuali"}
+            <ChevronDown
+              className={cn("h-4 w-4 transition-transform duration-300", isOpen && "rotate-180")}
               aria-hidden="true"
-            >
-              <ChevronDown size={16} strokeWidth={2.5} />
-            </span>
-          ) : null}
-        </div>
-      </button>
+            />
+          </button>
+        ) : null}
+      </div>
 
       <AnimatePresence initial={false}>
         {isOpen && awards.length > 0 ? (
@@ -196,7 +201,6 @@ function HallOfFameCard({
             transition={{ duration: 0.35, ease: EASE_OUT }}
             className="overflow-hidden border-t border-neutral-200"
           >
-            {entry.score ? <ScoreBoard score={entry.score} /> : null}
             <div className="px-8 pt-6">
               <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink">
                 {individualAwardsHeading.title}

@@ -84,21 +84,10 @@ export function Gallery() {
             </div>
           </Reveal>
         ) : (
-          <div className="grid gap-4 sm:h-[520px] sm:grid-cols-3 sm:grid-rows-2">
-            <Reveal className="sm:col-span-2 sm:row-span-2">
-              <GalleryTile
-                photo={galleryPhotos[0]}
-                aspect="aspect-[4/3] sm:aspect-auto sm:h-full"
-                onClick={() => setOpenIndex(0)}
-              />
-            </Reveal>
-            {galleryPhotos.slice(1, 3).map((photo, index) => (
-              <Reveal key={photo.src} delay={0.06 * (index + 1)}>
-                <GalleryTile
-                  photo={photo}
-                  aspect="aspect-[4/3] sm:aspect-auto sm:h-full"
-                  onClick={() => setOpenIndex(index + 1)}
-                />
+          <div className="grid gap-4 sm:grid-cols-2">
+            {galleryPhotos.slice(0, 2).map((photo, index) => (
+              <Reveal key={photo.src} delay={0.06 * index}>
+                <GalleryTile photo={photo} aspect="aspect-[3/4]" onClick={() => setOpenIndex(index)} />
               </Reveal>
             ))}
           </div>

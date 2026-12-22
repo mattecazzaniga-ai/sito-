@@ -206,6 +206,10 @@ export const galleryPhotos: GalleryPhoto[] = [
     alt: "Contrasto per il pallone tra un giocatore Ondulor e un giocatore Cellini",
   },
   {
+    src: "/images/azione-corsa-mcdonalds.jpg",
+    alt: "Giocatore in corsa durante una partita di Aziende in Campo",
+  },
+  {
     src: "/images/azione-tiro-al-volo-ondulor.jpg",
     alt: "Un giocatore Ondulor calcia al volo davanti a un avversario Cellini",
   },
@@ -260,10 +264,6 @@ export const galleryPhotos: GalleryPhoto[] = [
   {
     src: "/images/azione-contrasto-palla.jpg",
     alt: "Due giocatori si contendono il pallone durante una partita di Aziende in Campo",
-  },
-  {
-    src: "/images/azione-corsa-mcdonalds.jpg",
-    alt: "Giocatore in corsa durante una partita di Aziende in Campo",
   },
 ];
 
@@ -571,7 +571,6 @@ export type SponsorTierPlan = {
   price?: string; // es. "Da 300 € + IVA" — se assente, il prezzo non viene mostrato
   tagline?: string; // breve racconto del livello, mostrato sopra l'elenco vantaggi
   benefits: string[]; // se vuoto, la card invita a contattare per i dettagli
-  highlighted?: boolean;
 };
 
 /**
@@ -612,7 +611,6 @@ export const sponsorTiers: SponsorTierPlan[] = [
   {
     name: "Partner Oro",
     price: "600 €",
-    highlighted: true,
     tagline: "La partnership pensata per chi vuole essere protagonista dell'iniziativa e associare il proprio marchio ad Aziende in Campo in maniera distintiva.",
     benefits: [
       "Ringraziamento ufficiale come sponsor",

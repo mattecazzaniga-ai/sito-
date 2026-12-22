@@ -67,20 +67,40 @@ export function Sponsors() {
   );
 }
 
+const TIER_ACCENT: Record<string, { border: string; bg: string; text: string }> = {
+  "Partner Bronzo": {
+    border: "border-[#CD7F32]/40 hover:border-[#CD7F32]",
+    bg: "bg-[#CD7F32]/10",
+    text: "text-[#E3996B]",
+  },
+  "Partner Argento": {
+    border: "border-[#C0C7CE]/40 hover:border-[#C0C7CE]",
+    bg: "bg-[#C0C7CE]/10",
+    text: "text-[#C0C7CE]",
+  },
+  "Partner Oro": {
+    border: "border-[#D4AF37]/50 hover:border-[#D4AF37]",
+    bg: "bg-[#D4AF37]/10",
+    text: "text-[#D4AF37]",
+  },
+};
+
+const DEFAULT_ACCENT = { border: "border-white/15 hover:border-green/40", bg: "bg-white/5", text: "text-green" };
+
 function SponsorTierCard({ tier }: { tier: SponsorTierPlan }) {
   const [isOpen, setIsOpen] = useState(false);
+  const accent = TIER_ACCENT[tier.name] ?? DEFAULT_ACCENT;
 
   return (
     <TiltCard
       className={cn(
         "flex h-full flex-col gap-5 rounded-3xl border p-7 transition-all duration-300 ease-out hover:-translate-y-1.5",
-        tier.highlighted
-          ? "border-green bg-green/10 hover:border-green"
-          : "border-white/15 bg-white/5 hover:border-green/40"
+        accent.border,
+        accent.bg
       )}
     >
       <h3 className="font-display text-xl font-semibold uppercase tracking-wide text-white">{tier.name}</h3>
-      {tier.price ? <p className="font-display text-lg font-bold text-green">{tier.price}</p> : null}
+      {tier.price ? <p className={cn("font-display text-lg font-bold", accent.text)}>{tier.price}</p> : null}
       {tier.tagline ? <p className="text-sm leading-relaxed text-white/75">{tier.tagline}</p> : null}
 
       {tier.benefits.length > 0 ? (
@@ -89,7 +109,10 @@ function SponsorTierCard({ tier }: { tier: SponsorTierPlan }) {
             type="button"
             onClick={() => setIsOpen((current) => !current)}
             aria-expanded={isOpen}
-            className="flex items-center gap-2 text-left font-display text-sm font-semibold uppercase tracking-wide text-green transition-colors hover:text-white"
+            className={cn(
+              "flex items-center gap-2 text-left font-display text-sm font-semibold uppercase tracking-wide transition-colors hover:text-white",
+              accent.text
+            )}
           >
             {isOpen ? "Nascondi i vantaggi" : "Scopri tutti i vantaggi"}
             <ChevronDown
@@ -109,7 +132,7 @@ function SponsorTierCard({ tier }: { tier: SponsorTierPlan }) {
                 <ul className="flex flex-col gap-2.5 pb-1">
                   {tier.benefits.map((benefit) => (
                     <li key={benefit} className="flex items-start gap-2 text-sm text-white/75">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-green" aria-hidden="true" />
+                      <Check className={cn("mt-0.5 h-4 w-4 shrink-0", accent.text)} aria-hidden="true" />
                       {benefit}
                     </li>
                   ))}
