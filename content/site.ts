@@ -277,6 +277,7 @@ export const howItWorksSteps = [
  */
 export type StoryBeat =
   | { type: "lead"; text: string }
+  | { type: "heading"; text: string }
   | { type: "paragraph"; text: string; highlight?: string; photo?: string }
   | { type: "pullquote"; lines: string[] };
 
@@ -297,48 +298,60 @@ export const storyNarrative = {
   beats: [
     {
       type: "lead",
-      text: "Ogni giorno le aziende collaborano, si incontrano e costruiscono il futuro del territorio. Ma raramente hanno un'occasione autentica per conoscersi fuori dall'ambiente di lavoro.",
+      text: "Le aziende fanno parte della vita di un territorio. Ogni giorno creano lavoro, costruiscono relazioni e contribuiscono alla sua crescita. Eppure, al di fuori dell'attività lavorativa, non sempre hanno occasioni per incontrarsi davvero.",
     },
     {
       type: "paragraph",
-      text: "Da questa osservazione nasce Aziende in Campo: un evento pensato per portare le aziende fuori dall'ufficio e dentro una giornata diversa, fatta di calcio a 5, relazioni e divertimento.",
-      highlight: "divertimento",
+      text: "Aziende in Campo nasce per creare proprio quell'occasione: riunire le realtà imprenditoriali del territorio attraverso lo sport, trasformando una semplice giornata di calcio a 5 in un'esperienza da vivere e ricordare.",
+      highlight: "ricordare",
     },
     {
       type: "pullquote",
-      lines: ["Non un torneo qualsiasi.", "Un'esperienza."],
+      lines: ["Ma questa storia", "non comincia oggi."],
+    },
+    {
+      type: "heading",
+      text: "Una tradizione che torna in campo.",
     },
     {
       type: "paragraph",
-      text: "Non è un'idea nata dal nulla. Già negli anni '80 un torneo di calcio a 5 tra aziende esisteva in questo territorio, con realtà come Ondulor, Cellino, 3A e Gra-Car che si sfidavano in un mini torneo. Si era fermato, ma non è mai stato dimenticato: Aziende in Campo nasce anche per questo, per riportarlo in campo in una versione più inclusiva, non più legata alla sola partita, e trasformarlo in un appuntamento che il territorio possa aspettare ogni anno.",
-      highlight: "riportarlo in campo",
+      text: "Già negli anni '80, in questo territorio, alcune aziende si ritrovavano per sfidarsi in un torneo di calcio a 5: tra queste, realtà come Ondulor, Cellino, 3A e Gra-Car. Era un appuntamento diverso dal solito, capace di portare le aziende fuori dai propri ambienti di lavoro e metterle una di fronte all'altra sul campo da gioco. Con il tempo quell'esperienza si è interrotta, ma non è mai stata dimenticata.",
+      highlight: "non è mai stata dimenticata",
       photo: "/images/azione-contrasto-ondulor-cellini.jpg",
     },
     {
       type: "paragraph",
-      text: "Il calcio a 5 diventa così il punto d'incontro: un linguaggio semplice e universale capace di unire persone, creare complicità e accorciare le distanze.",
-      highlight: "complicità",
+      text: "Aziende in Campo nasce anche da qui: dalla volontà di recuperare quello spirito e dargli una nuova forma. Non soltanto un torneo, ma una giornata aperta alla partecipazione, alla condivisione e all'incontro tra persone e imprese.",
+      highlight: "nuova forma",
+    },
+    {
+      type: "heading",
+      text: "Molto più di una partita.",
     },
     {
       type: "paragraph",
-      text: "Ogni squadra scende in campo rappresentando con orgoglio la propria azienda. Ogni partita diventa un'occasione per competere, conoscersi e condividere qualcosa che va oltre il risultato.",
-      highlight: "orgoglio",
+      text: "Il calcio a 5 è il punto di partenza, ma ciò che rende speciale Aziende in Campo va ben oltre il risultato: è il collega che diventa compagno di squadra, il reparto che si ritrova a tifare per la stessa maglia, le aziende che si incontrano e scoprono di avere qualcosa in comune.",
+      highlight: "compagno di squadra",
       photo: "/images/azione-tiro-mcdonalds.jpg",
     },
     {
       type: "paragraph",
-      text: "E quando il fischio finale arriva, non rimane soltanto una classifica. Rimangono fotografie, video, emozioni, risate e ricordi di una giornata vissuta insieme.",
+      text: "Perché quando arriva il fischio finale, non rimane soltanto una classifica. Rimangono le persone, le fotografie, le emozioni e i ricordi di una giornata vissuta insieme.",
       highlight: "ricordi",
     },
     {
+      type: "heading",
+      text: "Da Oristano, con lo sguardo oltre.",
+    },
+    {
       type: "paragraph",
-      text: "L'obiettivo è costruire, edizione dopo edizione, un appuntamento capace di crescere insieme al territorio. Oristano è dove tutto è cominciato, non dove tutto deve fermarsi: l'ambizione è portare Aziende in Campo anche oltre i suoi confini, ovunque ci sia un'azienda pronta a scendere in campo.",
-      highlight: "territorio",
+      text: "Oristano è il luogo in cui questa storia ha ritrovato vita, non necessariamente il luogo in cui deve fermarsi: l'obiettivo è far crescere Aziende in Campo edizione dopo edizione, coinvolgendo sempre più realtà e rendendolo un appuntamento riconoscibile per il territorio.",
+      highlight: "non necessariamente il luogo in cui deve fermarsi",
       photo: "/images/azione-dribbling-uno-mcdonalds.jpg",
     },
     {
       type: "paragraph",
-      text: "Crediamo nel valore dello sport come strumento per costruire un gruppo forte e coeso, oltre che per uno stile di vita sano. Non è solo un torneo: è una riunione di aziende e dipendenti in un unico luogo, con un'attività divertente e un forte senso di appartenenza.",
+      text: "Crediamo che lo sport possa essere un linguaggio capace di avvicinare mondi diversi, creare nuove relazioni e rafforzare il senso di appartenenza — e vogliamo che questa esperienza possa arrivare anche oltre i suoi confini, mantenendo intatto lo spirito con cui è nata.",
       highlight: "senso di appartenenza",
     },
   ] as StoryBeat[],
@@ -356,17 +369,21 @@ export const storyNarrative = {
 export const history = [
   {
     year: "2025",
-    title: "Nasce Aziende in Campo",
-    description: "8 squadre al MC Sport di Oristano. Vince Fette di Sole, 3-0 in finale su Abbi Group.",
+    title: "Il primo fischio",
+    description:
+      "Otto squadre, una prima giornata al MC Sport di Oristano e un'idea che finalmente diventa realtà. Vince Fette di Sole, 3-0 in finale su Abbi Group.",
+    photo: "/images/albo-doro-2025-fette-di-sole.jpg",
   },
   {
     year: "2026",
-    title: "Seconda edizione",
-    description: "7 squadre. Vince Diesa S.r.l. (McDonald's), 3-0 in finale sul Consorzio UNO.",
+    title: "Una nuova conferma",
+    description:
+      "Sette squadre tornano a incontrarsi per la seconda edizione. Vince Diesa S.r.l. (McDonald's), 3-0 in finale sul Consorzio UNO.",
+    photo: "/images/albo-doro-2026-diesa-mcdonalds.jpg",
   },
   {
     year: "2027",
-    title: "Terza edizione",
+    title: "La storia continua",
     description: "", // generata dinamicamente dal componente a partire da eventInfo.dateLabel
     isNext: true,
   },

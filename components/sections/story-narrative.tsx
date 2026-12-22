@@ -141,6 +141,16 @@ export function StoryNarrative() {
             );
           }
 
+          if (beat.type === "heading") {
+            return (
+              <Reveal key={`heading-${index}`}>
+                <h2 className="mx-auto max-w-2xl text-balance text-center font-display text-2xl font-bold uppercase tracking-wide text-ink sm:text-4xl">
+                  {beat.text}
+                </h2>
+              </Reveal>
+            );
+          }
+
           if (beat.type === "pullquote") {
             return (
               <motion.div

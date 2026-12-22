@@ -37,7 +37,14 @@ export default function StoriaPage() {
                 Scrivi anche tu la prossima pagina.
               </h2>
             </Reveal>
-            <Reveal delay={0.06}>
+            <Reveal delay={0.04}>
+              <p className="max-w-xl text-balance text-base leading-relaxed text-neutral-600 sm:text-lg">
+                Ogni storia cresce grazie a chi decide di farne parte. Aziende in Campo è nato da
+                un&rsquo;idea, ha ritrovato una tradizione e continua a crescere grazie alle
+                aziende, alle persone e ai partner che scelgono di crederci.
+              </p>
+            </Reveal>
+            <Reveal delay={0.08}>
               <Button href="/#iscrizione" size="lg">
                 Iscrivi la tua azienda
               </Button>

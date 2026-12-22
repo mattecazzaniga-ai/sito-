@@ -1,10 +1,12 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll } from "framer-motion";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { eventInfo, history } from "@/content/site";
 
 export function History() {
@@ -38,13 +40,36 @@ export function History() {
           />
 
           {history.map((entry, index) => (
-            <Reveal as="li" key={entry.year} delay={index * 0.06} className="relative flex flex-col gap-3">
+            <Reveal
+              as="li"
+              key={entry.year}
+              delay={index * 0.06}
+              className={cn(
+                "relative flex flex-col gap-3",
+                entry.isNext && "rounded-3xl border border-green/30 bg-white p-5 sm:-m-1"
+              )}
+            >
               <span
                 className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-green bg-neutral-100"
                 aria-hidden="true"
               >
                 <span className="h-2 w-2 rounded-full bg-green" />
               </span>
+              {entry.isNext ? (
+                <span className="w-fit rounded-full bg-green/10 px-3 py-1 font-display text-xs font-semibold uppercase tracking-wide text-green">
+                  Prossima edizione
+                </span>
+              ) : entry.photo ? (
+                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
+                  <Image
+                    src={entry.photo}
+                    alt={`Momento dell'edizione ${entry.year} di Aziende in Campo`}
+                    fill
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              ) : null}
               <span className="font-display text-3xl font-bold tabular-nums text-ink sm:text-4xl">
                 {entry.year}
               </span>
@@ -52,11 +77,13 @@ export function History() {
                 {entry.title}
               </h3>
               <p className="max-w-xs text-sm leading-relaxed text-neutral-600">
-                {entry.isNext ? `${eventInfo.dateLabel}. Iscrizioni aperte.` : entry.description}
+                {entry.isNext
+                  ? `${eventInfo.dateLabel}. Il prossimo capitolo non è ancora stato scritto: potrebbe esserci anche la tua azienda.`
+                  : entry.description}
               </p>
               {entry.isNext ? (
                 <Button href="/#iscrizione" size="md" className="mt-1 w-fit">
-                  Iscriviti
+                  Porta la tua azienda in campo
                 </Button>
               ) : null}
             </Reveal>
