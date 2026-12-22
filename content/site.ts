@@ -642,7 +642,7 @@ export const customEvents = {
   eyebrow: "Per le aziende",
   title: "Il tuo prossimo evento aziendale, a modo tuo.",
   description:
-    "Progettiamo esperienze sportive personalizzate per aziende che vogliono coinvolgere dipendenti, collaboratori, clienti e partner attraverso attività, tornei e giornate dedicate. Ogni evento può essere costruito in base agli obiettivi, al numero di partecipanti e alle esigenze dell'azienda.",
+    "Progettiamo esperienze aziendali su misura per coinvolgere dipendenti, collaboratori, clienti e partner: non solo tornei sportivi, ma anche giornate di team building, networking e momenti di incontro, costruiti in base agli obiettivi, al numero di partecipanti e alle esigenze dell'azienda.",
   photo: {
     src: "/images/azione-portiere-doppia-marcatura.jpg",
     alt: "Il portiere affronta un attacco con due giocatori durante una partita di Aziende in Campo",
