@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/storia", "/albo-doro", "/contatti", "/privacy-policy", "/cookie-policy"];
-  const highPriority = new Set(["", "/storia", "/albo-doro"]);
+  const routes = ["", "/storia", "/albo-doro", "/eventi-aziendali", "/contatti", "/privacy-policy", "/cookie-policy"];
+  const highPriority = new Set(["", "/storia", "/albo-doro", "/eventi-aziendali"]);
 
   return routes.map((route) => ({
     url: `${siteConfig.url}${route}`,
