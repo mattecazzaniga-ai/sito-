@@ -53,8 +53,9 @@ export function Hero() {
             className="object-cover object-[32%_22%]"
           />
         </motion.div>
-        <div className="absolute inset-0 bg-gradient-to-t from-ink from-0% via-ink/55 via-40% to-transparent to-80%" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 from-0% via-transparent via-60% to-transparent" />
+        <div className="absolute inset-0 bg-ink/35" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink from-0% via-ink/70 via-50% to-ink/20 to-100%" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 from-0% via-ink/15 via-60% to-transparent" />
       </div>
 
       <motion.div
@@ -66,7 +67,7 @@ export function Hero() {
         <div>
           <motion.h1
             variants={staggerContainer(0.15)}
-            className="font-display text-[16vw] font-bold uppercase leading-[0.85] tracking-tight text-white sm:text-[9rem] lg:text-[10rem]"
+            className="font-display text-[16vw] font-bold uppercase leading-[0.85] tracking-tight text-white [text-shadow:0_4px_24px_rgb(0_0_0_/_45%)] sm:text-[9rem] lg:text-[10rem]"
           >
             <motion.span variants={headlineLine} className="block">
               Aziende
@@ -80,7 +81,7 @@ export function Hero() {
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <motion.p
             variants={item}
-            className="max-w-xl text-balance text-lg font-medium text-white/80 sm:text-xl"
+            className="max-w-xl text-balance text-lg font-medium text-white/90 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-xl"
           >
             Aziende in Campo è il torneo di calcio a 5 che porta le aziende
             del territorio in campo, trasformando i colleghi in una squadra e
