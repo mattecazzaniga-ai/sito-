@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Calendar, Volleyball, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { WhatsAppIcon } from "@/components/icons/social-icons";
 import { contact, eventInfo } from "@/content/site";
 import { DUR, EASE_OUT, staggerContainer } from "@/lib/motion";
 
@@ -46,63 +47,72 @@ export function Hero() {
         >
           <Image
             src="/images/hero-calcio-a-5.jpg"
-            alt="Giocatori di calcio a 5 di Aziende in Campo si stringono la mano a fine partita"
+            alt="Giocatori di calcio a 5 di Aziende in Campo si danno il cinque a fine partita"
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[32%_22%]"
+            className="object-cover object-[2%_30%] sm:object-[22%_32%]"
           />
         </motion.div>
         <div className="absolute inset-0 bg-ink/35" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink from-0% via-ink/70 via-50% to-ink/20 to-100%" />
-        <div className="absolute inset-0 bg-gradient-to-r from-ink/70 from-0% via-ink/15 via-60% to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/80 from-0% via-ink/30 via-60% to-transparent" />
       </div>
 
       <motion.div
-        className="container-page relative flex flex-col gap-10"
+        className="container-page relative flex flex-col gap-12"
         initial={prefersReducedMotion ? false : "hidden"}
         animate="show"
         variants={staggerContainer(0.12, 0.1)}
       >
         <div>
+          <motion.p
+            variants={item}
+            className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.25em] text-white/75 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-sm"
+          >
+            Aziende in Campo
+          </motion.p>
           <motion.h1
             variants={staggerContainer(0.15)}
-            className="font-display text-[16vw] font-bold uppercase leading-[0.85] tracking-tight text-white [text-shadow:0_4px_24px_rgb(0_0_0_/_45%)] sm:text-[9rem] lg:text-[10rem]"
+            className="max-w-2xl text-balance font-display text-4xl font-bold uppercase leading-[1] tracking-tight text-white [text-shadow:0_4px_24px_rgb(0_0_0_/_45%)] sm:text-6xl lg:text-7xl"
           >
             <motion.span variants={headlineLine} className="block">
-              Aziende
+              Molto più di un torneo.
             </motion.span>
             <motion.span variants={headlineLine} className="block text-green">
-              In Campo
+              La tua azienda diventa una squadra.
             </motion.span>
           </motion.h1>
         </div>
 
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <motion.p
             variants={item}
-            className="max-w-xl text-balance text-lg font-medium text-white/90 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-xl"
+            className="max-w-md text-balance text-lg font-medium leading-relaxed text-white/90 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-xl"
           >
-            Aziende in Campo è il torneo di calcio a 5 che porta le aziende
-            del territorio in campo, trasformando i colleghi in una squadra e
-            una squadra in una famiglia. Una giornata di sport, passione e
-            condivisione, dove nascono legami, si rafforza il senso di
-            appartenenza e si vivono emozioni destinate a rimanere.
+            Il torneo di calcio a 5 che trasforma colleghi in compagni di
+            squadra e una giornata di sport in un&rsquo;esperienza da
+            condividere.
           </motion.p>
 
-          <motion.div variants={item} className="flex flex-wrap gap-3">
-            <Button href="/#iscrizione" size="lg">
-              Iscrivi la tua azienda
-            </Button>
-            <Button
+          <motion.div variants={item} className="flex flex-col gap-4">
+            <div className="flex flex-wrap gap-3">
+              <Button href="/#iscrizione" size="lg">
+                Iscrivi la tua azienda
+              </Button>
+              <Button href="/#perche-partecipare" size="lg" variant="outline-light">
+                Scopri il progetto
+              </Button>
+            </div>
+            <a
               href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`}
               target="_blank"
               rel="noopener noreferrer"
-              size="lg"
-              variant="outline-light"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-white/70 transition-colors hover:text-white"
             >
+              <WhatsAppIcon size={16} />
               Scrivici su WhatsApp
-            </Button>
+            </a>
           </motion.div>
         </div>
 
