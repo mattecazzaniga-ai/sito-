@@ -16,11 +16,8 @@ export function Participants() {
         <Reveal delay={0.05}>
           <Marquee className="py-2" durationSeconds={32}>
             {participants.map((participant) => (
-              <div key={`marquee-${participant.name}`} className="flex shrink-0 items-center gap-3 px-4">
+              <div key={`marquee-${participant.name}`} className="flex shrink-0 items-center px-4">
                 <ParticipantMark participant={participant} />
-                <span className="font-display text-base font-medium uppercase tracking-wide text-neutral-700">
-                  {participant.name}
-                </span>
               </div>
             ))}
           </Marquee>
@@ -33,8 +30,8 @@ export function Participants() {
 function ParticipantMark({ participant }: { participant: Participant }) {
   if (participant.logo) {
     return (
-      <span className="relative h-14 w-28" aria-hidden="true">
-        <Image src={participant.logo} alt="" fill sizes="112px" className="object-contain" />
+      <span className="relative h-14 w-28">
+        <Image src={participant.logo} alt={participant.name} fill sizes="112px" className="object-contain" />
       </span>
     );
   }
@@ -43,7 +40,8 @@ function ParticipantMark({ participant }: { participant: Participant }) {
   return (
     <span
       className="flex h-12 w-12 items-center justify-center rounded-xl bg-ink font-display text-lg font-bold text-white"
-      aria-hidden="true"
+      role="img"
+      aria-label={participant.name}
     >
       {initial}
     </span>
