@@ -328,16 +328,6 @@ export const history = [
   { year: "2027", title: "Prossima edizione", description: "Informazioni in arrivo." }, // PLACEHOLDER
 ];
 
-// Ordine della giornata: nessun orario, per non dover rincorrere ogni cambio di programma.
-export const timeline = [
-  { title: "Check-in", description: "Accredito squadre e welcome kit." },
-  { title: "Fase a gironi", description: "Le squadre si affrontano nella prima fase del torneo." },
-  { title: "Pausa pranzo", description: "Pranzo e networking tra le aziende." },
-  { title: "Eliminazione diretta", description: "Semifinali tra le squadre qualificate dai gironi." },
-  { title: "Finali", description: "Finale 3°-4° posto e finalissima." },
-  { title: "Premiazione", description: "Premi, foto di gruppo e chiusura della giornata." },
-];
-
 export type Participant = {
   name: string;
   logo?: string; // logo reale fornito dall'organizzatore — se assente, si mostra l'iniziale
