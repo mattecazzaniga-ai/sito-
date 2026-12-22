@@ -531,15 +531,15 @@ export const mediaKitUrl: string | undefined = undefined; // [DA COMPLETARE: lin
 /**
  * Cosa include l'iscrizione. [DA COMPLETARE: confermare o modificare le
  * voci] — elenco indicativo da verificare con l'organizzatore prima della
- * pubblicazione. price è opzionale: se assente non viene mostrato alcun
- * prezzo.
+ * pubblicazione. Il pranzo NON è incluso di default: varia in base al
+ * pacchetto scelto, quindi non va elencato qui finché non si decide come
+ * mostrarlo. price è opzionale: se assente non viene mostrato alcun prezzo.
  */
 export const registrationIncludes = {
   items: [
     "Torneo completo: fase a gironi e fase finale",
     "Squadra fino a 12 giocatori + 2 accompagnatori",
     "Arbitri per tutte le partite",
-    "Pranzo per tutta la squadra",
     "Copertura assicurativa",
     "Foto e video della giornata, pronti per i canali aziendali",
     "Premiazione: coppe per le squadre e premi individuali",
