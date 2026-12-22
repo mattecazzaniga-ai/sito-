@@ -7,7 +7,7 @@ export function Stats() {
     <section className="bg-ink py-16 sm:py-20">
       <div className="container-page">
         <Reveal>
-          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-5">
+          <dl className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
             {impactStats.map((stat) => (
               <div key={stat.label} className="text-center sm:text-left">
                 <dd className="font-display text-5xl font-bold text-white sm:text-6xl">

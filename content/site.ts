@@ -87,14 +87,13 @@ export const eventInfo = {
 
 /**
  * Numeri reali comunicati dall'organizzatore: aggiornare a ogni nuova
- * edizione. Confermati: 2 edizioni, 13 aziende, 500+ persone in totale,
- * 200+ atleti in totale tra le 2 edizioni. "Squadre coinvolte" (15) non è
- * stato riconfermato in questo giro — verificare prima della pubblicazione.
+ * edizione. Confermati: 2 edizioni, 9 aziende, 500+ persone in totale,
+ * 200+ atleti in totale tra le 2 edizioni. "Squadre coinvolte" è stata
+ * tolta: il numero non è confermato per questo giro.
  */
 export const impactStats = [
   { value: 2, suffix: "", label: "Edizioni disputate" },
-  { value: 15, suffix: "", label: "Squadre coinvolte" },
-  { value: 13, suffix: "", label: "Aziende coinvolte" },
+  { value: 9, suffix: "", label: "Aziende coinvolte" },
   { value: 500, suffix: "+", label: "Persone in totale" },
   { value: 200, suffix: "+", label: "Atleti in totale" },
 ];
@@ -502,7 +501,7 @@ export const sponsors: Sponsor[] = [];
 
 /**
  * Numeri usati nella sezione Sponsor per vendere la partnership.
- * attendees/companies confermati (500+ persone in totale, 13 aziende).
+ * attendees/companies confermati (500+ persone in totale, 9 aziende).
  * postViews/postViewsLabel sono opzionali: finché sono assenti, quella
  * terza statistica non compare (in attesa di decidere quale altro dato
  * mostrare al posto delle "visualizzazioni sul post").
@@ -512,7 +511,7 @@ export const sponsorNumbers = {
   attendeesLabel: "persone in totale",
   postViews: undefined as string | undefined,
   postViewsLabel: undefined as string | undefined,
-  companies: "13",
+  companies: "9",
   companiesLabel: "aziende del territorio",
 };
 
@@ -601,7 +600,7 @@ export const faqItems = [
   {
     question: "Chi può partecipare?",
     answer:
-      "Qualsiasi azienda, di qualsiasi dimensione e settore: grandi aziende, bar, barbershop, negozi, studi professionali. Non serve un settore specifico, solo la voglia di scendere in campo.",
+      "Qualsiasi attività, di qualsiasi dimensione e settore: grandi aziende, ma anche bar, ristoranti, parrucchieri, negozi, studi professionali. Non serve un settore specifico, solo la voglia di scendere in campo. Se la tua attività è piccola e da sola non riesce a formare una squadra, puoi unirti a un'altra realtà del territorio e iscrivervi insieme.",
   },
   {
     question: "Chi può giocare nella squadra?",
