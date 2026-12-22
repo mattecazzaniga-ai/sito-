@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
-import { closingCta, contact } from "@/content/site";
+import { closingCta } from "@/content/site";
 
 export function ClosingCta() {
   return (
@@ -15,20 +15,9 @@ export function ClosingCta() {
           <p className="max-w-xl text-balance text-lg text-white/75">{closingCta.description}</p>
         </Reveal>
         <Reveal delay={0.12}>
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <Button href="/#iscrizione" size="lg">
-              Iscrivi la tua azienda
-            </Button>
-            <Button
-              href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              size="lg"
-              variant="outline-light"
-            >
-              Scrivici su WhatsApp
-            </Button>
-          </div>
+          <Button href="/#iscrizione" size="lg">
+            {closingCta.cta}
+          </Button>
         </Reveal>
       </div>
     </section>

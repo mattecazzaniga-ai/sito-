@@ -5,8 +5,14 @@ export type ContattoPayload = {
   nome: string;
   email: string;
   messaggio: string;
-  tipo: "generico" | "partnership";
+  tipo: "generico" | "partnership" | "evento";
   privacyAccettata: boolean;
+};
+
+const TIPO_LABELS: Record<ContattoPayload["tipo"], string> = {
+  generico: "Informazioni generali",
+  partnership: "Diventare partner / sponsor",
+  evento: "Evento aziendale personalizzato",
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -46,12 +52,14 @@ export async function POST(request: Request) {
   // TODO: forward to the organizer's inbox / CRM once available.
   console.log("[contatti] nuovo messaggio", record);
 
+  const tipoLabel = TIPO_LABELS[payload.tipo as ContattoPayload["tipo"]] ?? TIPO_LABELS.generico;
+
   await notifyOrganizer(
-    `Nuovo messaggio (${payload.tipo === "partnership" ? "partnership" : "generico"}): ${payload.nome}`,
+    `Nuovo messaggio (${payload.tipo ?? "generico"}): ${payload.nome}`,
     [
       `Nome: ${payload.nome}`,
       `Email: ${payload.email}`,
-      `Tipo: ${payload.tipo === "partnership" ? "Diventare partner / sponsor" : "Informazioni generali"}`,
+      `Tipo: ${tipoLabel}`,
       `Messaggio: ${payload.messaggio}`,
       `Consenso privacy registrato il: ${record.consentedAt}`,
     ].join("\n")

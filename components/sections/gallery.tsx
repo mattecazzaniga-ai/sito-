@@ -6,9 +6,36 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, ImageIcon, X } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { Button } from "@/components/ui/button";
-import { galleryPhotos } from "@/content/site";
+import { galleryPhotos, type GalleryPhoto } from "@/content/site";
 import { EASE_OUT } from "@/lib/motion";
+
+function GalleryTile({
+  photo,
+  aspect,
+  onClick,
+}: {
+  photo: GalleryPhoto;
+  aspect: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`group relative block w-full overflow-hidden rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green ${aspect}`}
+      aria-label="Apri la galleria fotografica"
+    >
+      <Image
+        src={photo.src}
+        alt={photo.alt}
+        fill
+        sizes="(min-width: 640px) 50vw, 100vw"
+        className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+      />
+      <div className="absolute inset-0 bg-ink/0 transition-colors duration-300 group-hover:bg-ink/10" />
+    </button>
+  );
+}
 
 export function Gallery() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -42,9 +69,9 @@ export function Gallery() {
     <section id="galleria" className="section-y bg-white">
       <div className="container-page flex flex-col gap-12">
         <SectionHeading
-          eyebrow="La libreria"
+          eyebrow="L'esperienza"
           title="Ci sono giornate che meritano di essere rivissute."
-          description="Un gol all'ultimo minuto, un'esultanza inaspettata, una stretta di mano dopo la partita: ogni fotografia racconta un pezzo di Aziende in Campo. Sfoglia la galleria e scopri l'atmosfera delle edizioni passate."
+          description="Un gol all'ultimo minuto, una parata decisiva, una premiazione: ogni fotografia racconta un pezzo di Aziende in Campo. Sfoglia la galleria e scopri l'atmosfera delle edizioni passate."
         />
 
         {galleryPhotos.length === 0 ? (
@@ -57,38 +84,38 @@ export function Gallery() {
             </div>
           </Reveal>
         ) : (
-          <Reveal>
+          <div className="grid gap-4 sm:h-[520px] sm:grid-cols-3 sm:grid-rows-2">
+            <Reveal className="sm:col-span-2 sm:row-span-2">
+              <GalleryTile
+                photo={galleryPhotos[0]}
+                aspect="aspect-[4/3] sm:aspect-auto sm:h-full"
+                onClick={() => setOpenIndex(0)}
+              />
+            </Reveal>
+            {galleryPhotos.slice(1, 3).map((photo, index) => (
+              <Reveal key={photo.src} delay={0.06 * (index + 1)}>
+                <GalleryTile
+                  photo={photo}
+                  aspect="aspect-[4/3] sm:aspect-auto sm:h-full"
+                  onClick={() => setOpenIndex(index + 1)}
+                />
+              </Reveal>
+            ))}
+          </div>
+        )}
+
+        {galleryPhotos.length > 0 ? (
+          <Reveal delay={0.1}>
             <button
               type="button"
               onClick={() => setOpenIndex(0)}
-              className="group relative aspect-[4/3] w-full overflow-hidden rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green sm:aspect-[21/9]"
-              aria-label={`Sfoglia tutte le foto della libreria (${galleryPhotos.length})`}
+              className="inline-flex w-fit items-center gap-2 font-display text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:text-green"
             >
-              <Image
-                src={galleryPhotos[0].src}
-                alt={galleryPhotos[0].alt}
-                fill
-                sizes="100vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/15 to-transparent" />
-              <div className="absolute bottom-6 left-6 flex items-center gap-3 sm:bottom-8 sm:left-8">
-                <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink transition-transform duration-300 ease-out group-hover:scale-110">
-                  <ImageIcon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-                </span>
-                <span className="font-display text-sm font-semibold uppercase tracking-wide text-white sm:text-base">
-                  Sfoglia tutte le foto ({galleryPhotos.length})
-                </span>
-              </div>
+              <ImageIcon className="h-4 w-4" aria-hidden="true" />
+              Sfoglia tutte le foto ({galleryPhotos.length})
             </button>
           </Reveal>
-        )}
-
-        <Reveal delay={0.05}>
-          <Button href="/albo-doro" variant="secondary" size="md" className="w-fit">
-            Guarda l&rsquo;Albo d&rsquo;oro →
-          </Button>
-        </Reveal>
+        ) : null}
       </div>
 
       <AnimatePresence>

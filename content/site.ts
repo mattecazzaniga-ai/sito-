@@ -53,24 +53,18 @@ export const contact = {
 };
 
 /**
- * Struttura di navigazione: Home · Il torneo (menu a tendina) · Come
- * funziona · Sponsor · FAQ. Il pulsante di iscrizione non fa parte di
- * questo elenco: resta sempre visibile a parte nella navbar.
+ * Struttura di navigazione: 7 voci piatte, senza menu a tendina. Il
+ * pulsante di iscrizione non fa parte di questo elenco: resta sempre
+ * visibile a parte nella navbar.
  */
-export const navDropdown = {
-  label: "Il torneo",
-  items: [
-    { label: "La nostra storia", href: "/storia" },
-    { label: "Albo d'oro", href: "/albo-doro" },
-    { label: "Galleria", href: "/#galleria" },
-  ],
-};
-
 export const navLinks = [
   { label: "Home", href: "/#home" },
-  { label: "Come funziona", href: "/#come-funziona" },
-  { label: "Sponsor", href: "/#sponsor" },
-  { label: "FAQ", href: "/#faq" },
+  { label: "Il progetto", href: "/#il-progetto" },
+  { label: "Il torneo", href: "/#come-funziona" },
+  { label: "Edizioni", href: "/albo-doro" },
+  { label: "Per le aziende", href: "/#eventi-aziendali" },
+  { label: "Partner", href: "/#sponsor" },
+  { label: "Contatti", href: "/contatti" },
 ];
 
 export const eventInfo = {
@@ -98,6 +92,28 @@ export const impactStats = [
   { value: 200, suffix: "+", label: "Atleti in totale" },
 ];
 
+/**
+ * Sezione "Il progetto" in homepage: presenta in breve cos'è Aziende in
+ * Campo prima di entrare nel dettaglio delle altre sezioni. Il link in
+ * fondo porta a /storia, dove la narrazione completa è già raccontata.
+ */
+export const projectIntro = {
+  eyebrow: "Il progetto",
+  title: "Non è solo calcio. È qualcosa che resta.",
+  paragraphs: [
+    "Aziende in Campo nasce per dare alle aziende del territorio un'occasione che normalmente non hanno: incontrarsi fuori dall'ufficio, su un campo da gioco, senza ruoli né gerarchie.",
+    "Al centro ci sono le persone che ogni giorno lavorano in quelle aziende: colleghi che diventano compagni di squadra per una giornata, e un'azienda che per una volta si racconta attraverso lo sport invece che attraverso il lavoro.",
+  ],
+  photo: {
+    src: "/images/azione-parata-diesa.jpg",
+    alt: "Il portiere si tuffa in presa bassa durante una partita di Aziende in Campo",
+  },
+  secondaryPhoto: {
+    src: "/images/azione-contrasto-palla.jpg",
+    alt: "Due giocatori si contendono il pallone durante una partita di Aziende in Campo",
+  },
+};
+
 export const whyParticipate = {
   eyebrow: "Perché partecipare",
   title: "Le giornate migliori non si vivono dietro una scrivania.",
@@ -106,23 +122,27 @@ export const whyParticipate = {
   benefits: [
     {
       icon: "award",
+      pillar: "Team building",
       title: "Una squadra, oltre il lavoro",
       description: "La maglia è la stessa per tutti. In campo non conta il ruolo in azienda, ma la voglia di giocare insieme.",
     },
     {
-      icon: "camera",
-      title: "Ricordi da portare in azienda",
-      description: "Fotografie, video e momenti spontanei: la giornata continua anche dopo l'evento, pronta da condividere con colleghi e collaboratori.",
-    },
-    {
       icon: "coffee",
+      pillar: "Networking",
       title: "Incontri che nascono naturalmente",
       description: "Tra una partita e l'altra ci si incontra, si conversa e si conoscono persone di altre realtà: lo sport diventa un'occasione di networking sul territorio.",
     },
     {
+      icon: "camera",
+      pillar: "Appartenenza",
+      title: "I colori della propria azienda",
+      description: "Si scende in campo con la maglia dell'azienda, rappresentandola con orgoglio davanti a colleghi e ad altre realtà del territorio.",
+    },
+    {
       icon: "sparkles",
-      title: "La voglia di mettersi in gioco",
-      description: "C'è chi punta alla vittoria, chi vuole divertirsi e chi non vede l'ora di vivere una giornata diversa: qualunque sia la motivazione, c'è un posto in squadra.",
+      pillar: "Esperienza",
+      title: "Una giornata diversa dal solito",
+      description: "C'è chi punta alla vittoria, chi vuole divertirsi e chi non vede l'ora di vivere una giornata diversa dalla quotidianità lavorativa: qualunque sia la motivazione, c'è un posto in squadra.",
     },
   ] as const,
 };
@@ -603,6 +623,23 @@ export const sponsorTiers: SponsorTierPlan[] = [
 export const mediaKitUrl: string | undefined = undefined; // [DA COMPLETARE: link PDF media kit, se disponibile]
 
 /**
+ * Sezione "Per le aziende" / eventi personalizzati: Aziende in Campo può
+ * organizzare anche giornate sportive dedicate a una singola azienda, non
+ * solo il torneo multi-azienda. Nessun prezzo o dettaglio organizzativo
+ * specifico: il form di contatto raccoglie le richieste caso per caso.
+ */
+export const customEvents = {
+  eyebrow: "Per le aziende",
+  title: "Il tuo prossimo evento aziendale, a modo tuo.",
+  description:
+    "Progettiamo esperienze sportive personalizzate per aziende che vogliono coinvolgere dipendenti, collaboratori, clienti e partner attraverso attività, tornei e giornate dedicate. Ogni evento può essere costruito in base agli obiettivi, al numero di partecipanti e alle esigenze dell'azienda.",
+  photo: {
+    src: "/images/azione-tiro-al-volo-ondulor.jpg",
+    alt: "Un giocatore calcia al volo durante una partita di Aziende in Campo",
+  },
+};
+
+/**
  * Cosa include l'iscrizione. [DA COMPLETARE: confermare o modificare le
  * voci] — elenco indicativo da verificare con l'organizzatore prima della
  * pubblicazione. Il pranzo NON è incluso di default: varia in base al
@@ -622,8 +659,9 @@ export const registrationIncludes = {
 };
 
 export const closingCta = {
-  title: "In azienda siete colleghi. In campo siete una squadra.",
+  title: "La prossima squadra potrebbe essere la tua.",
   description: "Bastano una maglia e la voglia di scendere in campo: al resto pensiamo noi.",
+  cta: "Porta la tua azienda in campo",
 };
 
 export const faqCategories = [

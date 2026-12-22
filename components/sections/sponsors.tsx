@@ -17,8 +17,8 @@ export function Sponsors() {
     <section id="sponsor" className="section-y bg-ink">
       <div className="container-page flex flex-col gap-14">
         <SectionHeading
-          eyebrow="Partnership"
-          title="Le grandi iniziative crescono insieme a chi sceglie di sostenerle."
+          eyebrow="Partner"
+          title="Entra a far parte di Aziende in Campo."
           description="Aziende in Campo è un'occasione per incontrare il tessuto imprenditoriale del territorio e associare il proprio marchio a una giornata di sport, partecipazione e condivisione. Diventare partner non significa solo un logo su un banner: significa essere parte di un progetto che mette in relazione aziende, lavoratori e comunità."
           tone="light"
           align="center"

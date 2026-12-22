@@ -7,16 +7,23 @@ import { Button } from "@/components/ui/button";
 import { CheckboxField, SelectField, TextField, TextareaField } from "@/components/ui/form-field";
 import { contact } from "@/content/site";
 
+type RequestType = "generico" | "partnership" | "evento";
+
 type FormState = {
   nome: string;
   email: string;
-  tipo: "generico" | "partnership";
+  tipo: RequestType;
   messaggio: string;
   privacyAccettata: boolean;
 };
 
-function buildInitialState(tipo: "generico" | "partnership"): FormState {
+function buildInitialState(tipo: RequestType): FormState {
   return { nome: "", email: "", tipo, messaggio: "", privacyAccettata: false };
+}
+
+function readTipoFromParams(value: string | null): RequestType {
+  if (value === "partnership" || value === "evento") return value;
+  return "generico";
 }
 
 function buildWhatsappFallbackLink(form: FormState) {
@@ -32,7 +39,7 @@ function buildWhatsappFallbackLink(form: FormState) {
 
 export function ContactForm() {
   const searchParams = useSearchParams();
-  const initialTipo = searchParams.get("tipo") === "partnership" ? "partnership" : "generico";
+  const initialTipo = readTipoFromParams(searchParams.get("tipo"));
   const [form, setForm] = useState<FormState>(() => buildInitialState(initialTipo));
   const [privacyError, setPrivacyError] = useState<string | undefined>();
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
@@ -108,6 +115,7 @@ export function ContactForm() {
       >
         <option value="generico">Informazioni generali</option>
         <option value="partnership">Diventare partner / sponsor</option>
+        <option value="evento">Evento aziendale personalizzato</option>
       </SelectField>
       <TextareaField
         label="Messaggio"
