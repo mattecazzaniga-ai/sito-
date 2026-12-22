@@ -68,7 +68,7 @@ export const navLinks: NavLink[] = [
     label: "Il torneo",
     children: [
       { label: "Il progetto", href: "/#il-progetto" },
-      { label: "Come funziona", href: "/#come-funziona" },
+      { label: "La nostra storia", href: "/storia" },
       { label: "Albo d'oro", href: "/albo-doro" },
     ],
   },
