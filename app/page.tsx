@@ -3,7 +3,6 @@ import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
 import { ProjectIntro } from "@/components/sections/project-intro";
 import { Stats } from "@/components/sections/stats";
-import { PressStrip } from "@/components/sections/press-strip";
 import { WhyParticipate } from "@/components/sections/why-participate";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Participants } from "@/components/sections/participants";
@@ -43,7 +42,6 @@ export default function Home() {
         <Hero />
         <Participants />
         <Stats />
-        <PressStrip />
         <ProjectIntro />
         <Gallery />
         <WhyParticipate />
