@@ -27,8 +27,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `Torneo aziendale di calcio a 5 a Oristano | ${siteConfig.name}`,
-    template: `%s — ${siteConfig.name}`,
+    default: `${siteConfig.name} — Torneo aziendale di calcio a 5 a Oristano`,
+    template: `${siteConfig.name} — %s`,
   },
   description: siteConfig.description,
   keywords: [
@@ -51,13 +51,13 @@ export const metadata: Metadata = {
     locale: siteConfig.locale,
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `Torneo aziendale di calcio a 5 a Oristano | ${siteConfig.name}`,
+    title: `${siteConfig.name} — Torneo aziendale di calcio a 5 a Oristano`,
     description: siteConfig.description,
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteConfig.name }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `Torneo aziendale di calcio a 5 a Oristano | ${siteConfig.name}`,
+    title: `${siteConfig.name} — Torneo aziendale di calcio a 5 a Oristano`,
     description: siteConfig.description,
     images: ["/opengraph-image"],
   },

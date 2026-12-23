@@ -15,12 +15,12 @@ export const metadata: Metadata = {
   description,
   alternates: { canonical: "/eventi-aziendali" },
   openGraph: {
-    title: `${title} — ${siteConfig.name}`,
+    title: `${siteConfig.name} — ${title}`,
     description,
     url: "/eventi-aziendali",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteConfig.name }],
   },
-  twitter: { title: `${title} — ${siteConfig.name}`, description },
+  twitter: { title: `${siteConfig.name} — ${title}`, description },
 };
 
 export default function EventiAziendaliPage() {
