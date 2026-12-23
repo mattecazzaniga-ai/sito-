@@ -54,18 +54,20 @@ export function HallOfFame() {
 
   return (
     <section className="bg-white pb-20 pt-4 sm:pb-32">
-      <div className="container-page flex flex-col gap-16 sm:gap-24">
+      <div className="container-page flex flex-col gap-10 sm:gap-16">
         {hallOfFame.map((entry, index) => (
           <Reveal key={entry.year} delay={index * 0.06}>
-            <HallOfFameCard
-              entry={entry}
-              index={hallOfFame.indexOf(entry)}
-              isOpen={openYear === entry.year}
-              onToggle={() =>
-                setOpenYear((current) => (current === entry.year ? null : entry.year))
-              }
-              awards={individualAwards.filter((award) => award.year === entry.year)}
-            />
+            <div className={index > 0 ? "border-t border-neutral-200 pt-10 sm:pt-16" : undefined}>
+              <HallOfFameCard
+                entry={entry}
+                index={hallOfFame.indexOf(entry)}
+                isOpen={openYear === entry.year}
+                onToggle={() =>
+                  setOpenYear((current) => (current === entry.year ? null : entry.year))
+                }
+                awards={individualAwards.filter((award) => award.year === entry.year)}
+              />
+            </div>
           </Reveal>
         ))}
       </div>
@@ -89,54 +91,55 @@ function HallOfFameCard({
   const panelId = useId();
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50">
-      <div className="flex flex-col gap-6 p-8 sm:p-10">
-        {entry.verified ? (
-          <div className="flex flex-col gap-2">
-            <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
-              Campione {entry.year}
-            </p>
-            <p className="flex items-center gap-2.5 font-display text-xl font-semibold uppercase tracking-wide text-ink sm:text-2xl">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green text-white">
-                <Trophy className="h-4 w-4" aria-hidden="true" />
-              </span>
-              {entry.winner}
-            </p>
-          </div>
-        ) : (
-          <p className="font-display text-base font-medium uppercase tracking-wide text-neutral-400">
-            Risultato da inserire
+    <div className="flex flex-col gap-6">
+      {entry.verified ? (
+        <div className="flex flex-col gap-3">
+          <p className="font-display text-6xl font-bold leading-none text-neutral-200 sm:text-8xl">
+            {entry.year}
           </p>
-        )}
+          <p className="flex items-center gap-2.5 font-display text-xl font-semibold uppercase tracking-wide text-ink sm:text-2xl">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-green text-white">
+              <Trophy className="h-4 w-4" aria-hidden="true" />
+            </span>
+            {entry.winner}
+          </p>
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+            Campione {entry.year}
+          </p>
+        </div>
+      ) : (
+        <p className="font-display text-base font-medium uppercase tracking-wide text-neutral-400">
+          Risultato da inserire
+        </p>
+      )}
 
-        {entry.verified && entry.photo ? (
-          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
-            <Image
-              src={entry.photo}
-              alt={`Squadra vincitrice ${entry.winner} — edizione ${entry.year} di Aziende in Campo`}
-              fill
-              sizes="(min-width: 640px) 70vw, 100vw"
-              className="object-cover"
-            />
-          </div>
-        ) : null}
+      {entry.verified && entry.photo ? (
+        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
+          <Image
+            src={entry.photo}
+            alt={`Squadra vincitrice ${entry.winner} — edizione ${entry.year} di Aziende in Campo`}
+            fill
+            sizes="(min-width: 640px) 70vw, 100vw"
+            className="object-cover"
+          />
+        </div>
+      ) : null}
 
-        {entry.verified ? (
-          <button
-            type="button"
-            onClick={onToggle}
-            aria-expanded={isOpen}
-            aria-controls={panelId}
-            className="flex w-fit items-center gap-2 font-display text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:text-green"
-          >
-            {isOpen ? "Nascondi i dettagli" : "Scopri i dettagli"}
-            <ChevronDown
-              className={cn("h-4 w-4 transition-transform duration-300", isOpen && "rotate-180")}
-              aria-hidden="true"
-            />
-          </button>
-        ) : null}
-      </div>
+      {entry.verified ? (
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={isOpen}
+          aria-controls={panelId}
+          className="flex w-fit items-center gap-2 font-display text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:text-green"
+        >
+          {isOpen ? "Nascondi i dettagli" : "Scopri i dettagli"}
+          <ChevronDown
+            className={cn("h-4 w-4 transition-transform duration-300", isOpen && "rotate-180")}
+            aria-hidden="true"
+          />
+        </button>
+      ) : null}
 
       <AnimatePresence initial={false}>
         {isOpen && entry.verified ? (
@@ -147,9 +150,9 @@ function HallOfFameCard({
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.35, ease: EASE_OUT }}
-            className="overflow-hidden border-t border-neutral-200"
+            className="overflow-hidden"
           >
-            <div className="flex flex-col gap-6 p-8">
+            <div className="flex flex-col gap-6 border-t border-neutral-200 pt-6">
               {entry.date ? (
                 <p className="font-display text-xs font-medium uppercase tracking-wide text-neutral-400">
                   {ordinalEdition(index)} edizione · {entry.date}
