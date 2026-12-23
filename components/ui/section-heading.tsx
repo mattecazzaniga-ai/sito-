@@ -46,7 +46,7 @@ export function SectionHeading({
         <h2
           className={cn(
             "text-balance font-display text-4xl font-semibold uppercase leading-[0.95] sm:text-5xl lg:text-6xl",
-            isLight ? "text-white" : "text-ink"
+            isLight ? "heading-gradient" : "text-ink"
           )}
         >
           {title}

@@ -2,10 +2,12 @@
 
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
 import { contact } from "@/content/site";
 
 export function WhatsAppButton() {
+  const pathname = usePathname();
   const digits = contact.phone.replace(/\D/g, "");
   const message = encodeURIComponent("Ciao! Vorrei avere informazioni su Aziende in Campo.");
 
@@ -40,6 +42,8 @@ export function WhatsAppButton() {
     px.set(0.5);
     py.set(0.5);
   }
+
+  if (pathname?.startsWith("/jack")) return null;
 
   return (
     <motion.a

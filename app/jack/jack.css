@@ -1,0 +1,26 @@
+.jack-page {
+  background: #0c0c0c;
+  color: #d7e2ea;
+  font-family: var(--font-kanit), sans-serif;
+}
+
+.jack-page h1,
+.jack-page h2,
+.jack-page h3,
+.jack-page h4,
+.jack-page h5,
+.jack-page h6,
+.jack-page p,
+.jack-page span,
+.jack-page a,
+.jack-page button {
+  font-family: var(--font-kanit), sans-serif;
+}
+
+.jack-page .hero-heading {
+  background: linear-gradient(180deg, #646973 0%, #bbccd7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
