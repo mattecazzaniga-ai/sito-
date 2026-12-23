@@ -34,7 +34,7 @@ export function SectionHeading({
         <Reveal variants={titleFadeUp}>
           <span
             className={cn(
-              "font-body text-sm font-semibold",
+              "font-display text-sm font-bold uppercase tracking-[0.15em] sm:text-base",
               isLight ? "text-green-light" : "text-green-dark"
             )}
           >

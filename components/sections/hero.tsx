@@ -93,7 +93,7 @@ export function Hero() {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <motion.p
             variants={item}
-            className="max-w-md text-balance text-lg font-medium leading-relaxed text-white/90 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-xl"
+            className="max-w-lg text-balance font-display text-xl font-semibold leading-snug tracking-tight text-white [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-2xl"
           >
             Il torneo di calcio a 5 dove le aziende scendono in campo, i
             colleghi diventano una squadra e lo sport crea legami che

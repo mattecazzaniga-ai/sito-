@@ -410,12 +410,14 @@ export const history = [
     title: "Il primo fischio",
     description: "Otto squadre. Il primo torneo. Fette di Sole inaugura l'Albo d'Oro.",
     photo: "/images/albo-doro-2025-fette-di-sole.jpg",
+    photo2: "/images/premio-2025-miglior-giocatore-sireus.jpg",
   },
   {
     year: "2026",
     title: "Una nuova conferma",
     description: "Sette squadre. Una seconda edizione e un nuovo campione: Diesa S.r.l. / McDonald's.",
     photo: "/images/albo-doro-2026-diesa-mcdonalds.jpg",
+    photo2: "/images/premio-2026-miglior-giocatore-delussu.jpg",
   },
   {
     year: "2027",
@@ -786,13 +788,6 @@ export const faqItems = [
   },
   {
     category: "Iscrizione, costi e partnership",
-    question: "Entro quando bisogna iscriversi?",
-    answer: eventInfo.registrationDeadline
-      ? `Le iscrizioni chiudono il ${eventInfo.registrationDeadline} o quando i posti sono esauriti. Fino al ${eventInfo.priorityDeadline} le aziende delle edizioni passate hanno la precedenza.`
-      : `Le iscrizioni restano aperte fino a esaurimento posti. Fino al ${eventInfo.priorityDeadline} le aziende delle edizioni passate hanno la precedenza.`,
-  },
-  {
-    category: "Iscrizione, costi e partnership",
     question: "Emettete fattura?",
     answer: "Sì, emettiamo regolare fattura all'azienda.",
   },
@@ -807,12 +802,6 @@ export const faqItems = [
     question: "Possiamo organizzare un'edizione dedicata alla nostra azienda?",
     answer:
       "Sì: puoi parlare direttamente con gli organizzatori per costruire un team building completamente dedicato alla tua azienda.",
-  },
-  {
-    category: "Iscrizione, costi e partnership",
-    question: "Come posso diventare partner?",
-    answer:
-      "Scrivici tramite la sezione Contatti o clicca su \"Diventa partner\": ti risponderemo per illustrarti le opportunità di partnership disponibili.",
   },
   {
     category: "Il giorno dell'evento",
@@ -830,12 +819,6 @@ export const faqItems = [
     question: "L'evento si svolge anche in caso di maltempo?",
     answer:
       "In caso di maltempo verrà individuata un'altra data, comunicata a tutte le squadre iscritte.",
-  },
-  {
-    category: "Il giorno dell'evento",
-    question: "Ci sono premi?",
-    answer:
-      "Sì: alla squadra vincitrice e ai migliori giocatori vengono assegnati riconoscimenti a fine giornata, come nell'Albo d'Oro delle edizioni passate.",
   },
 ];
 

@@ -21,7 +21,7 @@ export function WhyParticipate() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div className="flex flex-col gap-2">
-                  <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-green-light">
+                  <span className="font-display text-sm font-bold uppercase tracking-[0.15em] text-green-light">
                     {benefit.pillar}
                   </span>
                   <h3 className="font-display text-xl font-semibold uppercase tracking-wide text-white">
