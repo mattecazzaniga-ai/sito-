@@ -151,26 +151,30 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.3, ease: EASE_OUT }}
       className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink pt-28 pb-10 xl:hidden"
     >
-      <div className="absolute left-5 top-6 flex items-center gap-2 sm:left-8">
-        <Image
-          src="/images/logo-mark-white.png"
-          alt=""
-          width={515}
-          height={261}
-          className="h-8 w-auto"
-        />
-        <span className="font-display text-lg font-bold uppercase tracking-tight text-white">
-          Aziende<span className="text-green">In</span>Campo
-        </span>
+      <div className="fixed inset-x-0 top-0 z-10">
+        <div className="mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-full bg-white px-5 py-2.5 shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] sm:mx-4">
+          <div className="flex items-center gap-2">
+            <Image
+              src="/images/logo-mark-color.png"
+              alt=""
+              width={515}
+              height={261}
+              className="h-7 w-auto sm:h-8"
+            />
+            <span className="font-display text-base font-bold uppercase tracking-tight text-ink sm:text-lg">
+              Aziende<span className="text-green">In</span>Campo
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Chiudi il menu"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-ink"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
       </div>
-      <button
-        type="button"
-        onClick={onClose}
-        aria-label="Chiudi il menu"
-        className="absolute right-5 top-6 flex h-10 w-10 items-center justify-center rounded-full text-white sm:right-8"
-      >
-        <X className="h-6 w-6" aria-hidden="true" />
-      </button>
       <nav className="container-page flex flex-1 flex-col justify-center gap-1" aria-label="Navigazione mobile">
         {navLinks.map((link, index) => (
           <MobileNavItem key={link.label} link={link} index={index} onClose={onClose} />
