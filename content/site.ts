@@ -58,8 +58,10 @@ export const contact = {
   phone: "+39 333 579 3417",
   instagram: "https://instagram.com/aziendeincampo",
   tiktok: "https://www.tiktok.com/@aziendeincampo",
-  // Casella interna dove arrivano le notifiche di iscrizione/contatto —
-  // non è mostrata pubblicamente sul sito (quella è contact.email sopra).
+  // Casella dove arrivano le notifiche di iscrizione/contatto; è anche
+  // l'indirizzo mostrato in Privacy Policy come contatto del titolare
+  // persona fisica (contact.email sopra resta l'indirizzo pubblico per
+  // form/footer/FAQ).
   notificationRecipient: "orisoundevents@gmail.com",
 };
 

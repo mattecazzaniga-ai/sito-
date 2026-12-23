@@ -43,8 +43,8 @@ export default function PrivacyPolicyPage() {
                   In attesa della costituzione di una società dedicata, l&rsquo;evento è organizzato da persone
                   fisiche. Titolare del trattamento è {organizerIndividual.name}, {organizerIndividual.comune}, in
                   qualità di organizzatore dell&rsquo;evento, contattabile all&rsquo;indirizzo{" "}
-                  <a href={`mailto:${contact.email}`} className="text-green underline underline-offset-2">
-                    {contact.email}
+                  <a href={`mailto:${contact.notificationRecipient}`} className="text-green underline underline-offset-2">
+                    {contact.notificationRecipient}
                   </a>
                   .
                 </p>
