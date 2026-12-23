@@ -90,18 +90,6 @@ function HallOfFameCard({
 
   return (
     <div className="flex flex-col overflow-hidden rounded-3xl border border-neutral-200 bg-neutral-50">
-      {entry.verified && entry.photo ? (
-        <div className="relative aspect-[16/10] w-full overflow-hidden">
-          <Image
-            src={entry.photo}
-            alt={`Squadra vincitrice ${entry.winner} — edizione ${entry.year} di Aziende in Campo`}
-            fill
-            sizes="(min-width: 640px) 70vw, 100vw"
-            className="object-cover"
-          />
-        </div>
-      ) : null}
-
       <div className="flex flex-col gap-6 p-8 sm:p-10">
         {entry.verified ? (
           <div className="flex flex-col gap-2">
@@ -114,11 +102,6 @@ function HallOfFameCard({
               </span>
               {entry.winner}
             </p>
-            {entry.date ? (
-              <p className="font-display text-xs font-medium uppercase tracking-wide text-neutral-400">
-                {ordinalEdition(index)} edizione · {entry.date}
-              </p>
-            ) : null}
           </div>
         ) : (
           <p className="font-display text-base font-medium uppercase tracking-wide text-neutral-400">
@@ -126,11 +109,19 @@ function HallOfFameCard({
           </p>
         )}
 
-        {entry.verified && entry.score ? (
-          <ScoreBoard winner={entry.winner} opponent={entry.opponent} score={entry.score} />
+        {entry.verified && entry.photo ? (
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
+            <Image
+              src={entry.photo}
+              alt={`Squadra vincitrice ${entry.winner} — edizione ${entry.year} di Aziende in Campo`}
+              fill
+              sizes="(min-width: 640px) 70vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         ) : null}
 
-        {awards.length > 0 ? (
+        {entry.verified ? (
           <button
             type="button"
             onClick={onToggle}
@@ -138,7 +129,7 @@ function HallOfFameCard({
             aria-controls={panelId}
             className="flex w-fit items-center gap-2 font-display text-sm font-semibold uppercase tracking-wide text-ink transition-colors hover:text-green"
           >
-            {isOpen ? "Nascondi i premi individuali" : "Scopri i premi individuali"}
+            {isOpen ? "Nascondi i dettagli" : "Scopri i dettagli"}
             <ChevronDown
               className={cn("h-4 w-4 transition-transform duration-300", isOpen && "rotate-180")}
               aria-hidden="true"
@@ -148,7 +139,7 @@ function HallOfFameCard({
       </div>
 
       <AnimatePresence initial={false}>
-        {isOpen && awards.length > 0 ? (
+        {isOpen && entry.verified ? (
           <motion.div
             id={panelId}
             role="region"
@@ -158,53 +149,69 @@ function HallOfFameCard({
             transition={{ duration: 0.35, ease: EASE_OUT }}
             className="overflow-hidden border-t border-neutral-200"
           >
-            <div className="px-8 pt-6">
-              <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink">
-                I protagonisti del {entry.year}
-              </p>
-              <p className="mt-1 text-sm leading-relaxed text-neutral-600">
-                {individualAwardsHeading.description}
-              </p>
-            </div>
-            <motion.div
-              className="grid gap-4 p-8 sm:grid-cols-2"
-              initial="hidden"
-              animate="show"
-              variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
-            >
-              {awards.map((award) => (
-                <motion.div
-                  key={award.award}
-                  className="flex flex-col gap-3"
-                  variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE_OUT } } }}
-                >
-                  <div className="relative aspect-square w-full overflow-hidden rounded-2xl">
-                    {award.photo ? (
-                      <Image
-                        src={award.photo}
-                        alt={`${award.name} — ${award.award} edizione ${award.year}`}
-                        fill
-                        sizes="(min-width: 640px) 25vw, 50vw"
-                        className="object-cover object-top"
-                      />
-                    ) : (
-                      <PlaceholderVisual
-                        icon={Medal}
-                        label="Foto in arrivo"
-                        tone="paper"
-                        className="h-full w-full"
-                      />
-                    )}
-                  </div>
+            <div className="flex flex-col gap-6 p-8">
+              {entry.date ? (
+                <p className="font-display text-xs font-medium uppercase tracking-wide text-neutral-400">
+                  {ordinalEdition(index)} edizione · {entry.date}
+                </p>
+              ) : null}
+
+              {entry.score ? (
+                <ScoreBoard winner={entry.winner} opponent={entry.opponent} score={entry.score} />
+              ) : null}
+
+              {awards.length > 0 ? (
+                <div className="flex flex-col gap-4">
                   <div>
-                    <p className="font-display text-xs font-semibold uppercase tracking-widest text-neutral-500">
-                      {award.award}
+                    <p className="font-display text-sm font-semibold uppercase tracking-wide text-ink">
+                      I protagonisti del {entry.year}
                     </p>
-                    <p className="font-display text-base font-semibold text-ink">{award.name}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-neutral-600">
+                      {individualAwardsHeading.description}
+                    </p>
                   </div>
-                </motion.div>
-              ))}
-            </motion.div>
+                  <motion.div
+                    className="grid gap-4 sm:grid-cols-2"
+                    initial="hidden"
+                    animate="show"
+                    variants={{ show: { transition: { staggerChildren: 0.06, delayChildren: 0.1 } } }}
+                  >
+                    {awards.map((award) => (
+                      <motion.div
+                        key={award.award}
+                        className="flex items-center gap-4"
+                        variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE_OUT } } }}
+                      >
+                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full">
+                          {award.photo ? (
+                            <Image
+                              src={award.photo}
+                              alt={`${award.name} — ${award.award} edizione ${award.year}`}
+                              fill
+                              sizes="56px"
+                              className="object-cover object-top"
+                            />
+                          ) : (
+                            <PlaceholderVisual
+                              icon={Medal}
+                              label=""
+                              tone="paper"
+                              className="h-full w-full"
+                            />
+                          )}
+                        </div>
+                        <div>
+                          <p className="font-display text-xs font-semibold uppercase tracking-widest text-neutral-500">
+                            {award.award}
+                          </p>
+                          <p className="font-display text-sm font-semibold text-ink">{award.name}</p>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                </div>
+              ) : null}
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
