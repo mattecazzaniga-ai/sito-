@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Reveal } from "@/components/ui/reveal";
+import { AnimatedText } from "@/components/ui/animated-text";
 import { projectIntro } from "@/content/site";
 
 export function ProjectIntro() {
@@ -18,12 +19,12 @@ export function ProjectIntro() {
             </h2>
           </Reveal>
           <div className="flex flex-col gap-4">
-            {projectIntro.paragraphs.map((paragraph, index) => (
-              <Reveal key={paragraph.slice(0, 24)} delay={0.1 + index * 0.05}>
-                <p className="text-balance text-base leading-relaxed text-neutral-600 sm:text-lg">
-                  {paragraph}
-                </p>
-              </Reveal>
+            {projectIntro.paragraphs.map((paragraph) => (
+              <AnimatedText
+                key={paragraph.slice(0, 24)}
+                text={paragraph}
+                className="text-balance text-base leading-relaxed text-neutral-600 sm:text-lg"
+              />
             ))}
           </div>
           <Reveal delay={0.2}>

@@ -4,6 +4,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/ui/magnetic";
 import { WhatsAppIcon } from "@/components/icons/social-icons";
 import { contact, eventInfo } from "@/content/site";
 import { DUR, EASE_OUT, staggerContainer } from "@/lib/motion";
@@ -101,12 +102,16 @@ export function Hero() {
 
           <motion.div variants={item} className="flex flex-col gap-4">
             <div className="flex flex-wrap gap-3">
-              <Button href="/#iscrizione" size="lg">
-                Iscrivi la tua azienda
-              </Button>
-              <Button href="/#perche-partecipare" size="lg" variant="outline-light">
-                Scopri il progetto
-              </Button>
+              <Magnetic className="inline-flex">
+                <Button href="/#iscrizione" size="lg">
+                  Iscrivi la tua azienda
+                </Button>
+              </Magnetic>
+              <Magnetic className="inline-flex">
+                <Button href="/#perche-partecipare" size="lg" variant="outline-light">
+                  Scopri il progetto
+                </Button>
+              </Magnetic>
             </div>
             <a
               href={`https://wa.me/${contact.phone.replace(/\D/g, "")}`}

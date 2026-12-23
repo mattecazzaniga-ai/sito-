@@ -2,20 +2,14 @@
 
 import { useRef } from "react";
 import Image from "next/image";
-import { motion, useScroll } from "framer-motion";
-import { Reveal } from "@/components/ui/reveal";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { eventInfo, history } from "@/content/site";
 
-export function History() {
-  const containerRef = useRef<HTMLOListElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start 0.8", "end 0.5"],
-  });
+type HistoryEntry = (typeof history)[number];
 
+export function History() {
   return (
     <section className="section-y bg-neutral-100">
       <div className="container-page">
@@ -25,71 +19,68 @@ export function History() {
           description="Il percorso di Aziende in Campo, edizione dopo edizione."
         />
 
-        <ol
-          ref={containerRef}
-          className="relative mt-16 grid gap-10 sm:grid-cols-3 sm:gap-6"
-        >
-          <div
-            className="absolute left-4 top-4 hidden h-[2px] w-[calc(100%-2rem)] bg-neutral-300 sm:block"
-            aria-hidden="true"
-          />
-          <motion.div
-            className="absolute left-4 top-4 hidden h-[2px] origin-left bg-green sm:block"
-            style={{ scaleX: scrollYProgress, width: "calc(100% - 2rem)" }}
-            aria-hidden="true"
-          />
-
+        <div className="mt-16 flex flex-col gap-6">
           {history.map((entry, index) => (
-            <Reveal
-              as="li"
-              key={entry.year}
-              delay={index * 0.06}
-              className={cn(
-                "relative flex flex-col gap-3",
-                entry.isNext && "rounded-3xl border border-green/30 bg-white p-5 sm:-m-1"
-              )}
-            >
-              <span
-                className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border-2 border-green bg-neutral-100"
-                aria-hidden="true"
-              >
-                <span className="h-2 w-2 rounded-full bg-green" />
-              </span>
-              {entry.isNext ? (
-                <span className="w-fit rounded-full bg-green/10 px-3 py-1 font-display text-xs font-semibold uppercase tracking-wide text-green">
-                  Prossima edizione
-                </span>
-              ) : entry.photo ? (
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl">
-                  <Image
-                    src={entry.photo}
-                    alt={`Momento dell'edizione ${entry.year} di Aziende in Campo`}
-                    fill
-                    sizes="(min-width: 640px) 33vw, 100vw"
-                    className="object-cover"
-                  />
-                </div>
-              ) : null}
-              <span className="font-display text-3xl font-bold tabular-nums text-ink sm:text-4xl">
-                {entry.year}
-              </span>
-              <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-ink">
-                {entry.title}
-              </h3>
-              <p className="max-w-xs text-sm leading-relaxed text-neutral-600">
-                {entry.isNext
-                  ? `${eventInfo.dateLabel}. La terza edizione: nuove aziende, nuove squadre e un altro capitolo tutto da scrivere.`
-                  : entry.description}
-              </p>
-              {entry.isNext ? (
-                <Button href="/#iscrizione" size="md" className="mt-1 w-fit">
-                  Porta la tua azienda in campo
-                </Button>
-              ) : null}
-            </Reveal>
+            <HistoryCard key={entry.year} entry={entry} index={index} total={history.length} />
           ))}
-        </ol>
+        </div>
       </div>
     </section>
+  );
+}
+
+function HistoryCard({ entry, index, total }: { entry: HistoryEntry; index: number; total: number }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start end", "start start"] });
+  const targetScale = 1 - (total - 1 - index) * 0.04;
+  const scale = useTransform(scrollYProgress, [0, 1], [1, targetScale]);
+
+  return (
+    <div
+      ref={containerRef}
+      className="sticky h-[70vh] max-h-[560px]"
+      style={{ top: `calc(6rem + ${index * 20}px)` }}
+    >
+      <motion.div
+        style={{ scale, transformOrigin: "top" }}
+        className="flex h-full flex-col gap-6 overflow-hidden rounded-[32px] border border-neutral-200 bg-white p-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.25)] sm:flex-row sm:items-center sm:gap-10 sm:p-10"
+      >
+        <div className={entry.photo ? "flex flex-col gap-4 sm:w-1/2" : "flex flex-col gap-4"}>
+          {entry.isNext ? (
+            <span className="w-fit rounded-full bg-green/10 px-3 py-1 font-display text-xs font-semibold uppercase tracking-wide text-green">
+              Prossima edizione
+            </span>
+          ) : null}
+          <span className="font-display text-5xl font-bold tabular-nums text-ink sm:text-6xl">
+            {entry.year}
+          </span>
+          <h3 className="font-display text-2xl font-semibold uppercase tracking-wide text-ink">
+            {entry.title}
+          </h3>
+          <p className="max-w-sm text-base leading-relaxed text-neutral-600">
+            {entry.isNext
+              ? `${eventInfo.dateLabel}. La terza edizione: nuove aziende, nuove squadre e un altro capitolo tutto da scrivere.`
+              : entry.description}
+          </p>
+          {entry.isNext ? (
+            <Button href="/#iscrizione" size="md" className="mt-1 w-fit">
+              Porta la tua azienda in campo
+            </Button>
+          ) : null}
+        </div>
+
+        {entry.photo ? (
+          <div className="relative hidden aspect-[4/3] flex-1 overflow-hidden rounded-2xl bg-neutral-100 sm:block">
+            <Image
+              src={entry.photo}
+              alt={`Momento dell'edizione ${entry.year} di Aziende in Campo`}
+              fill
+              sizes="40vw"
+              className="object-cover"
+            />
+          </div>
+        ) : null}
+      </motion.div>
+    </div>
   );
 }
