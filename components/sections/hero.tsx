@@ -76,7 +76,7 @@ export function Hero() {
             <motion.span variants={headlineLine} className="block">
               Molto più di un torneo.
             </motion.span>
-            <motion.span variants={headlineLine} className="block text-green-light">
+            <motion.span variants={headlineLine} className="block text-green">
               La tua azienda diventa una squadra.
             </motion.span>
           </motion.h1>

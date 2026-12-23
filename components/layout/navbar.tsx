@@ -151,6 +151,18 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       transition={{ duration: 0.3, ease: EASE_OUT }}
       className="fixed inset-0 z-40 flex flex-col overflow-y-auto bg-ink pt-28 pb-10 xl:hidden"
     >
+      <div className="absolute left-5 top-6 flex items-center gap-2 sm:left-8">
+        <Image
+          src="/images/logo-mark-white.png"
+          alt=""
+          width={515}
+          height={261}
+          className="h-8 w-auto"
+        />
+        <span className="font-display text-lg font-bold uppercase tracking-tight text-white">
+          Aziende<span className="text-green">In</span>Campo
+        </span>
+      </div>
       <button
         type="button"
         onClick={onClose}
