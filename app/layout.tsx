@@ -103,12 +103,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           "@type": "SportsEvent",
           name: `${siteConfig.name} — ${eventInfo.dateLabel}`,
           startDate: eventInfo.preciseIsoDate,
+          // Ogni edizione passata si è svolta in una sola giornata.
+          endDate: eventInfo.preciseIsoDate,
           sport: eventInfo.sport,
           location: {
             "@type": "Place",
             name: "MC Sport Oristano",
             address: { "@type": "PostalAddress", streetAddress: eventInfo.location, addressLocality: "Oristano", addressCountry: "IT" },
           },
+          image: [`${siteConfig.url}/opengraph-image`],
           ...(siteConfig.organizer
             ? { organizer: { "@type": "Organization", name: siteConfig.organizer } }
             : {}),

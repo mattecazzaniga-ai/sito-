@@ -26,6 +26,9 @@ export const metadata: Metadata = {
 export default function AlboDoroPage() {
   // Solo le edizioni con isoDate confermato: SportsEvent richiede startDate,
   // le altre voci dell'Albo d'oro restano fuori dai dati strutturati.
+  // endDate: ogni edizione si è svolta in una sola giornata, quindi coincide
+  // con startDate. performer: le due finaliste, le uniche squadre di cui
+  // l'esito di quell'edizione è verificato (non l'elenco completo iscritti).
   const pastEditionsJsonLd = hallOfFame
     .filter((entry) => entry.verified && entry.isoDate)
     .map((entry) => ({
@@ -33,15 +36,21 @@ export default function AlboDoroPage() {
       "@type": "SportsEvent",
       name: `${siteConfig.name} — Edizione ${entry.year}`,
       startDate: entry.isoDate,
+      endDate: entry.isoDate,
       sport: "Calcio a 5",
       location: {
         "@type": "Place",
         name: "MC Sport Oristano",
         address: { "@type": "PostalAddress", addressLocality: "Oristano", addressCountry: "IT" },
       },
+      ...(entry.photo ? { image: [`${siteConfig.url}${entry.photo}`] } : {}),
       ...(siteConfig.organizer
         ? { organizer: { "@type": "Organization", name: siteConfig.organizer } }
         : {}),
+      performer: [
+        { "@type": "SportsTeam", name: entry.winner },
+        ...(entry.opponent ? [{ "@type": "SportsTeam", name: entry.opponent }] : []),
+      ],
       eventStatus: "https://schema.org/EventScheduled",
       eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
       description: entry.note,
