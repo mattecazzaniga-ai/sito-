@@ -80,6 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
+    logo: `${siteConfig.url}/images/logo-mark-color.png`,
     sport: eventInfo.sport,
     ...(siteConfig.organizer
       ? { parentOrganization: { "@type": "Organization", name: siteConfig.organizer } }
@@ -91,6 +92,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       addressCountry: "IT",
     },
     sameAs: [contact.instagram, contact.tiktok],
+  };
+
+  // Segnale in più per Google verso il nome del brand invece del solo dominio
+  // nei risultati di ricerca (non garantisce il risultato, è algoritmico).
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteConfig.name,
+    url: siteConfig.url,
   };
 
   // SportsEvent richiede uno startDate valido: lo si genera solo quando la
@@ -127,6 +137,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         {nextEventJsonLd ? (
           <script
