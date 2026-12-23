@@ -49,8 +49,8 @@ export const legalEntity = {
  * non mostra questa sezione con un nome parziale.
  */
 export const organizerIndividual = {
-  name: undefined as string | undefined, // [DA COMPLETARE: nome e cognome del titolare del trattamento]
-  comune: undefined as string | undefined, // [DA COMPLETARE: comune di residenza/domicilio del titolare]
+  name: "Matteo Alberto Cazzaniga",
+  comune: "Oristano",
 };
 
 export const contact = {
