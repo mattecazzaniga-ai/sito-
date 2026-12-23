@@ -104,14 +104,14 @@ export const eventInfo = {
 
 /**
  * Numeri reali comunicati dall'organizzatore: aggiornare a ogni nuova
- * edizione. Confermati: 2 edizioni, 15 squadre, 150+ atleti, 300+ persone
- * a edizione.
+ * edizione. Confermati: 2 edizioni, 9 aziende, 150+ atleti (in generale,
+ * non per edizione), 500+ persone in totale (non per edizione).
  */
 export const impactStats = [
   { value: 2, suffix: "", label: "Edizioni disputate" },
-  { value: 15, suffix: "", label: "Squadre" },
+  { value: 9, suffix: "", label: "Aziende" },
   { value: 150, suffix: "+", label: "Atleti" },
-  { value: 300, suffix: "+", label: "Persone a edizione" },
+  { value: 500, suffix: "+", label: "Persone coinvolte" },
 ];
 
 /**
