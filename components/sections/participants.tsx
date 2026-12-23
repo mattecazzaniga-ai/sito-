@@ -9,7 +9,7 @@ export function Participants() {
     <section id="aziende" className="bg-white py-12 sm:py-16">
       <div className="container-page flex flex-col gap-6">
         <Reveal>
-          <p className="text-center font-display text-sm font-semibold uppercase tracking-wide text-neutral-500">
+          <p className="text-center font-display text-base font-bold uppercase tracking-wide text-ink sm:text-lg">
             Le aziende che hanno già scelto di scendere in campo
           </p>
         </Reveal>

@@ -72,9 +72,9 @@ export function Hero() {
           </motion.div>
           <motion.p
             variants={item}
-            className="mb-3 font-display text-base font-bold uppercase tracking-[0.2em] text-white [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-lg"
+            className="mb-4 font-display text-2xl font-black uppercase tracking-tight text-white [text-shadow:0_2px_16px_rgb(0_0_0_/_55%)] sm:text-3xl lg:text-4xl"
           >
-            Aziende in Campo
+            Aziende<span className="text-green">in</span>Campo
           </motion.p>
           <motion.h1
             variants={staggerContainer(0.15)}
