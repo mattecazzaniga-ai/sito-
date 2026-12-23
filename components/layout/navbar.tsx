@@ -31,22 +31,22 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={cn(
-          "mx-auto flex max-w-7xl items-center justify-between transition-all duration-500 ease-out",
+          "mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-full border border-neutral-200/80 bg-white/90 px-6 py-3 backdrop-blur-md transition-all duration-500 ease-out sm:mx-4 lg:mx-auto",
           isSolid
-            ? "mt-3 rounded-full border border-white/10 bg-ink/80 px-6 py-3 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.5)] backdrop-blur-md sm:mx-4 lg:mx-auto"
-            : "px-6 py-7 sm:px-10"
+            ? "shadow-[0_8px_30px_-12px_rgba(0,0,0,0.3)]"
+            : "shadow-[0_8px_30px_-16px_rgba(0,0,0,0.18)]"
         )}
       >
         <Link href="/#home" className="flex items-center gap-2.5">
           <Image
-            src="/images/logo-mark-white.png"
+            src="/images/logo-mark-color.png"
             alt=""
             width={515}
             height={261}
             className="h-8 w-auto sm:h-9"
             priority
           />
-          <span className="font-display text-lg font-bold uppercase tracking-tight text-white sm:text-xl">
+          <span className="font-display text-lg font-bold uppercase tracking-tight text-ink sm:text-xl">
             Aziende<span className="text-green">In</span>Campo
           </span>
         </Link>
@@ -65,7 +65,7 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
 
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-white xl:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-full text-ink xl:hidden"
           aria-label="Apri il menu"
           aria-expanded={isMobileOpen}
           aria-controls="mobile-menu"
@@ -91,7 +91,7 @@ function DesktopNavItem({ link }: { link: NavLink }) {
     return (
       <Link
         href={link.href}
-        className="font-display text-sm font-medium uppercase tracking-wide text-white/80 transition-colors hover:text-white"
+        className="font-display text-sm font-medium uppercase tracking-wide text-ink/70 transition-colors hover:text-ink"
       >
         {link.label}
       </Link>
@@ -108,7 +108,7 @@ function DesktopNavItem({ link }: { link: NavLink }) {
         type="button"
         onClick={() => setIsOpen((current) => !current)}
         aria-expanded={isOpen}
-        className="flex items-center gap-1 font-display text-sm font-medium uppercase tracking-wide text-white/80 transition-colors hover:text-white"
+        className="flex items-center gap-1 font-display text-sm font-medium uppercase tracking-wide text-ink/70 transition-colors hover:text-ink"
       >
         {link.label}
         <ChevronDown
@@ -123,13 +123,13 @@ function DesktopNavItem({ link }: { link: NavLink }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: EASE_OUT }}
-            className="absolute left-0 top-full mt-3 min-w-[200px] rounded-2xl border border-white/10 bg-ink/95 p-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.6)] backdrop-blur-md"
+            className="absolute left-0 top-full mt-3 min-w-[200px] rounded-2xl border border-neutral-200 bg-white p-2 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.2)] backdrop-blur-md"
           >
             {link.children.map((child) => (
               <Link
                 key={child.href}
                 href={child.href}
-                className="block rounded-lg px-4 py-2.5 font-display text-sm font-medium uppercase tracking-wide text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+                className="block rounded-lg px-4 py-2.5 font-display text-sm font-medium uppercase tracking-wide text-ink/70 transition-colors hover:bg-neutral-100 hover:text-ink"
               >
                 {child.label}
               </Link>
