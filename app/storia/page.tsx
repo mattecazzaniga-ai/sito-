@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { StoryNarrative } from "@/components/sections/story-narrative";
-import { History } from "@/components/sections/history";
 import { Press } from "@/components/sections/press";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/ui/reveal";
@@ -30,7 +29,6 @@ export default function StoriaPage() {
       <Navbar forceSolid />
       <main className="flex-1 bg-white pt-32 sm:pt-40">
         <StoryNarrative />
-        <History />
         <Press />
         <section className="section-y bg-neutral-100">
           <div className="container-page flex flex-col items-center gap-6 text-center">

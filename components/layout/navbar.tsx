@@ -31,22 +31,22 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
     <header className="fixed inset-x-0 top-0 z-50">
       <div
         className={cn(
-          "mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-full border border-neutral-200/80 bg-white/90 px-6 py-3 backdrop-blur-md transition-all duration-500 ease-out sm:mx-4 lg:mx-auto",
+          "mx-auto mt-3 flex max-w-7xl items-center justify-between rounded-full border border-neutral-200/80 bg-white/90 px-5 py-2.5 backdrop-blur-md transition-all duration-500 ease-out sm:mx-4 lg:mx-auto",
           isSolid
-            ? "shadow-[0_8px_30px_-12px_rgba(0,0,0,0.3)]"
-            : "shadow-[0_8px_30px_-16px_rgba(0,0,0,0.18)]"
+            ? "shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)]"
+            : "shadow-[0_6px_20px_-16px_rgba(0,0,0,0.14)]"
         )}
       >
-        <Link href="/#home" className="flex items-center gap-2.5">
+        <Link href="/#home" className="flex items-center gap-2">
           <Image
             src="/images/logo-mark-color.png"
             alt=""
             width={515}
             height={261}
-            className="h-8 w-auto sm:h-9"
+            className="h-7 w-auto sm:h-8"
             priority
           />
-          <span className="font-display text-lg font-bold uppercase tracking-tight text-ink sm:text-xl">
+          <span className="font-display text-base font-bold uppercase tracking-tight text-ink sm:text-lg">
             Aziende<span className="text-green">In</span>Campo
           </span>
         </Link>
@@ -65,7 +65,7 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
 
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-ink xl:hidden"
+          className="flex h-9 w-9 items-center justify-center rounded-full text-ink xl:hidden"
           aria-label="Apri il menu"
           aria-expanded={isMobileOpen}
           aria-controls="mobile-menu"
@@ -73,7 +73,7 @@ export function Navbar({ forceSolid = false }: { forceSolid?: boolean }) {
           tabIndex={isMobileOpen ? -1 : 0}
           onClick={() => setIsMobileOpen(true)}
         >
-          <Menu className="h-6 w-6" aria-hidden="true" />
+          <Menu className="h-5 w-5" aria-hidden="true" />
         </button>
       </div>
 

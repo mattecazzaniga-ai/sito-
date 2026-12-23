@@ -400,34 +400,6 @@ export const storyNarrative = {
 };
 
 /**
- * Project history. Ogni voce è un fatto verificato; la terza edizione
- * (2027) legge la data da eventInfo invece di una stringa fissa, perché non
- * è ancora precisa.
- */
-export const history = [
-  {
-    year: "2025",
-    title: "Il primo fischio",
-    description: "Otto squadre. Il primo torneo. Fette di Sole inaugura l'Albo d'Oro.",
-    photo: "/images/albo-doro-2025-fette-di-sole.jpg",
-    photo2: "/images/premio-2025-miglior-giocatore-sireus.jpg",
-  },
-  {
-    year: "2026",
-    title: "Una nuova conferma",
-    description: "Sette squadre. Una seconda edizione e un nuovo campione: Diesa S.r.l. / McDonald's.",
-    photo: "/images/albo-doro-2026-diesa-mcdonalds.jpg",
-    photo2: "/images/premio-2026-miglior-giocatore-delussu.jpg",
-  },
-  {
-    year: "2027",
-    title: "La storia continua",
-    description: "", // generata dinamicamente dal componente a partire da eventInfo.dateLabel
-    isNext: true,
-  },
-];
-
-/**
  * Articoli pubblicati da testate locali su Aziende in Campo. Titolo, testata,
  * data e link sono presi parola per parola dagli articoli reali forniti
  * dall'organizzatore — non aggiungere voci senza un link verificato.
