@@ -42,6 +42,17 @@ export const legalEntity = {
   piva: undefined as string | undefined, // [DA COMPLETARE: partita IVA / codice fiscale]
 };
 
+/**
+ * Titolare del trattamento come persona fisica, finché l'evento non è
+ * organizzato da una società (vedi legalEntity sopra). Entrambi i campi
+ * vanno compilati insieme: finché anche uno solo manca, la Privacy Policy
+ * non mostra questa sezione con un nome parziale.
+ */
+export const organizerIndividual = {
+  name: undefined as string | undefined, // [DA COMPLETARE: nome e cognome del titolare del trattamento]
+  comune: undefined as string | undefined, // [DA COMPLETARE: comune di residenza/domicilio del titolare]
+};
+
 export const contact = {
   email: "info@aziendeincampo.it",
   phone: "+39 333 579 3417",
@@ -85,21 +96,20 @@ export const eventInfo = {
   isPreciseDate: false, // true quando dateLabel diventa una data esatta: abilita il JSON-LD SportsEvent
   preciseIsoDate: undefined as string | undefined, // es. "2027-05-15" — da impostare insieme a isPreciseDate
   registrationDeadline: undefined as string | undefined, // [DA COMPLETARE: scadenza iscrizioni, es. "28 febbraio 2027"]
-  priorityDeadline: undefined as string | undefined, // [DA COMPLETARE: entro quando le aziende delle edizioni passate hanno la precedenza]
+  priorityDeadline: "31 gennaio", // confermato dall'organizzatore
   location: "Via Ghilarza 1, Oristano", // sede: MC Sport Oristano
 };
 
 /**
  * Numeri reali comunicati dall'organizzatore: aggiornare a ogni nuova
- * edizione. Confermati: 2 edizioni, 9 aziende, 500+ persone in totale,
- * 200+ atleti in totale tra le 2 edizioni. "Squadre coinvolte" è stata
- * tolta: il numero non è confermato per questo giro.
+ * edizione. Confermati: 2 edizioni, 15 squadre, 150+ atleti, 300+ persone
+ * a edizione.
  */
 export const impactStats = [
   { value: 2, suffix: "", label: "Edizioni disputate" },
-  { value: 9, suffix: "", label: "Aziende coinvolte" },
-  { value: 500, suffix: "+", label: "Persone in totale" },
-  { value: 200, suffix: "+", label: "Atleti in totale" },
+  { value: 15, suffix: "", label: "Squadre" },
+  { value: 150, suffix: "+", label: "Atleti" },
+  { value: 300, suffix: "+", label: "Persone a edizione" },
 ];
 
 /**
@@ -112,7 +122,6 @@ export const projectIntro = {
   title: "Non è solo calcio. È qualcosa che resta.",
   paragraphs: [
     "Aziende in Campo nasce per dare alle aziende del territorio un'occasione che normalmente non hanno: incontrarsi fuori dall'ufficio, su un campo da gioco, senza ruoli né gerarchie.",
-    "Al centro ci sono le persone che ogni giorno lavorano in quelle aziende: colleghi che diventano compagni di squadra per una giornata, e un'azienda che per una volta si racconta attraverso lo sport invece che attraverso il lavoro.",
   ],
   photo: {
     src: "/images/azione-parata-diesa.jpg",
@@ -128,7 +137,7 @@ export const whyParticipate = {
   eyebrow: "Perché partecipare",
   title: "Una squadra che va oltre il campo.",
   description:
-    "Ci sono momenti in cui le gerarchie lasciano spazio al gioco, i colleghi diventano compagni di squadra e anche chi normalmente lavora in un altro reparto si ritrova a festeggiare lo stesso gol. Aziende in Campo nasce proprio per questo: offrire alle persone l'occasione di incontrarsi fuori dalla routine quotidiana, condividere nuove emozioni e creare ricordi che continuano anche dopo il fischio finale.",
+    "Ci sono momenti in cui le gerarchie lasciano spazio al gioco e i colleghi diventano compagni di squadra. Aziende in Campo nasce per offrire quest'occasione: uscire dalla routine, condividere emozioni nuove e creare ricordi che restano anche dopo il fischio finale.",
   benefits: [
     {
       icon: "award",
@@ -622,9 +631,9 @@ export const sponsorTiers: SponsorTierPlan[] = [
     price: "150 €",
     tagline: "Una prima opportunità per far conoscere il proprio marchio e sostenere concretamente l'iniziativa.",
     benefits: [
-      "Ringraziamento ufficiale come sponsor",
+      "Ringraziamento ufficiale come partner",
       "Banner pubblicitario personale sul campo",
-      "Logo nella sezione sponsor a rotazione sul sito",
+      "Logo nella sezione partner a rotazione sul sito",
       "Post social collettivo di ringraziamento",
     ],
   },
@@ -633,11 +642,11 @@ export const sponsorTiers: SponsorTierPlan[] = [
     price: "300 €",
     tagline: "Per le aziende che vogliono dare maggiore visibilità al proprio marchio e una presenza più riconoscibile durante l'evento.",
     benefits: [
-      "Ringraziamento ufficiale come sponsor",
+      "Ringraziamento ufficiale come partner",
       "Banner pubblicitario personale sul campo",
-      "Logo nella sezione sponsor a rotazione sul sito",
+      "Logo nella sezione partner a rotazione sul sito",
       "Post social collettivo di ringraziamento",
-      "Post social dedicato allo sponsor",
+      "Post social dedicato al partner",
       "Logo sull'Interview Wall",
       "Possibilità di distribuire materiale promozionale durante l'evento",
       "Logo a rotazione nelle stories e/o nelle grafiche dei post social",
@@ -648,14 +657,14 @@ export const sponsorTiers: SponsorTierPlan[] = [
     price: "600 €",
     tagline: "La partnership pensata per chi vuole essere protagonista dell'iniziativa e associare il proprio marchio ad Aziende in Campo in maniera distintiva.",
     benefits: [
-      "Ringraziamento ufficiale come sponsor",
+      "Ringraziamento ufficiale come partner",
       "Banner pubblicitario personale sul campo",
       "Logo in posizione privilegiata sul sito",
       "Post social collettivo di ringraziamento",
       "Logo in posizione privilegiata sull'Interview Wall",
       "Possibilità di distribuire materiale promozionale durante l'evento",
       "Logo a rotazione nelle stories e/o nelle grafiche dei post social",
-      "Video dedicato allo sponsor sui canali social, al posto del post dedicato",
+      "Video dedicato al partner sui canali social, al posto del post dedicato",
       "Possibilità di associare il proprio nome a un premio speciale dell'evento",
       "Esclusività merceologica",
       "Presentazione come Gold Partner ufficiale di Aziende in Campo",
@@ -671,6 +680,11 @@ export const mediaKitUrl: string | undefined = undefined; // [DA COMPLETARE: lin
  * solo il torneo multi-azienda. Nessun prezzo o dettaglio organizzativo
  * specifico: il form di contatto raccoglie le richieste caso per caso.
  */
+export const homeEventsLine = {
+  text: "Vuoi un evento solo per la tua azienda? Scopri gli eventi aziendali",
+  href: "/eventi-aziendali",
+};
+
 export const customEvents = {
   eyebrow: "Per le aziende",
   title: "Il tuo prossimo evento aziendale, a modo tuo.",
@@ -725,12 +739,6 @@ export const registrationIncludes = {
   price: undefined as string | undefined, // [DA COMPLETARE: es. "180 € + IVA a squadra"]
 };
 
-export const closingCta = {
-  title: "Il prossimo fischio d'inizio potrebbe essere il tuo.",
-  description: "Bastano una maglia e la voglia di scendere in campo: al resto pensiamo noi.",
-  cta: "Porta la tua azienda in campo",
-};
-
 export const faqCategories = [
   "Partecipazione e squadra",
   "Iscrizione, costi e partnership",
@@ -766,7 +774,7 @@ export const faqItems = [
     category: "Partecipazione e squadra",
     question: "C'è un'età minima o massima per partecipare?",
     answer:
-      "L'età minima per giocare è 16 anni; non c'è un'età massima — abbiamo avuto in campo giocatori anche di 60 anni. Chiediamo solo di scendere in campo con un certificato medico o comunque in buone condizioni di salute, senza patologie gravi.",
+      "L'età minima per giocare è 16 anni (per i minorenni serve il consenso di un genitore). Non c'è un limite massimo: in campo abbiamo avuto anche giocatori di 60 anni. Ti chiediamo solo di partecipare in buone condizioni di salute.",
   },
   {
     category: "Partecipazione e squadra",
@@ -777,9 +785,9 @@ export const faqItems = [
   {
     category: "Iscrizione, costi e partnership",
     question: "Entro quando bisogna iscriversi?",
-    answer:
-      `Le iscrizioni si chiudono${eventInfo.registrationDeadline ? ` il ${eventInfo.registrationDeadline}` : ""}, oppure al raggiungimento del numero massimo di squadre disponibili. Le aziende delle edizioni passate hanno la precedenza` +
-      (eventInfo.priorityDeadline ? ` fino al ${eventInfo.priorityDeadline}.` : "."),
+    answer: eventInfo.registrationDeadline
+      ? `Le iscrizioni chiudono il ${eventInfo.registrationDeadline} o quando i posti sono esauriti. Fino al ${eventInfo.priorityDeadline} le aziende delle edizioni passate hanno la precedenza.`
+      : `Le iscrizioni restano aperte fino a esaurimento posti. Fino al ${eventInfo.priorityDeadline} le aziende delle edizioni passate hanno la precedenza.`,
   },
   {
     category: "Iscrizione, costi e partnership",
@@ -800,7 +808,7 @@ export const faqItems = [
   },
   {
     category: "Iscrizione, costi e partnership",
-    question: "Come posso diventare sponsor?",
+    question: "Come posso diventare partner?",
     answer:
       "Scrivici tramite la sezione Contatti o clicca su \"Diventa partner\": ti risponderemo per illustrarti le opportunità di partnership disponibili.",
   },
@@ -839,7 +847,7 @@ export const footerLinks = {
         { label: "Albo d'oro", href: "/albo-doro" },
         { label: "Come funziona", href: "/#come-funziona" },
         { label: "Eventi aziendali", href: "/eventi-aziendali" },
-        { label: "Sponsor", href: "/#sponsor" },
+        { label: "Partner", href: "/#sponsor" },
         { label: "FAQ", href: "/#faq" },
         { label: "Iscrizioni", href: "/#iscrizione" },
       ],

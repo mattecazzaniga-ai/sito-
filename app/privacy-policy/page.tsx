@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
-import { contact, legalEntity, siteConfig } from "@/content/site";
+import { contact, legalEntity, organizerIndividual, siteConfig } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function PrivacyPolicyPage() {
-  const hasLegalDetails = Boolean(legalEntity.ragioneSociale || legalEntity.sedeLegale || legalEntity.piva);
   const titolareName = legalEntity.ragioneSociale ?? siteConfig.organizer;
+  const hasIndividualTitolare = Boolean(organizerIndividual.name && organizerIndividual.comune);
 
   return (
     <>
@@ -38,6 +38,16 @@ export default function PrivacyPolicyPage() {
                   </a>
                   .
                 </p>
+              ) : hasIndividualTitolare ? (
+                <p className="mt-2 leading-relaxed">
+                  In attesa della costituzione di una società dedicata, l&rsquo;evento è organizzato da persone
+                  fisiche. Titolare del trattamento è {organizerIndividual.name}, {organizerIndividual.comune}, in
+                  qualità di organizzatore dell&rsquo;evento, contattabile all&rsquo;indirizzo{" "}
+                  <a href={`mailto:${contact.email}`} className="text-green underline underline-offset-2">
+                    {contact.email}
+                  </a>
+                  .
+                </p>
               ) : (
                 <p className="mt-2 leading-relaxed">
                   L&rsquo;evento è organizzato privatamente, in attesa dell&rsquo;apertura di una società dedicata.
@@ -48,14 +58,6 @@ export default function PrivacyPolicyPage() {
                   .
                 </p>
               )}
-              {!hasLegalDetails ? (
-                <p className="mt-2 text-sm text-neutral-500">
-                  [DA COMPLETARE: ragione sociale completa, sede legale e P.IVA del titolare — da inserire in
-                  <code className="mx-1 rounded bg-neutral-100 px-1.5 py-0.5 text-xs">/content/site.ts</code>
-                  (campo <code className="rounded bg-neutral-100 px-1.5 py-0.5 text-xs">legalEntity</code>) non
-                  appena verrà aperta una società dedicata.]
-                </p>
-              ) : null}
             </section>
 
             <section>

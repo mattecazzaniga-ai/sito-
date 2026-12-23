@@ -49,7 +49,7 @@ export function Hero() {
             className="object-cover object-[2%_30%] sm:object-[22%_32%]"
           />
         </motion.div>
-        <div className="absolute inset-0 bg-ink/35" />
+        <div className="absolute inset-0 bg-ink/25" />
         <div className="absolute inset-0 bg-gradient-to-t from-ink from-0% via-ink/70 via-50% to-ink/20 to-100%" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink/80 from-0% via-ink/30 via-60% to-transparent" />
       </div>
@@ -72,7 +72,7 @@ export function Hero() {
           </motion.div>
           <motion.p
             variants={item}
-            className="mb-3 font-display text-xs font-semibold uppercase tracking-[0.25em] text-white/75 [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-sm"
+            className="mb-3 font-display text-base font-bold uppercase tracking-[0.2em] text-white [text-shadow:0_2px_12px_rgb(0_0_0_/_55%)] sm:text-lg"
           >
             Aziende in Campo
           </motion.p>

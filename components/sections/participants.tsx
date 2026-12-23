@@ -19,7 +19,7 @@ export function Participants() {
             {participants
               .filter((participant) => participant.logo)
               .map((participant) => (
-                <div key={`marquee-${participant.name}`} className="flex shrink-0 items-center px-4">
+                <div key={`marquee-${participant.name}`} className="flex shrink-0 items-center">
                   <ParticipantMark participant={participant} />
                 </div>
               ))}
@@ -33,12 +33,12 @@ export function Participants() {
 function ParticipantMark({ participant }: { participant: Participant }) {
   if (participant.logo) {
     return (
-      <span className={cn("relative h-14 w-28", participant.large && "h-20 w-40")}>
+      <span className={cn("relative h-9 w-[72px] sm:h-14 sm:w-28", participant.large && "h-12 w-24 sm:h-20 sm:w-40")}>
         <Image
           src={participant.logo}
           alt={participant.name}
           fill
-          sizes={participant.large ? "160px" : "112px"}
+          sizes={participant.large ? "(min-width: 640px) 160px, 96px" : "(min-width: 640px) 112px, 72px"}
           className="object-contain"
         />
       </span>

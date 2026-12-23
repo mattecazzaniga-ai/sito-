@@ -19,7 +19,7 @@ export function Sponsors() {
         <SectionHeading
           eyebrow="Partner"
           title="Entra a far parte di Aziende in Campo."
-          description="Aziende in Campo è un'occasione per incontrare il tessuto imprenditoriale del territorio e associare il proprio marchio a una giornata di sport, partecipazione e condivisione. Diventare partner non significa solo un logo su un banner: significa essere parte di un progetto che mette in relazione aziende, lavoratori e comunità."
+          description="Aziende in Campo è l'occasione per incontrare il tessuto imprenditoriale del territorio e associare il proprio marchio a una giornata di sport e condivisione."
           tone="light"
           align="center"
         />

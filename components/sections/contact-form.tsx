@@ -114,7 +114,7 @@ export function ContactForm() {
         onChange={(e) => update("tipo", e.target.value as FormState["tipo"])}
       >
         <option value="generico">Informazioni generali</option>
-        <option value="partnership">Diventare partner / sponsor</option>
+        <option value="partnership">Diventare partner</option>
         <option value="evento">Evento aziendale personalizzato</option>
       </SelectField>
       <TextareaField

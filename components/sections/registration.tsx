@@ -116,7 +116,7 @@ export function Registration() {
           <SectionHeading
             eyebrow="Iscrizione"
             title="La prossima squadra potrebbe essere la tua."
-            description="Non serve organizzare tutto da zero e non serve una squadra di professionisti. Basta coinvolgere i colleghi, scegliere chi scende in campo e prepararsi a vivere una giornata diversa dal solito. Tu pensa a formare la squadra: al resto pensiamo noi, compreso quello che trovi qui sotto."
+            description="Basta coinvolgere i colleghi, scegliere chi scende in campo e prepararsi a una giornata diversa dal solito. Tu pensa a formare la squadra: al resto pensiamo noi."
           />
           <Reveal delay={0.08}>
             <ul className="flex flex-col gap-3">

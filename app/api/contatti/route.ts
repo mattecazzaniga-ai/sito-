@@ -11,7 +11,7 @@ export type ContattoPayload = {
 
 const TIPO_LABELS: Record<ContattoPayload["tipo"], string> = {
   generico: "Informazioni generali",
-  partnership: "Diventare partner / sponsor",
+  partnership: "Diventare partner",
   evento: "Evento aziendale personalizzato",
 };
 

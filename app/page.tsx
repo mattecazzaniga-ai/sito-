@@ -3,16 +3,16 @@ import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/sections/hero";
 import { ProjectIntro } from "@/components/sections/project-intro";
 import { Stats } from "@/components/sections/stats";
+import { PressStrip } from "@/components/sections/press-strip";
 import { WhyParticipate } from "@/components/sections/why-participate";
 import { Testimonials } from "@/components/sections/testimonials";
 import { Participants } from "@/components/sections/participants";
 import { HowItWorks } from "@/components/sections/how-it-works";
 import { Gallery } from "@/components/sections/gallery";
-import { CustomEvents } from "@/components/sections/custom-events";
 import { Sponsors } from "@/components/sections/sponsors";
 import { Registration } from "@/components/sections/registration";
 import { Faq } from "@/components/sections/faq";
-import { ClosingCta } from "@/components/sections/closing-cta";
+import { EventsLine } from "@/components/sections/events-line";
 import { faqItems } from "@/content/site";
 
 export default function Home() {
@@ -41,18 +41,18 @@ export default function Home() {
       <Navbar />
       <main id="main-content" className="flex-1">
         <Hero />
+        <Participants />
         <Stats />
+        <PressStrip />
         <ProjectIntro />
         <Gallery />
         <WhyParticipate />
-        <Participants />
         <HowItWorks />
         <Testimonials />
-        <CustomEvents />
         <Sponsors />
         <Faq />
         <Registration />
-        <ClosingCta />
+        <EventsLine />
       </main>
       <Footer />
     </>

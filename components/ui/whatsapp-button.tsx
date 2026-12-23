@@ -65,13 +65,13 @@ export function WhatsAppButton() {
           ? {}
           : { rotateX, rotateY, transformPerspective: 400, transformStyle: "preserve-3d" }),
       }}
-      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full shadow-[0_10px_28px_-6px_rgba(0,0,0,0.5)] transition-shadow duration-200 ease-out hover:shadow-[0_18px_40px_-8px_rgba(0,0,0,0.55)] sm:bottom-7 sm:right-7"
+      className="fixed bottom-6 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full shadow-[0_10px_28px_-6px_rgba(0,0,0,0.5)] transition-shadow duration-200 ease-out hover:shadow-[0_18px_40px_-8px_rgba(0,0,0,0.55)] sm:bottom-7 sm:right-7 sm:h-14 sm:w-14"
     >
       <span
         style={prefersReducedMotion ? undefined : { transform: "translateZ(22px)" }}
         className="relative block h-full w-full overflow-hidden rounded-full"
       >
-        <Image src="/images/icons/whatsapp.png" alt="" fill sizes="56px" className="object-cover" />
+        <Image src="/images/icons/whatsapp.png" alt="" fill sizes="(min-width: 640px) 56px, 48px" className="object-cover" />
       </span>
     </motion.a>
   );
