@@ -80,7 +80,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/images/logo-mark-color.png`,
+    logo: `${siteConfig.url}/images/logo-aziende-in-campo.png`,
     sport: eventInfo.sport,
     ...(siteConfig.organizer
       ? { parentOrganization: { "@type": "Organization", name: siteConfig.organizer } }
