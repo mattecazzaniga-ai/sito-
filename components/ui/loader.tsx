@@ -7,15 +7,31 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-const DISPLAY_MS = 3200;
-const MODEL_URL = "/models/logo-aziendeincampo-3d.glb";
+const MODEL_URL = "/models/logo-icon-3d.glb";
 const FOV_DEG = 42;
 const ELEVATION_DEG = 14;
-const SPIN_DURATION_MS = 2500;
+const SPIN_DURATION_MS = 1900;
 const BACK_CAP_THICKNESS = 0.06;
 const ECHO_COUNT = 3;
 const ECHO_LAG_MS = 70;
 const ECHO_COLORS = [0x3b82f6, 0x22c55e];
+
+const TEXT_DELAY_MS = 150;
+const TEXT_STAGGER_MS = 40;
+const HOLD_MS = 600;
+
+const BRAND_SEGMENTS = [{ text: "Aziende" }, { text: "In", green: true }, { text: "Campo" }];
+const BRAND_LETTERS = BRAND_SEGMENTS.flatMap((segment, segmentIndex) =>
+  segment.text.split("").map((char, charIndex) => ({
+    char,
+    green: segment.green ?? false,
+    key: `${segmentIndex}-${charIndex}`,
+  }))
+);
+const TEXT_SETTLE_MS = 400;
+const DISPLAY_MS =
+  SPIN_DURATION_MS + TEXT_DELAY_MS + BRAND_LETTERS.length * TEXT_STAGGER_MS + TEXT_SETTLE_MS + HOLD_MS;
+const REDUCED_MOTION_DISPLAY_MS = 900;
 
 function easeInOutCubic(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -90,8 +106,8 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
       });
 
       // The model is a real extruded solid, so its back cap reads as
-      // mirrored text (same as a physical sign viewed from behind). To keep
-      // the logo legible through a full spin without doubling its thickness,
+      // mirrored artwork (same as a physical sign viewed from behind). To
+      // keep it legible through a full spin without doubling its thickness,
       // glue a thin, correctly-oriented cap (a squashed, 180°-rotated clone)
       // directly behind the original back face.
       const halfDepth = box.getSize(new THREE.Vector3()).z / 2;
@@ -192,6 +208,7 @@ type LoaderState = "checking" | "visible" | "hidden";
 export function Loader() {
   const [state, setState] = useState<LoaderState>("checking");
   const [modelReady, setModelReady] = useState(false);
+  const [showText, setShowText] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const pathname = usePathname();
 
@@ -201,9 +218,22 @@ export function Loader() {
       return () => clearTimeout(timer);
     }
     const showTimer = setTimeout(() => setState("visible"), 0);
+
+    if (prefersReducedMotion) {
+      const textTimer = setTimeout(() => setShowText(true), 0);
+      const hideTimer = setTimeout(() => setState("hidden"), REDUCED_MOTION_DISPLAY_MS);
+      return () => {
+        clearTimeout(showTimer);
+        clearTimeout(textTimer);
+        clearTimeout(hideTimer);
+      };
+    }
+
+    const textTimer = setTimeout(() => setShowText(true), SPIN_DURATION_MS + TEXT_DELAY_MS);
     const hideTimer = setTimeout(() => setState("hidden"), DISPLAY_MS);
     return () => {
       clearTimeout(showTimer);
+      clearTimeout(textTimer);
       clearTimeout(hideTimer);
     };
     // Runs once per full page load, by design: the splash should always
@@ -219,13 +249,13 @@ export function Loader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-white"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-white"
         >
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.75 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="relative aspect-[100/46] w-[22rem] sm:w-[30rem]"
+            className="relative aspect-[2/1] w-48 sm:w-64"
           >
             <motion.div
               initial={{ opacity: 1 }}
@@ -234,16 +264,45 @@ export function Loader() {
               className="absolute inset-0"
             >
               <Image
-                src="/images/logo-aziende-in-campo.png"
-                alt="Aziende in Campo"
+                src="/images/logo-mark-color.png"
+                alt=""
                 fill
-                sizes="480px"
+                sizes="256px"
                 className="object-contain"
                 priority
               />
             </motion.div>
             <LogoScene spin={!prefersReducedMotion} onReady={() => setModelReady(true)} />
           </motion.div>
+
+          <div className="flex h-8 items-center justify-center sm:h-11">
+            {showText ? (
+              <div className="flex font-display text-2xl font-bold uppercase tracking-tight text-ink sm:text-4xl">
+                {BRAND_LETTERS.map((letter, index) =>
+                  prefersReducedMotion ? (
+                    <span key={letter.key} className={letter.green ? "text-green" : undefined}>
+                      {letter.char}
+                    </span>
+                  ) : (
+                    <motion.span
+                      key={letter.key}
+                      initial={{ opacity: 0, y: 16, scale: 0.6 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      transition={{
+                        delay: (index * TEXT_STAGGER_MS) / 1000,
+                        type: "spring",
+                        stiffness: 320,
+                        damping: 14,
+                      }}
+                      className={letter.green ? "text-green" : undefined}
+                    >
+                      {letter.char}
+                    </motion.span>
+                  )
+                )}
+              </div>
+            ) : null}
+          </div>
         </motion.div>
       ) : null}
     </AnimatePresence>
