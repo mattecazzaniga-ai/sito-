@@ -3,7 +3,6 @@ import { Barlow, Barlow_Condensed } from "next/font/google";
 import "./globals.css";
 import { contact, eventInfo, siteConfig } from "@/content/site";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
-import { Loader } from "@/components/ui/loader";
 
 const barlowCondensed = Barlow_Condensed({
   variable: "--font-barlow-condensed",
@@ -149,7 +148,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             dangerouslySetInnerHTML={{ __html: JSON.stringify(nextEventJsonLd) }}
           />
         ) : null}
-        <Loader />
         {children}
         <WhatsAppButton />
       </body>
