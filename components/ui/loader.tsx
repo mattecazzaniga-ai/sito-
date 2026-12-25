@@ -7,7 +7,7 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
 const STORAGE_KEY = "aic-loader-shown";
-const DISPLAY_MS = 1800;
+const DISPLAY_MS = 2600;
 const MODEL_URL = "/models/logo-aziendeincampo-3d.glb";
 
 type LoaderState = "checking" | "visible" | "hidden";
@@ -129,7 +129,7 @@ export function Loader() {
           transition={{ duration: 0.5, ease: "easeInOut" }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-white"
         >
-          <div className="aspect-[100/46] w-64 sm:w-80">
+          <div className="aspect-[100/46] w-[22rem] sm:w-[30rem]">
             <LogoScene spin={!prefersReducedMotion} />
           </div>
         </motion.div>
