@@ -1,17 +1,37 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-const DISPLAY_MS = 2600;
+const DISPLAY_MS = 2800;
 const MODEL_URL = "/models/logo-aziendeincampo-3d.glb";
+const FOV_DEG = 42;
+const ELEVATION_DEG = 14;
+const OSC_AMPLITUDE_DEG = 34;
+const OSC_PERIOD_MS = 2600;
+const EASE_IN_MS = 500;
 
-type LoaderState = "checking" | "visible" | "hidden";
+function makeShadowTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 256;
+  const ctx = canvas.getContext("2d")!;
+  const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
+  gradient.addColorStop(0, "rgba(10, 20, 50, 0.38)");
+  gradient.addColorStop(0.6, "rgba(10, 20, 50, 0.16)");
+  gradient.addColorStop(1, "rgba(10, 20, 50, 0)");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, 256, 256);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
 
-function LogoScene({ spin }: { spin: boolean }) {
+function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -19,28 +39,57 @@ function LogoScene({ spin }: { spin: boolean }) {
     if (!mount) return;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 1000);
-    camera.position.set(0, 30, 160);
-    camera.lookAt(0, 0, 0);
+    const camera = new THREE.PerspectiveCamera(FOV_DEG, 1, 0.1, 2000);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setClearColor(0xffffff, 1);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 1.1));
-    const key = new THREE.DirectionalLight(0xffffff, 1.4);
-    key.position.set(4, 6, 8);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+    const key = new THREE.DirectionalLight(0xfff4e0, 2.1);
+    key.position.set(5, 7, 9);
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0xffffff, 0.6);
-    fill.position.set(-6, 3, -4);
+    const fill = new THREE.DirectionalLight(0xdaeeff, 0.7);
+    fill.position.set(-7, 2, -5);
     scene.add(fill);
+    const rim = new THREE.DirectionalLight(0xffffff, 1.1);
+    rim.position.set(-3, 5, -8);
+    scene.add(rim);
 
     const group = new THREE.Group();
     scene.add(group);
 
     let frameId = 0;
     let disposed = false;
+    let startTime: number | null = null;
+    const elevationRad = (ELEVATION_DEG * Math.PI) / 180;
+    const direction = new THREE.Vector3(0, Math.sin(elevationRad), Math.cos(elevationRad));
+
+    function fitCameraToObject(object: THREE.Object3D) {
+      const box = new THREE.Box3().setFromObject(object);
+      const size = box.getSize(new THREE.Vector3());
+      const { clientWidth, clientHeight } = mount!;
+      const aspect = clientWidth / clientHeight;
+      const fovRad = (FOV_DEG * Math.PI) / 180;
+      const distanceForHeight = size.y / 2 / Math.tan(fovRad / 2);
+      const distanceForWidth = size.x / 2 / (Math.tan(fovRad / 2) * aspect);
+      const distance = Math.max(distanceForHeight, distanceForWidth) * 1.45;
+      camera.position.copy(direction).multiplyScalar(distance);
+      camera.lookAt(0, 0, 0);
+      camera.near = distance / 100;
+      camera.far = distance * 10;
+      camera.updateProjectionMatrix();
+
+      const shadow = new THREE.Mesh(
+        new THREE.PlaneGeometry(size.x * 2.1, size.z * 2.1 + size.x * 0.6),
+        new THREE.MeshBasicMaterial({ map: makeShadowTexture(), transparent: true, depthWrite: false })
+      );
+      shadow.rotation.x = -Math.PI / 2;
+      shadow.position.y = box.min.y - 0.4;
+      scene.add(shadow);
+    }
+
     const loader = new GLTFLoader();
     loader.load(MODEL_URL, (gltf) => {
       if (disposed) return;
@@ -48,7 +97,16 @@ function LogoScene({ spin }: { spin: boolean }) {
       const box = new THREE.Box3().setFromObject(model);
       const center = box.getCenter(new THREE.Vector3());
       model.position.sub(center);
+      model.traverse((child) => {
+        if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
+          child.material.roughness = 0.38;
+          child.material.metalness = 0.08;
+        }
+      });
       group.add(model);
+      fitCameraToObject(model);
+      renderer.render(scene, camera);
+      onReady();
     });
 
     function resize() {
@@ -61,13 +119,18 @@ function LogoScene({ spin }: { spin: boolean }) {
     resize();
     window.addEventListener("resize", resize);
 
-    let lastTime = performance.now();
     function tick(now: number) {
       frameId = requestAnimationFrame(tick);
+      if (startTime === null) startTime = now;
+      const elapsed = now - startTime;
+
       if (spin) {
-        group.rotation.y += ((now - lastTime) / 1000) * 1.6;
+        const rampProgress = Math.min(1, elapsed / EASE_IN_MS);
+        const eased = 1 - Math.pow(1 - rampProgress, 3);
+        const amplitude = (OSC_AMPLITUDE_DEG * Math.PI) / 180;
+        group.rotation.y = Math.sin((elapsed / OSC_PERIOD_MS) * Math.PI * 2) * amplitude * eased;
+        group.rotation.x = Math.sin(elapsed / 1400) * 0.07;
       }
-      lastTime = now;
       renderer.render(scene, camera);
     }
     frameId = requestAnimationFrame(tick);
@@ -91,13 +154,17 @@ function LogoScene({ spin }: { spin: boolean }) {
         mount.removeChild(renderer.domElement);
       }
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [spin]);
 
   return <div ref={mountRef} className="h-full w-full" />;
 }
 
+type LoaderState = "checking" | "visible" | "hidden";
+
 export function Loader() {
   const [state, setState] = useState<LoaderState>("checking");
+  const [modelReady, setModelReady] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const pathname = usePathname();
 
@@ -127,9 +194,29 @@ export function Loader() {
           transition={{ duration: 0.5, ease: "easeInOut" }}
           className="fixed inset-0 z-[100] flex items-center justify-center bg-white"
         >
-          <div className="aspect-[100/46] w-[22rem] sm:w-[30rem]">
-            <LogoScene spin={!prefersReducedMotion} />
-          </div>
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.75 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+            className="relative aspect-[100/46] w-[22rem] sm:w-[30rem]"
+          >
+            <motion.div
+              initial={{ opacity: 1 }}
+              animate={{ opacity: modelReady ? 0 : 1 }}
+              transition={{ duration: 0.35 }}
+              className="absolute inset-0"
+            >
+              <Image
+                src="/images/logo-aziende-in-campo.png"
+                alt="Aziende in Campo"
+                fill
+                sizes="480px"
+                className="object-contain"
+                priority
+              />
+            </motion.div>
+            <LogoScene spin={!prefersReducedMotion} onReady={() => setModelReady(true)} />
+          </motion.div>
         </motion.div>
       ) : null}
     </AnimatePresence>
