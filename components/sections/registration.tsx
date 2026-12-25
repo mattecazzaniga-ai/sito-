@@ -2,7 +2,7 @@
 
 import { useRef, useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Check, CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
+import { CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { Reveal } from "@/components/ui/reveal";
 import { Button } from "@/components/ui/button";
@@ -118,10 +118,9 @@ export function Registration() {
             description="Basta coinvolgere i colleghi, scegliere chi scende in campo e prepararsi a una giornata diversa dal solito. Tu pensa a formare la squadra: al resto pensiamo noi."
           />
           <Reveal delay={0.08}>
-            <ul className="flex flex-col gap-3">
+            <ul className="flex flex-col divide-y divide-neutral-200 border-t border-neutral-200">
               {registrationIncludes.items.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-neutral-700 sm:text-base">
-                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-green" aria-hidden="true" />
+                <li key={item} className="py-3 text-sm leading-relaxed text-neutral-700 sm:text-base">
                   {item}
                 </li>
               ))}
