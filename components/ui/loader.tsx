@@ -48,14 +48,16 @@ function LogoScene({ onReady, onZoomComplete }: { onReady: () => void; onZoomCom
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.6));
+    // Kept neutral/white so the model's true brand colors (navy/green vertex
+    // colors baked into the mesh) read accurately instead of being tinted.
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
     const key = new THREE.DirectionalLight(0xffffff, 2.1);
     key.position.set(5, 7, 9);
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0xbfe6cf, 0.7);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.6);
     fill.position.set(-7, 2, -4);
     scene.add(fill);
-    const rim = new THREE.DirectionalLight(0x4ade80, 1.4);
+    const rim = new THREE.DirectionalLight(0xffffff, 0.9);
     rim.position.set(-3, 5, -8);
     scene.add(rim);
 
