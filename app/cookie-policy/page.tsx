@@ -15,7 +15,8 @@ export default function CookiePolicyPage() {
     <>
       <Navbar forceSolid />
       <main className="flex-1 bg-white pt-36 pb-24">
-        <div className="container-page max-w-3xl">
+        <div className="container-page">
+        <div className="max-w-prose">
           <h1 className="font-display text-4xl font-bold uppercase text-ink sm:text-5xl">Cookie Policy</h1>
           <p className="mt-4 text-sm text-neutral-500">
             Questa pagina riflette esattamente i cookie e i servizi di terze parti in uso su questo sito a oggi:
@@ -65,6 +66,7 @@ export default function CookiePolicyPage() {
               </p>
             </section>
           </div>
+        </div>
         </div>
       </main>
       <Footer />

@@ -23,7 +23,7 @@ export function Press() {
                   <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-green">
                     {article.outlet}
                   </span>
-                  <span className="text-xs text-neutral-400">{article.date}</span>
+                  <span className="text-xs text-neutral-600">{article.date}</span>
                 </div>
                 <h3 className="font-display text-lg font-semibold leading-snug text-ink">
                   {article.title}

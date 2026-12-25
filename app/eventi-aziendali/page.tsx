@@ -30,7 +30,7 @@ export default function EventiAziendaliPage() {
       <main className="flex-1 bg-ink pt-32 sm:pt-40">
         <div className="container-page grid gap-10 pb-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:pb-24">
           <div>
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-green">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-green-light">
               {customEvents.eyebrow}
             </span>
             <h1 className="mt-3 text-balance font-display text-4xl font-bold uppercase leading-[0.95] text-white sm:text-5xl lg:text-6xl">
@@ -67,7 +67,7 @@ export default function EventiAziendaliPage() {
               {customEventFormats.map((format, index) => (
                 <Reveal key={format.title} delay={index * 0.06}>
                   <div className="flex h-full flex-col gap-3 rounded-3xl border border-white/10 bg-anthracite-2 p-7">
-                    <span className="font-display text-sm font-bold text-green">
+                    <span className="font-display text-sm font-bold text-green-light">
                       {String(index + 1).padStart(2, "0")}
                     </span>
                     <h3 className="font-display text-lg font-semibold uppercase tracking-wide text-white">

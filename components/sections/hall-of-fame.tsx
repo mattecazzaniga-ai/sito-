@@ -103,12 +103,12 @@ function HallOfFameCard({
             </span>
             {entry.winner}
           </p>
-          <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+          <p className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600">
             Campione {entry.year}
           </p>
         </div>
       ) : (
-        <p className="font-display text-base font-medium uppercase tracking-wide text-neutral-400">
+        <p className="font-display text-base font-medium uppercase tracking-wide text-neutral-600">
           Risultato da inserire
         </p>
       )}
@@ -154,7 +154,7 @@ function HallOfFameCard({
           >
             <div className="flex flex-col gap-6 border-t border-neutral-200 pt-6">
               {entry.date ? (
-                <p className="font-display text-xs font-medium uppercase tracking-wide text-neutral-400">
+                <p className="font-display text-xs font-medium uppercase tracking-wide text-neutral-600">
                   {ordinalEdition(index)} edizione · {entry.date}
                 </p>
               ) : null}

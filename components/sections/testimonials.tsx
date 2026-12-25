@@ -19,7 +19,7 @@ export function Testimonials() {
               <Reveal key={index} delay={index * 0.06}>
                 <div className="flex h-full flex-col gap-4 rounded-3xl border border-dashed border-neutral-300 bg-white p-7">
                   <Quote className="h-6 w-6 text-neutral-300" aria-hidden="true" />
-                  <p className="text-sm leading-relaxed text-neutral-400">
+                  <p className="text-sm leading-relaxed text-neutral-600">
                     Le testimonianze delle aziende partecipanti arriveranno presto qui.
                   </p>
                   <div className="mt-auto flex items-center gap-3 pt-2">

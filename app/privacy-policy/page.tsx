@@ -18,7 +18,8 @@ export default function PrivacyPolicyPage() {
     <>
       <Navbar forceSolid />
       <main className="flex-1 bg-white pt-36 pb-24">
-        <div className="container-page max-w-3xl">
+        <div className="container-page">
+        <div className="max-w-prose">
           <h1 className="font-display text-4xl font-bold uppercase text-ink sm:text-5xl">Privacy Policy</h1>
           <p className="mt-4 text-sm text-neutral-500">
             Informativa resa ai sensi degli articoli 13 e 14 del Regolamento (UE) 2016/679 (&laquo;GDPR&raquo;) a
@@ -132,6 +133,7 @@ export default function PrivacyPolicyPage() {
               </p>
             </section>
           </div>
+        </div>
         </div>
       </main>
       <Footer />

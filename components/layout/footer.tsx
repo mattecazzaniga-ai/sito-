@@ -44,7 +44,7 @@ export function Footer() {
 
         {footerLinks.columns.map((column) => (
           <div key={column.title} className="flex flex-col gap-3">
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+            <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600">
               {column.title}
             </span>
             <ul className="flex flex-col gap-2.5">
@@ -63,7 +63,7 @@ export function Footer() {
         ))}
 
         <div className="flex flex-col gap-3">
-          <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-400">
+          <span className="font-display text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600">
             Contatti
           </span>
           <a href={`mailto:${contact.email}`} className="text-sm text-neutral-600 hover:text-ink">
@@ -77,7 +77,7 @@ export function Footer() {
 
       <div className="border-t border-neutral-200">
         {/* Extra bottom padding keeps the fixed WhatsApp button (56px + offset) from covering this row. */}
-        <div className="container-page flex flex-col-reverse items-center justify-between gap-4 py-6 pb-[92px] text-xs text-neutral-400 sm:flex-row sm:pb-[100px]">
+        <div className="container-page flex flex-col-reverse items-center justify-between gap-4 py-6 pb-[92px] text-xs text-neutral-600 sm:flex-row sm:pb-[100px]">
           <p>&copy; {new Date().getFullYear()} {siteConfig.name}. Tutti i diritti riservati.</p>
           {legalEntity.ragioneSociale || siteConfig.organizer ? (
             <p>
