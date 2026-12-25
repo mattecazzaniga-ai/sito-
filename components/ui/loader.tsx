@@ -65,22 +65,22 @@ export function Loader() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: LOGO_IN_S, ease: [0.16, 1, 0.3, 1] }}
-            className="relative h-28 w-28 sm:h-36 sm:w-36"
+            className="relative h-36 w-36 sm:h-52 sm:w-52"
           >
             <motion.div
               className="absolute inset-0"
-              animate={{ opacity: [0.7, 1, 0.7] }}
+              animate={{ opacity: [0.75, 1, 0.75] }}
               transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
               style={{
                 filter:
-                  "drop-shadow(0 0 10px rgba(34,168,85,0.7)) drop-shadow(0 0 24px rgba(255,255,255,0.35)) drop-shadow(0 0 46px rgba(34,168,85,0.35))",
+                  "drop-shadow(0 0 14px rgba(34,168,85,0.85)) drop-shadow(0 0 32px rgba(255,255,255,0.55)) drop-shadow(0 0 60px rgba(34,168,85,0.5)) drop-shadow(0 14px 18px rgba(0,0,0,0.55)) drop-shadow(0 -3px 6px rgba(255,255,255,0.25))",
               }}
             >
               <Image
                 src="/images/logo-mark-color.png"
                 alt=""
                 fill
-                sizes="144px"
+                sizes="208px"
                 className="object-contain"
                 priority
               />
