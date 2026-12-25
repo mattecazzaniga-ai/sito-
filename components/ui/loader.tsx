@@ -11,24 +11,9 @@ const DISPLAY_MS = 3000;
 const MODEL_URL = "/models/logo-aziendeincampo-3d.glb";
 const FOV_DEG = 42;
 const ELEVATION_DEG = 14;
-const SPIN_SPEED = 3.4;
+const SPIN_SPEED = 1.3;
 const SPIN_UP_MS = 550;
-
-function makeShadowTexture() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 256;
-  canvas.height = 256;
-  const ctx = canvas.getContext("2d")!;
-  const gradient = ctx.createRadialGradient(128, 128, 0, 128, 128, 128);
-  gradient.addColorStop(0, "rgba(10, 20, 50, 0.38)");
-  gradient.addColorStop(0.6, "rgba(10, 20, 50, 0.16)");
-  gradient.addColorStop(1, "rgba(10, 20, 50, 0)");
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, 256, 256);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  return texture;
-}
+const BACK_CAP_THICKNESS = 0.06;
 
 function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -79,14 +64,6 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
       camera.near = distance / 100;
       camera.far = distance * 10;
       camera.updateProjectionMatrix();
-
-      const shadow = new THREE.Mesh(
-        new THREE.PlaneGeometry(size.x * 2.1, size.z * 2.1 + size.x * 0.6),
-        new THREE.MeshBasicMaterial({ map: makeShadowTexture(), transparent: true, depthWrite: false })
-      );
-      shadow.rotation.x = -Math.PI / 2;
-      shadow.position.y = box.min.y - 0.4;
-      scene.add(shadow);
     }
 
     const loader = new GLTFLoader();
@@ -105,14 +82,14 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
 
       // The model is a real extruded solid, so its back cap reads as
       // mirrored text (same as a physical sign viewed from behind). To keep
-      // the logo legible through a full spin, fuse a second copy rotated
-      // 180° back-to-back with the first: whichever face is turned toward
-      // the camera is always a correctly-oriented "front".
+      // the logo legible through a full spin without doubling its thickness,
+      // glue a thin, correctly-oriented cap (a squashed, 180°-rotated clone)
+      // directly behind the original back face.
       const halfDepth = box.getSize(new THREE.Vector3()).z / 2;
       const back = model.clone(true);
       back.rotation.y = Math.PI;
-      back.position.z = -halfDepth;
-      model.position.z = halfDepth;
+      back.scale.z = BACK_CAP_THICKNESS;
+      back.position.z = -halfDepth - halfDepth * BACK_CAP_THICKNESS;
 
       const pair = new THREE.Group();
       pair.add(model);
