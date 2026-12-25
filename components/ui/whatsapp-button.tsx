@@ -3,7 +3,7 @@
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { contact } from "@/content/site";
 
 export function WhatsAppButton() {
@@ -12,7 +12,7 @@ export function WhatsAppButton() {
   const message = encodeURIComponent("Ciao! Vorrei avere informazioni su Aziende in Campo.");
 
   const ref = useRef<HTMLAnchorElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = false;
   const [hideNearForm, setHideNearForm] = useState(false);
 
   useEffect(() => {

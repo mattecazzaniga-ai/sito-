@@ -1,7 +1,7 @@
 "use client";
 
 import { type MouseEvent, type ReactNode, useRef } from "react";
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { motion, useMotionValue, useSpring } from "framer-motion";
 
 type MagneticProps = {
   children: ReactNode;
@@ -12,7 +12,7 @@ type MagneticProps = {
 /** Wraps an element so it drifts slightly toward the cursor on hover; inert on touch and under reduced motion. */
 export function Magnetic({ children, className, strength = 3 }: MagneticProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = false;
   const x = useMotionValue(0);
   const y = useMotionValue(0);
   const springX = useSpring(x, { stiffness: 200, damping: 16 });

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
+import { useInView } from "framer-motion";
 
 type AnimatedCounterProps = {
   value: number;
@@ -13,7 +13,7 @@ type AnimatedCounterProps = {
 export function AnimatedCounter({ value, suffix = "", duration = 1.2, className }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px 0px -80px 0px" });
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = false;
   // Starts at the real value (not 0) so the static/pre-hydration markup
   // always shows the true number — crawlers and no-JS visitors never see
   // "0". The count-up animation resets to 0 itself once it actually starts.
