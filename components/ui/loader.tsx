@@ -12,9 +12,9 @@ const FOV_DEG = 42;
 const ELEVATION_DEG = 14;
 const SPIN_DURATION_MS = 1900;
 const BACK_CAP_THICKNESS = 0.06;
-const ECHO_COUNT = 3;
-const ECHO_LAG_MS = 70;
-const ECHO_COLORS = [0x3b82f6, 0x22c55e];
+const FORM_IN_MS = 850;
+const SWEEP_MS = 1300;
+const CROSSFADE_MS = 350;
 
 const TEXT_DELAY_MS = 150;
 const TEXT_STAGGER_MS = 40;
@@ -29,15 +29,28 @@ const BRAND_LETTERS = BRAND_SEGMENTS.flatMap((segment, segmentIndex) =>
   }))
 );
 const TEXT_SETTLE_MS = 400;
-const DISPLAY_MS =
-  SPIN_DURATION_MS + TEXT_DELAY_MS + BRAND_LETTERS.length * TEXT_STAGGER_MS + TEXT_SETTLE_MS + HOLD_MS;
+const POST_SPIN_MS = TEXT_DELAY_MS + BRAND_LETTERS.length * TEXT_STAGGER_MS + TEXT_SETTLE_MS + HOLD_MS;
 const REDUCED_MOTION_DISPLAY_MS = 900;
 
 function easeInOutCubic(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 }
 
-function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
+function easeOutBack(t: number) {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
+
+function LogoScene({
+  spin,
+  onReady,
+  onSpinComplete,
+}: {
+  spin: boolean;
+  onReady: () => void;
+  onSpinComplete: () => void;
+}) {
   const mountRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -47,28 +60,34 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(FOV_DEG, 1, 0.1, 2000);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setClearColor(0xffffff, 1);
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setClearColor(0x000000, 0);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     mount.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.65));
-    const key = new THREE.DirectionalLight(0xfff4e0, 2.1);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const key = new THREE.DirectionalLight(0xfff4e0, 2.0);
     key.position.set(5, 7, 9);
     scene.add(key);
-    const fill = new THREE.DirectionalLight(0xdaeeff, 0.7);
+    const fill = new THREE.DirectionalLight(0xdaeeff, 0.6);
     fill.position.set(-7, 2, -5);
     scene.add(fill);
-    const rim = new THREE.DirectionalLight(0xffffff, 1.1);
+    const rim = new THREE.DirectionalLight(0xffffff, 1.0);
     rim.position.set(-3, 5, -8);
     scene.add(rim);
+
+    // A bright, narrow point light that sweeps once across the model as it
+    // forms, catching the glossy surface like a travelling specular glint.
+    const sweep = new THREE.PointLight(0xffffff, 0, 70);
+    sweep.position.set(-50, 18, 45);
+    scene.add(sweep);
 
     const group = new THREE.Group();
     scene.add(group);
 
     let frameId = 0;
     let disposed = false;
-    let startTime: number | null = null;
+    let animStart: number | null = null;
     const elevationRad = (ELEVATION_DEG * Math.PI) / 180;
     const direction = new THREE.Vector3(0, Math.sin(elevationRad), Math.cos(elevationRad));
 
@@ -89,7 +108,6 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
     }
 
     let pair: THREE.Group | null = null;
-    const echoes: THREE.Object3D[] = [];
 
     const loader = new GLTFLoader();
     loader.load(MODEL_URL, (gltf) => {
@@ -100,8 +118,8 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
       model.position.sub(center);
       model.traverse((child) => {
         if (child instanceof THREE.Mesh && child.material instanceof THREE.MeshStandardMaterial) {
-          child.material.roughness = 0.38;
-          child.material.metalness = 0.08;
+          child.material.roughness = 0.22;
+          child.material.metalness = 0.18;
         }
       });
 
@@ -121,29 +139,8 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
       pair.add(back);
       group.add(pair);
 
-      // A trail of glowing, additively-blended ghost copies lagging a few
-      // frames behind the main spin, for a motion-streak "light trail" feel.
-      for (let i = 0; i < ECHO_COUNT; i++) {
-        const echo = pair.clone(true);
-        echo.traverse((child) => {
-          if (child instanceof THREE.Mesh) {
-            const sourceColor =
-              child.material instanceof THREE.MeshStandardMaterial ? child.material.color : undefined;
-            const tint = sourceColor && sourceColor.g > sourceColor.b ? ECHO_COLORS[1] : ECHO_COLORS[0];
-            child.material = new THREE.MeshBasicMaterial({
-              color: tint,
-              transparent: true,
-              opacity: 0.2 / (i + 1),
-              blending: THREE.AdditiveBlending,
-              depthWrite: false,
-            });
-          }
-        });
-        group.add(echo);
-        echoes.push(echo);
-      }
-
       fitCameraToObject(pair);
+      pair.scale.setScalar(0.001);
       renderer.render(scene, camera);
       onReady();
     });
@@ -158,21 +155,32 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
     resize();
     window.addEventListener("resize", resize);
 
+    let spinReported = false;
+
     function tick(now: number) {
       frameId = requestAnimationFrame(tick);
-      if (startTime === null) startTime = now;
-      const elapsed = now - startTime;
 
       if (spin && pair) {
+        // Delay the visible start of the animation until the flat-logo
+        // crossfade (see onReady below) has finished, so the model actually
+        // materializes on screen instead of mid-fade underneath it.
+        if (animStart === null) animStart = now + CROSSFADE_MS;
+        const elapsed = Math.max(0, now - animStart);
         const progress = Math.min(1, elapsed / SPIN_DURATION_MS);
         pair.rotation.y = easeInOutCubic(progress) * Math.PI * 2;
-        group.rotation.x = progress < 1 ? Math.sin(elapsed / 1400) * 0.07 : 0;
+        group.rotation.x = progress > 0 && progress < 1 ? Math.sin(elapsed / 1400) * 0.07 : 0;
 
-        echoes.forEach((echo, i) => {
-          const laggedElapsed = Math.max(0, elapsed - (i + 1) * ECHO_LAG_MS);
-          const laggedProgress = Math.min(1, laggedElapsed / SPIN_DURATION_MS);
-          echo.rotation.y = easeInOutCubic(laggedProgress) * Math.PI * 2;
-        });
+        const formProgress = Math.min(1, elapsed / FORM_IN_MS);
+        pair.scale.setScalar(Math.max(0.001, easeOutBack(formProgress)));
+
+        const sweepProgress = Math.min(1, elapsed / SWEEP_MS);
+        sweep.intensity = Math.sin(Math.PI * sweepProgress) * 3.2;
+        sweep.position.x = THREE.MathUtils.lerp(-50, 50, sweepProgress);
+
+        if (progress >= 1 && !spinReported) {
+          spinReported = true;
+          onSpinComplete();
+        }
       }
       renderer.render(scene, camera);
     }
@@ -211,6 +219,7 @@ export function Loader() {
   const [showText, setShowText] = useState(false);
   const prefersReducedMotion = useReducedMotion();
   const pathname = usePathname();
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
   useEffect(() => {
     if (pathname?.startsWith("/jack")) {
@@ -229,17 +238,23 @@ export function Loader() {
       };
     }
 
-    const textTimer = setTimeout(() => setShowText(true), SPIN_DURATION_MS + TEXT_DELAY_MS);
-    const hideTimer = setTimeout(() => setState("hidden"), DISPLAY_MS);
+    const timers = timersRef.current;
     return () => {
       clearTimeout(showTimer);
-      clearTimeout(textTimer);
-      clearTimeout(hideTimer);
+      timers.forEach(clearTimeout);
     };
     // Runs once per full page load, by design: the splash should always
     // play on entry rather than only the first time per session.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The 3D spin's on-screen duration depends on how long the model took to
+  // load, so the text reveal and hide are scheduled off the spin actually
+  // finishing instead of a fixed delay from mount.
+  function handleSpinComplete() {
+    timersRef.current.push(setTimeout(() => setShowText(true), TEXT_DELAY_MS));
+    timersRef.current.push(setTimeout(() => setState("hidden"), POST_SPIN_MS));
+  }
 
   return (
     <AnimatePresence>
@@ -249,7 +264,10 @@ export function Loader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4 bg-white"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-4"
+          style={{
+            background: "radial-gradient(ellipse at center, #ffffff 0%, #f3f5f9 65%, #e7eaf1 100%)",
+          }}
         >
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.75 }}
@@ -272,7 +290,11 @@ export function Loader() {
                 priority
               />
             </motion.div>
-            <LogoScene spin={!prefersReducedMotion} onReady={() => setModelReady(true)} />
+            <LogoScene
+              spin={!prefersReducedMotion}
+              onReady={() => setModelReady(true)}
+              onSpinComplete={handleSpinComplete}
+            />
           </motion.div>
 
           <div className="flex h-8 items-center justify-center sm:h-11">
