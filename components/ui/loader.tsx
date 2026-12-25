@@ -40,23 +40,37 @@ export function Loader() {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, ease: "easeInOut" }}
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-ink"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-white"
         >
-          <div style={{ perspective: 700 }}>
+          <div style={{ perspective: 900 }}>
             <motion.div
               animate={prefersReducedMotion ? undefined : { rotateY: 360 }}
-              transition={{ duration: 1.1, repeat: Infinity, ease: "linear" }}
+              transition={{ duration: 1.4, repeat: Infinity, ease: "linear" }}
               style={{ transformStyle: "preserve-3d" }}
-              className="relative h-16 w-16 sm:h-20 sm:w-20"
+              className="relative aspect-[3876/1727] w-48 sm:w-64"
             >
-              <Image
-                src="/images/logo-mark-white.png"
-                alt=""
-                fill
-                sizes="80px"
-                className="object-contain"
-                priority
-              />
+              <div className="absolute inset-0" style={{ backfaceVisibility: "hidden" }}>
+                <Image
+                  src="/images/logo-aziende-in-campo.png"
+                  alt="Aziende in Campo"
+                  fill
+                  sizes="256px"
+                  className="object-contain"
+                  priority
+                />
+              </div>
+              <div
+                className="absolute inset-0"
+                style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}
+              >
+                <Image
+                  src="/images/logo-aziende-in-campo.png"
+                  alt=""
+                  fill
+                  sizes="256px"
+                  className="object-contain"
+                />
+              </div>
             </motion.div>
           </div>
         </motion.div>
