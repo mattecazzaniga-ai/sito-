@@ -6,7 +6,6 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-const STORAGE_KEY = "aic-loader-shown";
 const DISPLAY_MS = 2600;
 const MODEL_URL = "/models/logo-aziendeincampo-3d.glb";
 
@@ -103,21 +102,20 @@ export function Loader() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const skip = pathname?.startsWith("/jack") || sessionStorage.getItem(STORAGE_KEY);
-    if (skip) {
+    if (pathname?.startsWith("/jack")) {
       const timer = setTimeout(() => setState("hidden"), 0);
       return () => clearTimeout(timer);
     }
     const showTimer = setTimeout(() => setState("visible"), 0);
-    const hideTimer = setTimeout(() => {
-      setState("hidden");
-      sessionStorage.setItem(STORAGE_KEY, "1");
-    }, DISPLAY_MS);
+    const hideTimer = setTimeout(() => setState("hidden"), DISPLAY_MS);
     return () => {
       clearTimeout(showTimer);
       clearTimeout(hideTimer);
     };
-  }, [pathname]);
+    // Runs once per full page load, by design: the splash should always
+    // play on entry rather than only the first time per session.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   return (
     <AnimatePresence>
