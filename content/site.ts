@@ -120,7 +120,6 @@ export const impactStats = [
  * fondo porta a /storia, dove la narrazione completa è già raccontata.
  */
 export const projectIntro = {
-  eyebrow: "Il progetto",
   title: "Non è solo calcio. È qualcosa che resta.",
   paragraphs: [
     "Aziende in Campo nasce per dare alle aziende del territorio un'occasione che normalmente non hanno: incontrarsi fuori dall'ufficio, su un campo da gioco, senza ruoli né gerarchie.",
@@ -136,32 +135,27 @@ export const projectIntro = {
 };
 
 export const whyParticipate = {
-  eyebrow: "Perché partecipare",
   title: "Una squadra che va oltre il campo.",
   description:
     "Ci sono momenti in cui le gerarchie lasciano spazio al gioco e i colleghi diventano compagni di squadra. Aziende in Campo nasce per offrire quest'occasione: uscire dalla routine, condividere emozioni nuove e creare ricordi che restano anche dopo il fischio finale.",
   benefits: [
     {
       icon: "award",
-      pillar: "Team building",
       title: "Una squadra, oltre il lavoro",
       description: "La maglia è la stessa per tutti. In campo non conta il ruolo in azienda, ma la voglia di giocare insieme.",
     },
     {
       icon: "coffee",
-      pillar: "Networking",
       title: "Nuove relazioni, dentro e fuori dal campo",
       description: "Tra una partita e l'altra ci si incontra, si conversa e si conoscono persone di altre realtà: lo sport diventa un'occasione di networking sul territorio.",
     },
     {
       icon: "camera",
-      pillar: "Appartenenza",
       title: "Orgoglio di indossare la stessa maglia",
       description: "Si scende in campo con la maglia dell'azienda, rappresentandola con orgoglio davanti a colleghi e ad altre realtà del territorio.",
     },
     {
       icon: "sparkles",
-      pillar: "Esperienza",
       title: "Una giornata da ricordare",
       description: "C'è chi punta alla vittoria, chi vuole divertirsi e chi non vede l'ora di vivere una giornata diversa dalla quotidianità lavorativa: qualunque sia la motivazione, c'è un posto in squadra.",
     },
@@ -318,7 +312,7 @@ export const howItWorksSteps = [
  */
 export type StoryBeat =
   | { type: "lead"; text: string; highlight?: string }
-  | { type: "heading"; text: string; eyebrow?: string }
+  | { type: "heading"; text: string }
   | { type: "paragraph"; text: string; highlight?: string; photo?: string }
   | { type: "pullquote"; lines: string[] };
 
@@ -334,7 +328,6 @@ export const founder = {
 };
 
 export const storyNarrative = {
-  eyebrow: "La storia",
   title: "Tutto nasce da un'idea semplice.",
   beats: [
     {
@@ -348,7 +341,6 @@ export const storyNarrative = {
     },
     {
       type: "heading",
-      eyebrow: "Le origini · Anni '80",
       text: "Una tradizione che non abbiamo dimenticato.",
     },
     {
@@ -662,7 +654,6 @@ export const homeEventsLine = {
 };
 
 export const customEvents = {
-  eyebrow: "Per le aziende",
   title: "Il tuo prossimo evento aziendale, a modo tuo.",
   description:
     "Progettiamo esperienze aziendali su misura per coinvolgere dipendenti, collaboratori, clienti e partner: non solo tornei sportivi, ma anche giornate di team building, networking e momenti di incontro, costruiti in base agli obiettivi, al numero di partecipanti e alle esigenze dell'azienda.",

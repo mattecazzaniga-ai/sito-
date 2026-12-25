@@ -74,7 +74,7 @@ function AccordionItem({
             transition={{ duration: 0.35, ease: EASE_OUT }}
             className="overflow-hidden"
           >
-            <p className="max-w-2xl pb-6 text-base leading-relaxed text-neutral-600">
+            <p className="max-w-prose pb-6 text-base leading-relaxed text-neutral-600">
               {item.answer}
             </p>
           </motion.div>

@@ -69,7 +69,6 @@ export function Gallery() {
     <section id="galleria" className="section-y bg-white">
       <div className="container-page flex flex-col gap-12">
         <SectionHeading
-          eyebrow="L'esperienza"
           title="Le emozioni hanno una storia."
           description="Un gol all'ultimo minuto, una parata decisiva, una premiazione: ogni fotografia racconta un pezzo di Aziende in Campo. Sfoglia la galleria e scopri l'atmosfera delle edizioni passate."
         />

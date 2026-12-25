@@ -30,10 +30,7 @@ export default function EventiAziendaliPage() {
       <main className="flex-1 bg-ink pt-32 sm:pt-40">
         <div className="container-page grid gap-10 pb-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:pb-24">
           <div>
-            <span className="font-display text-xs font-semibold uppercase tracking-[0.25em] text-green-light">
-              {customEvents.eyebrow}
-            </span>
-            <h1 className="mt-3 text-balance font-display text-4xl font-bold uppercase leading-[0.95] text-white sm:text-5xl lg:text-6xl">
+            <h1 className="text-balance font-display text-4xl font-bold uppercase leading-[0.95] text-white sm:text-5xl lg:text-6xl">
               Creiamo esperienze per le aziende.
             </h1>
             <p className="mt-4 max-w-xl text-white/70">{customEvents.description}</p>

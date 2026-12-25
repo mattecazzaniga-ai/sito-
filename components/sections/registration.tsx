@@ -114,7 +114,6 @@ export function Registration() {
       <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
         <div className="flex flex-col gap-8">
           <SectionHeading
-            eyebrow="Iscrizione"
             title="La prossima squadra potrebbe essere la tua."
             description="Basta coinvolgere i colleghi, scegliere chi scende in campo e prepararsi a una giornata diversa dal solito. Tu pensa a formare la squadra: al resto pensiamo noi."
           />

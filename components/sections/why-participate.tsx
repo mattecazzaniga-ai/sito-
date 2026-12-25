@@ -7,7 +7,6 @@ export function WhyParticipate() {
     <section id="perche-partecipare" className="section-y bg-ink">
       <div className="container-page flex flex-col gap-12">
         <SectionHeading
-          eyebrow={whyParticipate.eyebrow}
           title={whyParticipate.title}
           description={whyParticipate.description}
           tone="light"
@@ -21,9 +20,6 @@ export function WhyParticipate() {
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <div className="flex flex-col gap-2">
-                  <span className="font-display text-sm font-bold uppercase tracking-[0.15em] text-green-light">
-                    {benefit.pillar}
-                  </span>
                   <h3 className="font-display text-xl font-semibold uppercase tracking-wide text-white">
                     {benefit.title}
                   </h3>

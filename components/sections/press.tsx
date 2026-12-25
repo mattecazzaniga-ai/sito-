@@ -9,7 +9,7 @@ export function Press() {
   return (
     <section className="section-y bg-neutral-50">
       <div className="container-page flex flex-col gap-10">
-        <SectionHeading eyebrow="Rassegna stampa" title="Parlano di noi." />
+        <SectionHeading title="Parlano di noi." />
         <div className="grid gap-5 sm:grid-cols-2">
           {pressArticles.map((article, index) => (
             <Reveal key={article.url} delay={index * 0.05}>

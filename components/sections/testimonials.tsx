@@ -8,10 +8,7 @@ export function Testimonials() {
   return (
     <section className="section-y bg-neutral-100">
       <div className="container-page flex flex-col gap-12">
-        <SectionHeading
-          eyebrow="Parola alle aziende"
-          title="Non raccontiamolo noi. Ascoltiamo chi l'ha vissuto."
-        />
+        <SectionHeading title="Non raccontiamolo noi. Ascoltiamo chi l'ha vissuto." />
 
         {testimonials.length === 0 ? (
           <div className="grid gap-5 sm:grid-cols-3">

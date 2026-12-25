@@ -9,11 +9,6 @@ export function ProjectIntro() {
     <section id="il-progetto" className="section-y bg-white">
       <div className="container-page grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
         <div className="flex flex-col gap-6">
-          <Reveal>
-            <span className="font-display text-sm font-bold uppercase tracking-[0.15em] text-green-dark sm:text-base">
-              {projectIntro.eyebrow}
-            </span>
-          </Reveal>
           <Reveal delay={0.05}>
             <h2 className="text-balance font-display text-4xl font-semibold uppercase leading-[0.95] text-ink sm:text-5xl lg:text-6xl">
               {projectIntro.title}

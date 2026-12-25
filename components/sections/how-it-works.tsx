@@ -17,7 +17,6 @@ export function HowItWorks() {
     <section id="come-funziona" className="section-y bg-neutral-100">
       <div className="container-page flex flex-col gap-14">
         <SectionHeading
-          eyebrow="Il percorso"
           title="Una giornata. Tante squadre. Un'unica esperienza."
           description="Si comincia con la formazione delle squadre e si finisce con le premiazioni. Nel mezzo, una giornata intera da vivere insieme."
         />
