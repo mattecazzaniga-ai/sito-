@@ -7,13 +7,12 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-const DISPLAY_MS = 2800;
+const DISPLAY_MS = 3000;
 const MODEL_URL = "/models/logo-aziendeincampo-3d.glb";
 const FOV_DEG = 42;
 const ELEVATION_DEG = 14;
-const OSC_AMPLITUDE_DEG = 34;
-const OSC_PERIOD_MS = 2600;
-const EASE_IN_MS = 500;
+const SPIN_SPEED = 3.4;
+const SPIN_UP_MS = 550;
 
 function makeShadowTexture() {
   const canvas = document.createElement("canvas");
@@ -103,8 +102,24 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
           child.material.metalness = 0.08;
         }
       });
-      group.add(model);
-      fitCameraToObject(model);
+
+      // The model is a real extruded solid, so its back cap reads as
+      // mirrored text (same as a physical sign viewed from behind). To keep
+      // the logo legible through a full spin, fuse a second copy rotated
+      // 180° back-to-back with the first: whichever face is turned toward
+      // the camera is always a correctly-oriented "front".
+      const halfDepth = box.getSize(new THREE.Vector3()).z / 2;
+      const back = model.clone(true);
+      back.rotation.y = Math.PI;
+      back.position.z = -halfDepth;
+      model.position.z = halfDepth;
+
+      const pair = new THREE.Group();
+      pair.add(model);
+      pair.add(back);
+      group.add(pair);
+
+      fitCameraToObject(pair);
       renderer.render(scene, camera);
       onReady();
     });
@@ -125,10 +140,9 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
       const elapsed = now - startTime;
 
       if (spin) {
-        const rampProgress = Math.min(1, elapsed / EASE_IN_MS);
+        const rampProgress = Math.min(1, elapsed / SPIN_UP_MS);
         const eased = 1 - Math.pow(1 - rampProgress, 3);
-        const amplitude = (OSC_AMPLITUDE_DEG * Math.PI) / 180;
-        group.rotation.y = Math.sin((elapsed / OSC_PERIOD_MS) * Math.PI * 2) * amplitude * eased;
+        group.rotation.y = (elapsed / 1000) * SPIN_SPEED * eased;
         group.rotation.x = Math.sin(elapsed / 1400) * 0.07;
       }
       renderer.render(scene, camera);
