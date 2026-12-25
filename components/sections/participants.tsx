@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
+import { Marquee } from "@/components/ui/marquee";
 import { participants, type Participant } from "@/content/site";
 import { cn } from "@/lib/utils";
 
@@ -14,15 +15,15 @@ export function Participants() {
         </Reveal>
 
         <Reveal delay={0.05}>
-          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-6 sm:gap-x-12">
+          <Marquee className="py-2" durationSeconds={32}>
             {participants
               .filter((participant) => participant.logo)
               .map((participant) => (
-                <div key={participant.name} className="flex shrink-0 items-center">
+                <div key={`marquee-${participant.name}`} className="flex shrink-0 items-center">
                   <ParticipantMark participant={participant} />
                 </div>
               ))}
-          </div>
+          </Marquee>
         </Reveal>
       </div>
     </section>
