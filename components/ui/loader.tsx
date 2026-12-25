@@ -13,6 +13,9 @@ const FOV_DEG = 42;
 const ELEVATION_DEG = 14;
 const SPIN_DURATION_MS = 2500;
 const BACK_CAP_THICKNESS = 0.06;
+const ECHO_COUNT = 3;
+const ECHO_LAG_MS = 70;
+const ECHO_COLORS = [0x3b82f6, 0x22c55e];
 
 function easeInOutCubic(t: number) {
   return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -69,6 +72,9 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
       camera.updateProjectionMatrix();
     }
 
+    let pair: THREE.Group | null = null;
+    const echoes: THREE.Object3D[] = [];
+
     const loader = new GLTFLoader();
     loader.load(MODEL_URL, (gltf) => {
       if (disposed) return;
@@ -94,10 +100,32 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
       back.scale.z = BACK_CAP_THICKNESS;
       back.position.z = -halfDepth - halfDepth * BACK_CAP_THICKNESS;
 
-      const pair = new THREE.Group();
+      pair = new THREE.Group();
       pair.add(model);
       pair.add(back);
       group.add(pair);
+
+      // A trail of glowing, additively-blended ghost copies lagging a few
+      // frames behind the main spin, for a motion-streak "light trail" feel.
+      for (let i = 0; i < ECHO_COUNT; i++) {
+        const echo = pair.clone(true);
+        echo.traverse((child) => {
+          if (child instanceof THREE.Mesh) {
+            const sourceColor =
+              child.material instanceof THREE.MeshStandardMaterial ? child.material.color : undefined;
+            const tint = sourceColor && sourceColor.g > sourceColor.b ? ECHO_COLORS[1] : ECHO_COLORS[0];
+            child.material = new THREE.MeshBasicMaterial({
+              color: tint,
+              transparent: true,
+              opacity: 0.2 / (i + 1),
+              blending: THREE.AdditiveBlending,
+              depthWrite: false,
+            });
+          }
+        });
+        group.add(echo);
+        echoes.push(echo);
+      }
 
       fitCameraToObject(pair);
       renderer.render(scene, camera);
@@ -119,10 +147,16 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
       if (startTime === null) startTime = now;
       const elapsed = now - startTime;
 
-      if (spin) {
+      if (spin && pair) {
         const progress = Math.min(1, elapsed / SPIN_DURATION_MS);
-        group.rotation.y = easeInOutCubic(progress) * Math.PI * 2;
+        pair.rotation.y = easeInOutCubic(progress) * Math.PI * 2;
         group.rotation.x = progress < 1 ? Math.sin(elapsed / 1400) * 0.07 : 0;
+
+        echoes.forEach((echo, i) => {
+          const laggedElapsed = Math.max(0, elapsed - (i + 1) * ECHO_LAG_MS);
+          const laggedProgress = Math.min(1, laggedElapsed / SPIN_DURATION_MS);
+          echo.rotation.y = easeInOutCubic(laggedProgress) * Math.PI * 2;
+        });
       }
       renderer.render(scene, camera);
     }
