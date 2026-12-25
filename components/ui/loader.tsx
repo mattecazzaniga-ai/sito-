@@ -7,13 +7,16 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 
-const DISPLAY_MS = 3000;
+const DISPLAY_MS = 3200;
 const MODEL_URL = "/models/logo-aziendeincampo-3d.glb";
 const FOV_DEG = 42;
 const ELEVATION_DEG = 14;
-const SPIN_SPEED = 1.3;
-const SPIN_UP_MS = 550;
+const SPIN_DURATION_MS = 2500;
 const BACK_CAP_THICKNESS = 0.06;
+
+function easeInOutCubic(t: number) {
+  return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+}
 
 function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -117,10 +120,9 @@ function LogoScene({ spin, onReady }: { spin: boolean; onReady: () => void }) {
       const elapsed = now - startTime;
 
       if (spin) {
-        const rampProgress = Math.min(1, elapsed / SPIN_UP_MS);
-        const eased = 1 - Math.pow(1 - rampProgress, 3);
-        group.rotation.y = (elapsed / 1000) * SPIN_SPEED * eased;
-        group.rotation.x = Math.sin(elapsed / 1400) * 0.07;
+        const progress = Math.min(1, elapsed / SPIN_DURATION_MS);
+        group.rotation.y = easeInOutCubic(progress) * Math.PI * 2;
+        group.rotation.x = progress < 1 ? Math.sin(elapsed / 1400) * 0.07 : 0;
       }
       renderer.render(scene, camera);
     }
